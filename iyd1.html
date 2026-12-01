@@ -50,6 +50,28 @@ function cry(x,y,s,h,m,ws=1){if(s<=0)return;
   for(let j=0;j<Hh;j++){const ww=Math.min(w,1+(j*.9|0)),l=ww<3?0:Math.max(1,ww/3|0),x0=x+dx-(ww>>1),yy=y-Hh+j;R(x0,yy,l,1,a);R(x0+l,yy,ww-2*l,1,b);R(x0+ww-l,yy,l,1,d)}
   if(Hh>4)R(x+dx,y-Hh,1,1,'#fff')})}
 
+/* cristal con perfil de la Alhambra */
+const ALP=[];[[-23,8,10,0],[-15,8,20,1],[-7,6,12,0],[-1,10,30,1],[9,10,14,2],[19,4,9,0]].forEach(([x0,w,h,k])=>{for(let i=0;i<w;i++)ALP[x0+23+i]={h,w,i,k}});
+function alh(x,y,s,sc=1,hu=22){if(s<=0)return;const hs=sc*(.45+.55*cl(s)),n=Math.ceil(24*hs),dk=`hsl(${hu},60%,18%)`;
+ for(let cx=-n;cx<=n;cx++){const u=Math.floor(cx/hs),p=ALP[u+23];if(!p)continue;
+  let h=p.h;if(p.k===1&&(((u+23)>>1)&1))h-=2;if(p.k===2)h+=Math.round(Math.sqrt(Math.max(0,1-Math.pow((p.i-(p.w-1)/2)/(p.w/2),2)))*5);
+  const H=Math.round(h*sc*s);if(H<1)continue;
+  const f=p.i/p.w,c=f<.34?`hsl(${hu},85%,72%)`:f<.67?`hsl(${hu},80%,52%)`:`hsl(${hu},75%,34%)`;
+  R(x+cx,y-H,1,H,c);if(f<.34)R(x+cx,y-H,1,1,'#fff');
+  if(H>10){if(p.k===1&&Math.abs(p.i-(p.w-1)/2)<1.2)R(x+cx,y-Math.round(H*.7),1,Math.max(2,Math.round(H*.22)),dk);
+   if(p.k===2&&p.i%3===1)R(x+cx,y-Math.round(7*sc*s),1,Math.round(5*sc*s),dk);
+   if(p.k===0&&p.i===(p.w>>1))R(x+cx,y-Math.round(H*.6),1,Math.max(1,Math.round(H*.3)),dk)}
+  if(p.k===2&&p.i===(p.w>>1))R(x+cx,y-H-2,1,2,'#ffe066');
+  if(((cx+(fr>>1))%34)===0)R(x+cx,y-H,1,H,'rgba(255,255,255,.4)')}}
+/* geoda con interior morado */
+function geo(x,y,s,sc=1){if(s<=0)return;const rx=Math.round(15*sc*s),ry=Math.round(14*sc*s);if(rx<2)return;const bt=Math.round(ry*.8),cy=y-bt;
+ for(let dy=-ry;dy<=bt;dy++)for(let dx=-rx;dx<=rx;dx++){const d=Math.hypot(dx/rx,dy/ry);if(d>1)continue;let c;
+  if(d>.88)c=((dx*7+dy*13)&3)?'#7a6e65':'#5b5049';
+  else if(d>.76)c=(Math.floor(d*40)&1)?'#d8cfe3':'#a898bd';
+  else{const a=Math.floor((Math.atan2(dy,dx)+Math.PI)/(Math.PI*2)*16);c=`hsl(278,65%,${74-d*40+((a&1)?9:-5)}%)`;if(d<.7&&(dx*5+dy*3+(fr>>2))%23===0)c='#fff'}
+  R(x+dx,cy+dy,1,1,c)}}
+const CR=(o,x,y,s,ws=1)=>o.k==='a'?alh(x,y,s,o.sc||1,o.h):o.k==='g'?geo(x,y,s,o.sc||1):cry(x,y,s,o.h||0,o.m,ws);
+
 /* personajes */
 const S=[{c:'#e74c3c',h:'#2b1a10',k:'#f1c27d',l:1},{c:'#3498db',h:'#d9a441',k:'#ffdbac'},{c:'#2ecc71',h:'#111',k:'#c68642'},{c:'#f1c40f',h:'#7a3b12',k:'#f1c27d',l:1},{c:'#9b59b6',h:'#111',k:'#8d5524'},{c:'#e67e22',h:'#c0392b',k:'#ffdbac',l:1},{c:'#1abc9c',h:'#3b2314',k:'#e0ac69'},{c:'#ec407a',h:'#222',k:'#f1c27d',l:1}];
 const TE={T:1,c:'#f4f6fa',h:'#6b4423',k:'#f1c27d',p:'#2b2b3a'};
@@ -113,7 +135,7 @@ function S1(t){
 
 /* ESCENA 2: laboratorio */
 const PAL=['#e74c3c','#3498db','#2ecc71','#f1c40f','#9b59b6','#e67e22'];
-const ST=[{x:50,h:210},{x:110,h:0,e:300},{x:170,m:1},{x:230,h:130,e:350},{x:285,h:280}];
+const ST=[{x:50,h:22,k:'a',sc:.9,iw:46},{x:110,h:0,e:300},{x:170,m:1},{x:230,h:130,e:350},{x:285,h:275,k:'g',sc:1,iw:38}];
 function u2(t){ST.forEach((s,i)=>{const sz=pr(t,40+i*25,210+i*25);
  if(t%7===0&&sz>0)sp(s.x+rn(-8,8),92,0,-.5,'#fff',30,'b');
  if(!s.e&&sz>.85&&t%4===0)sp(s.x+rn(-10,10),rn(66,90),rn(-.2,.2),rn(-.3,0),'#fff',18,'s');
@@ -130,9 +152,9 @@ function S2(t){
  ST.forEach((s,i)=>{const sz=pr(t,40+i*25,210+i*25),e=s.e;let sh=0,cs=sz;
   if(e){if(t>=e-35&&t<e)sh=(fr&1)*2-1;if(t>=e)cs=pr(t,e+30,e+110)*.5}
   const hu=s.m?fr*5%360:s.h,x=s.x+sh;
-  bkA(x,96,24,32,e&&t>=e);if(cs>.7){g.globalAlpha=.15+.08*Math.sin(fr*.4);blob(x,80,12,`hsl(${hu},100%,70%)`);g.globalAlpha=1}
-  cry(x,94,cs,s.h||0,s.m);
-  bkB(x,96,24,32);
+  const iw=s.iw||24;bkA(x,96,iw,32,e&&t>=e);if(cs>.7){g.globalAlpha=.15+.08*Math.sin(fr*.4);blob(x,80,iw>>1,`hsl(${hu},100%,70%)`);g.globalAlpha=1}
+  CR(s,x,94,cs);
+  bkB(x,96,iw,32);
   if(e&&t>=e){R(x-9,92,18,2,'#333');[[9,64],[8,67],[9,70],[8,73],[9,76]].forEach(([a,b])=>R(x+a,b,1,3,'#2b2b3a'))}});
  const ch=(t>205&&t<265)||(t>=300&&t<345)||(t>=350&&t<395)||t>420,bob=ch&&((fr>>2)&1)?1:0;
  const ppl=S.map((o,i)=>({x:62+i*30,y:172-bob,o:{...o,a:ch?1:0}}));
@@ -177,7 +199,7 @@ function SG(t){
  dp(ppl)}
 
 /* ESCENA 4: museo */
-const MV=[{x:60,h:210},{x:160,m:1},{x:260,h:0}];
+const MV=[{x:60,h:22,k:'a',sc:.9},{x:160,m:1},{x:260,h:275,k:'g',sc:.95}];
 const MG=[[14,118,0],[110,118,1],[210,118,2],[306,118,0]];
 const VIS=[
  {c:'#8e44ad',h:'#222',k:'#f1c27d',l:1,sx:-12,tx:42,ty:150},
@@ -206,17 +228,17 @@ function SM(t){
  [110,210].forEach(x=>{R(x-10,32,20,26,'#d4a017');R(x-8,34,16,22,'#8fd3ff');for(let j=0;j<8;j++)R(x-j,38+j,2*j+1,1,'#7e9ac4');R(x,38,1,1,'#fff');R(x-8,46,16,10,'#5cb85c')});
  R(70,12,180,17,'#d4a017');R(72,14,176,13,'#10101a');TX('EXPOSICIÓN · CRISTALES DE COGOLLOS',160,24,'bold 7px monospace','#ffe066');
  MV.forEach(v=>{const x=v.x;
-  g.globalAlpha=.16;blob(x,86,16,'#fff');g.globalAlpha=1;
-  R(x-17,100,34,24,'#e8e4da');R(x-17,100,34,2,'#fff');R(x+10,102,7,20,'#d4cfbd');R(x-17,122,34,2,'#b8b2a0');
+  g.globalAlpha=.16;blob(x,86,20,'#fff');g.globalAlpha=1;
+  R(x-23,100,46,24,'#e8e4da');R(x-23,100,46,2,'#fff');R(x+15,102,8,20,'#d4cfbd');R(x-23,122,46,2,'#b8b2a0');
   R(x-8,110,16,7,'#f5f0ff');R(x-6,112,12,1,'#666');R(x-6,114,8,1,'#999');
-  cry(x,99,1.1,v.h||0,v.m,1.1);
-  R(x-16,62,32,38,'rgba(190,228,250,.14)');
-  R(x-17,61,34,1,'#cfe8f5');R(x-17,100,34,1,'#cfe8f5');R(x-17,61,1,40,'#cfe8f5');R(x+16,61,1,40,'#cfe8f5');
+  CR(v,x,99,1,1.1);
+  R(x-22,62,44,38,'rgba(190,228,250,.14)');
+  R(x-23,61,46,1,'#cfe8f5');R(x-23,100,46,1,'#cfe8f5');R(x-23,61,1,40,'#cfe8f5');R(x+22,61,1,40,'#cfe8f5');
   for(let j=0;j<12;j++)R(x-13+j,66+j,2,1,'rgba(255,255,255,.3)');
   R(x-5,3,10,4,'#222');R(x-3,7,6,2,'#ffe9a0');
   g.globalAlpha=.1+.03*Math.sin(fr/6);for(let j=0;j<64;j++){const w=2+(j*.3|0);R(x-w,9+j,w*2,1,'#fff')}g.globalAlpha=1;
-  [-24,24].forEach(d=>{R(x+d,128,2,10,'#d4a017');R(x+d-1,127,4,2,'#d4a017')});
-  R(x-22,130,44,1,'#b71c1c');R(x-14,131,28,1,'#b71c1c');R(x-6,132,12,1,'#b71c1c')});
+  [-30,30].forEach(d=>{R(x+d,128,2,10,'#d4a017');R(x+d-1,127,4,2,'#d4a017')});
+  R(x-28,130,56,1,'#b71c1c');R(x-18,131,36,1,'#b71c1c');R(x-8,132,16,1,'#b71c1c')});
  const ppl=[];
  MG.forEach(([gx,gy,ph],i)=>{const px=ph?gx+Math.round(Math.sin(t/22+ph*2)*12):gx;
   ppl.push({x:px,y:gy,o:{c:'#1b2a4a',h:'#111',k:['#f1c27d','#c68642','#ffdbac','#8d5524'][i],p:'#0f1830',w:!!ph},
@@ -229,12 +251,12 @@ function SM(t){
  BM.forEach(([i,a,b,s])=>{if(t>=a&&t<b){const v=VIS[i];bubT(Math.round(vp(v,i,t).x),v.ty-22,s)}})}
 
 /* ESCENA 4: subasta */
-const LOT=[{h:200,b:[100,200,350,500,800,1200,1800,2500],w:[2,5,1,6,3,0,4,2],t0:60,dt:17,hit:215},{h:0,b:[200,500,900,1500,2400,3300,4200],w:[1,4,6,0,5,3,7],t0:290,dt:15,hit:420}];
+const LOT=[{k:'a',h:22,sc:1,b:[100,200,350,500,800,1200,1800,2500],w:[2,5,1,6,3,0,4,2],ap:0,t0:60,dt:17,hit:215},{k:'g',h:275,sc:1.1,b:[150,300,450,700,1000,1400,1900,2600],w:[4,1,7,2,5,0,3,6],ap:270,t0:290,dt:15,hit:435},{h:0,m:1,b:[200,500,900,1500,2400,3300,4200],w:[1,4,6,0,5,3,7],ap:490,t0:510,dt:15,hit:640}];
 const AC=['#455a64','#6d4c41','#5e35b1','#00796b','#c62828','#283593','#827717','#ad1457'],AH=['#222','#7a3b12','#d9a441','#111','#555','#3b2314','#aaa','#111'];
 function uA(t){if(t%6===0)sp(150+rn(-14,14),rn(70,100),0,0,'#fff',16,'s');
  LOT.forEach(o=>{if(o.hit===t){flash=6;for(let k=0;k<60;k++)sp(rn(0,W),rn(-10,10),rn(-.5,.5),rn(.3,1.2),k&1?'#ffd700':`hsl(${rn(0,360)},90%,60%)`,70)}})}
 function SA(t){
- const l=t<270?0:1,o=LOT[l],k=t<o.t0?-1:Math.min(o.b.length-1,((t-o.t0)/o.dt)|0),sold=t>=o.hit;
+ const l=LOT.reduce((a,q,i)=>t>=q.ap?i:a,0),o=LOT[l],k=t<o.t0?-1:Math.min(o.b.length-1,((t-o.t0)/o.dt)|0),sold=t>=o.hit;
  R(0,0,W,120,'#6b1226');for(let x=0;x<W;x+=14)R(x,0,6,120,'#8a1c36');
  R(0,0,W,7,'#d4a017');for(let x=0;x<W;x+=10)R(x,7,6,2,'#d4a017');
  R(0,120,W,60,'#5c3a1e');for(let y=124;y<H;y+=8)R(0,y,W,1,'#4a2c18');
@@ -242,8 +264,8 @@ function SA(t){
  g.globalAlpha=.1;for(let j=0;j<96;j++){const w=3+(j*.35|0);R(150-w,6+j,w*2,1,'#fff')}g.globalAlpha=1;
  R(98,12,124,34,'#d4a017');R(101,15,118,28,'#10101a');TX('LOTE '+(l+1),160,24,'bold 7px monospace','#ffe066');
  const bl=sold&&((fr>>3)&1);TX(bl?'¡VENDIDO!':(k<0?'Salida ':'')+o.b[Math.max(k,0)]+' €',160,38,'bold 11px monospace',bl?'#ff5252':'#7CFC00');
- R(140,104,20,32,'#d8d2c0');R(137,101,26,4,'#fff');
- if(t<270)cry(150,100,1-pr(t,245,265),200,0);else cry(150,100,pr(t,270,290),0,1);
+ R(122,104,56,32,'#d8d2c0');R(119,101,62,4,'#fff');
+ CR(o,150,100,(o.ap?pr(t,o.ap,o.ap+20):1)*(l<LOT.length-1?1-pr(t,o.hit+30,o.hit+50):1));
  const ch=t>=o.hit&&t<o.hit+40,ppl=[];
  S.forEach((s,i)=>ppl.push({x:(i<4?205:192)+(i&3)*26,y:i<4?124:138,o:{...s,a:ch?1:0}}));
  ppl.push({x:42,y:130,o:{...TE,a:t>=o.hit-8&&t<o.hit+6?1:0}});dp(ppl);
@@ -292,10 +314,10 @@ function S4(t){
 
 const SC=[
 {n:'LA ENTRADA',e:400,d:S1,u(){},c:[[0,'ESCENA 1 · LA ENTRADA. Es un día soleado y los alumnos llegan al instituto…'],[110,'PROFE: ¡Bienvenidos, chicos! Hoy toca ciencia de la buena.'],[190,'PROFE: ¡Seguidme! Las escaleras se suben por el lateral; el laboratorio nos espera.'],[330,'…y entran juntos al instituto.']]},
-{n:'EL LABORATORIO',e:500,d:S2,u:u2,c:[[0,'ESCENA 2 · EL LABORATORIO. Disolvemos, calentamos y dejamos que cada cristal crezca en su vaso de precipitados…'],[70,'Cada cristal crece en su vaso, en un líquido casi transparente… ¡y brilla!'],[200,'¡Mirad ese arcoíris! ¡Y ese azul, que deslumbra!'],[250,'PROFE: ¡Atrás! Esa solución está sobresaturada…'],[300,'¡¡¡BOOM!!! El cristal rojo ha explotado.'],[350,'¡¡BOOM!! ¡Otro más! La ciencia es explosiva.'],[425,'¡Cristales gigantes y asombrosos! Ahora… ¡a enseñárselos a los más pequeños!']]},
+{n:'EL LABORATORIO',e:500,d:S2,u:u2,c:[[0,'ESCENA 2 · EL LABORATORIO. Disolvemos, calentamos y dejamos que cada cristal crezca en su vaso de precipitados…'],[70,'Cada cristal crece en su vaso, en un líquido casi transparente… ¡y brilla!'],[200,'¡Mirad ese arcoíris! ¡La Alhambra hecha cristal! ¡Y esa geoda con el interior morado!'],[250,'PROFE: ¡Atrás! Esa solución está sobresaturada…'],[300,'¡¡¡BOOM!!! El cristal rojo ha explotado.'],[350,'¡¡BOOM!! ¡Otro más! La ciencia es explosiva.'],[425,'¡Cristales gigantes y asombrosos! Ahora… ¡a enseñárselos a los más pequeños!']]},
 {n:'LA CONVIVENCIA',e:560,d:SG,u:uG,c:[[0,'ESCENA 3 · LA CONVIVENCIA. Hoy nos visitan niños más pequeños de otro colegio…'],[40,'Llegan a los jardines de nuestro instituto, entre los árboles. ¡Los cristales están expuestos en las mesas!'],[190,'ALUMNA: ¡Mirad! Primero disolvemos la sustancia en agua caliente, hasta que ya no admite más.'],[270,'ALUMNO: Después la dejamos enfriar despacio, sin moverla ni tocarla.'],[350,'ALUMNA: Y poco a poco aparece el cristal, capa a capa, dentro de su vaso de precipitados.'],[430,'NIÑOS: ¡Guau! ¿Podemos hacer uno? PROFE: ¡Claro! Investigad y descubrid.'],[500,'Se van encantados… y ahora, ¡a exponer los cristales en un museo!']]},
-{n:'EL MUSEO',e:560,d:SM,u:uM,c:[[0,'ESCENA 4 · EL MUSEO. Los cristales gigantes viajan a un museo y se exponen en vitrinas con iluminación especial…'],[60,'Los guardias de seguridad vigilan cada vitrina: ¡son piezas únicas!'],[120,'Poco a poco llegan los visitantes y se van agolpando alrededor de las vitrinas.'],[180,'VISITANTE: ¡Madre mía, qué belleza! Con los focos brillan como joyas.'],[250,'VISITANTE: ¿De verdad los hicieron los increíbles alumnos del instituto de Cogollos? ¡Es asombroso!'],[300,'Justo entonces entran el profe y los alumnos… ¡y toda la sala se vuelve hacia ellos!'],[400,'PROFE: Sí, son obra de nuestros alumnos: con mucha ciencia y mucha paciencia.'],[440,'VISITANTE: ¡Pues enhorabuena, chicos! ¡Sois increíbles!'],[480,'¡Aplausos, vítores y asombro! Y ahora… ¡a subastar los cristales por una buena causa!']]},
-{n:'LA SUBASTA',e:500,d:SA,u:uA,c:[[0,'ESCENA 5 · LA SUBASTA. Tras la exposición en el museo, el profe hace de rematador.'],[60,'LOTE 1: cristal azul gigante. Salida: 100 €.'],[200,'PROFE: ¡A la una, a las dos…!'],[215,'¡VENDIDO por 2.500 €!'],[270,'LOTE 2: cristal arcoíris. Salida: 200 €.'],[405,'PROFE: ¡A la una, a las dos…!'],[420,'¡VENDIDO por 4.200 €! Todo el dinero será para una buena causa.']]},
+{n:'EL MUSEO',e:560,d:SM,u:uM,c:[[0,'ESCENA 4 · EL MUSEO. Los cristales gigantes viajan a un museo y se exponen en vitrinas con iluminación especial…'],[60,'Los guardias de seguridad vigilan cada vitrina: ¡son piezas únicas!'],[120,'Poco a poco llegan los visitantes y se van agolpando alrededor de las vitrinas.'],[180,'VISITANTE: ¡Madre mía, qué belleza! ¡Mirad, la Alhambra hecha cristal y una geoda morada!'],[250,'VISITANTE: ¿De verdad los hicieron los increíbles alumnos del instituto de Cogollos? ¡Es asombroso!'],[300,'Justo entonces entran el profe y los alumnos… ¡y toda la sala se vuelve hacia ellos!'],[400,'PROFE: Sí, son obra de nuestros alumnos: con mucha ciencia y mucha paciencia.'],[440,'VISITANTE: ¡Pues enhorabuena, chicos! ¡Sois increíbles!'],[480,'¡Aplausos, vítores y asombro! Y ahora… ¡a subastar los cristales por una buena causa!']]},
+{n:'LA SUBASTA',e:700,d:SA,u:uA,c:[[0,'ESCENA 5 · LA SUBASTA. Tras la exposición en el museo, el profe hace de rematador.'],[60,'LOTE 1: la Alhambra de cristal. Salida: 100 €.'],[200,'PROFE: ¡A la una, a las dos…!'],[215,'¡VENDIDO por 2.500 €!'],[270,'LOTE 2: la geoda de interior morado. Salida: 150 €.'],[420,'PROFE: ¡A la una, a las dos…!'],[435,'¡VENDIDO por 2.600 €!'],[490,'LOTE 3: cristal arcoíris. Salida: 200 €.'],[625,'PROFE: ¡A la una, a las dos…!'],[640,'¡VENDIDO por 4.200 €! Todo el dinero será para una buena causa.']]},
 {n:'EL HOSPITAL',e:520,d:S4,u:u4,c:[[0,'ESCENA 6 · EL HOSPITAL. Con el dinero de la subasta compramos regalos…'],[130,'PROFE: ¡Feliz día, campeones! Esto es para vosotros.'],[300,'¡Sonrisas, abrazos y corazones por todas partes!'],[440,'FIN · Con ciencia y corazón.']]}];
 
 const ti=()=>{$('ttl').textContent=`${sc+1}/${SC.length} · ${SC[sc].n}`;$('prev').disabled=sc===0;$('next').disabled=sc===SC.length-1}
