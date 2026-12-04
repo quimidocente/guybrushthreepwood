@@ -77,7 +77,7 @@ button:focus-visible{outline:3px solid var(--pk);outline-offset:2px}.warn{margin
 const $=id=>document.getElementById(id),c=$('cv').getContext('2d'),oc=$('tx').getContext('2d');
 
 /* ===== IDENTIFICACIÓN Y SEGUIMIENTO ===== */
-const TRACK_URL='https://script.google.com/macros/s/AKfycbwb17a0j7qmSVhzJSCgQu108VsAD3mxJLTgH1tUXm8YyABbdkSx-I7MvjOVpX8L7ok9Vw/exec';/* ← pega aquí la URL de tu Apps Script (ver instrucciones) */
+const TRACK_URL='https://script.google.com/macros/s/AKfycbzacoA9qCE_FZy4zhQTZMvLeEM1yThhQa3e0K1C7xv_uxvmuU_ibbDf_7EKYd0wIGmZMw/exec';/* ← pega aquí la URL de tu Apps Script (ver instrucciones) */
 const ROSTER={"ncamluz0507": "Natasha", "scorher0510b": "Sergio", "ecorrom0408": "Emma", "mferhig2111": "Marta", "afermar2401": "Antonio", "afermor2610b": "Aurora", "jfermun1312": "Janet", "mibegar1501": "Martín", "cmarcac1404": "Claudia", "cmaygar2912": "Candela", "jmorher0612": "Jairo", "enevmoy0711": "Elena", "aromlop2409": "Ainoa", "bgarlop2304": "Blas", "aruimar0504": "Álvaro", "ttorlop2910": "Theo", "aubacar0602": "Aarón", "xvaland0109": "Xulia"};
 const TK={id:'',user:'',name:'',known:false,t0:0,act:0,cur:0,max:0,fails:{},errs:0,hints:0,deaths:0,done:0,on:false,tmr:null};
 const nrm=s=>s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
