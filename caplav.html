@@ -980,7 +980,7 @@ function adClose(){if(!ADS.p)return;clearTimeout(ADS.ft);const ov=$('adov');ov.s
  setTimeout(()=>{ov.style.display='none';ov.innerHTML='';ADS.fr=null;keys.l=keys.r=keys.j=0;ADS.p=0;window.focus()},260)}
 /* ---------- Intro (incluida en este archivo): aparece con fundido desde negro y, al acabar, deja paso al juego ---------- */
 const INT={fr:null,done:0};
-function introPrep(h){const css='html,body{background:#000}body{align-items:center;min-height:100vh}';
+function introPrep(h){const css='html,body{background:#000;height:100%;margin:0;overflow:hidden}body{align-items:center;min-height:0!important}'+'#app{max-width:min(1500px,calc(100vw - 20px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)),calc((100vh - 26px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*320/190))!important}';
  const i=h.indexOf('</head>');return h.slice(0,i)+'<style>'+css+'</style>'+h.slice(i)}
 function introStart(){const ov=$('intro');
  if(/nointro/.test(location.search)){ov.remove();return}
