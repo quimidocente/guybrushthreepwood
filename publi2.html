@@ -46,14 +46,23 @@ const nat=(x,y)=>ctx.getTransform().inverse().transformPoint(new DOMPoint(x,y));
 const wld=(x,y)=>ctx.getTransform().transformPoint(new DOMPoint(x,y));
 function kf(K,t){if(t<=K[0][0])return K[0].slice(1);for(let i=1;i<K.length;i++)if(t<=K[i][0]){const u=ease(seg(t,K[i-1][0],K[i][0]));return K[i].slice(1).map((v,j)=>lerp(K[i-1][j+1],v,u))}return K[K.length-1].slice(1)}
 // brazo de 2 huesos (IK) en coordenadas del sprite
-function arm(u,f,S,E,Hh,T,sg){
+function arm(u,f,S,E,Hh,T,sg,ws){
  const L1=Math.hypot(E[0]-S[0],E[1]-S[1]),L2=Math.hypot(Hh[0]-E[0],Hh[1]-E[1]);
  const dx=T[0]-S[0],dy=T[1]-S[1],r=Math.hypot(dx,dy)||1,d=cl(r,Math.abs(L1-L2)+1,L1+L2-.5);
  const a1=Math.atan2(dy,dx)+sg*Math.acos(cl((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1));
  const ex=S[0]+L1*Math.cos(a1),ey=S[1]+L1*Math.sin(a1),g=(x,y)=>Math.atan2(-x,y);
  const r1=g(ex-S[0],ey-S[1])-g(E[0]-S[0],E[1]-S[1]);
  const r2=g(S[0]+dx/r*d-ex,S[1]+dy/r*d-ey)-g(Hh[0]-E[0],Hh[1]-E[1]);
- ctx.save();rotAt(S[0],S[1],r1);part(u);rotAt(E[0],E[1],r2-r1);part(f);const w=wld(Hh[0],Hh[1]);ctx.restore();return w}
+ ctx.save();rotAt(S[0],S[1],r1);if(ws)wideSleeve(u,S,E,ws);else part(u);rotAt(E[0],E[1],r2-r1);part(f);const w=wld(Hh[0],Hh[1]);ctx.restore();return w}
+// manga ensanchada: el sprite 'rup' (brazo de la derecha de pantalla) es una cuña muy estrecha al estar girado el comisario.
+// Se dibuja por filas: los bordes negros conservan su grosor y solo se estira el interior, centrado en el eje del hueso.
+const EXT={};
+function sleeveExt(u){if(EXT[u])return EXT[u];const im=IM[u],c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);
+ const d=g.getImageData(0,0,c.width,c.height).data,e=[];for(let y=0;y<c.height;y++){let a=-1,b=-1;for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>40){if(a<0)a=x;b=x}e.push([a,b])}return EXT[u]=e}
+function wideSleeve(u,S,E,tw){const im=IM[u],ex=sleeveExt(u),ox=A[u].x,oy=A[u].y,ax=S[0]-ox,ay=S[1]-oy,kx=(E[0]-S[0])/(E[1]-S[1]),B=18;
+ for(let y=0;y<im.height;y++){const x0=ex[y][0],x1=ex[y][1];if(x0<0)continue;const w=x1-x0+1,dw=Math.max(w,tw(y)),k=dw/w,cx=ax+(y-ay)*kx,dl=cx+(x0-cx)*k,h=Math.min(2,im.height-y),b=Math.min(B,Math.floor((w-2)/3));
+  if(dw>w+.5&&b>=3){ctx.drawImage(im,x0,y,b,h,ox+dl,oy+y,b,h);ctx.drawImage(im,x0+b,y,w-2*b,h,ox+dl+b,oy+y,dw-2*b,h);ctx.drawImage(im,x1+1-b,y,b,h,ox+dl+dw-b,oy+y,b,h)}
+  else ctx.drawImage(im,x0,y,w,h,ox+dl,oy+y,dw,h)}}
 // guion
 const LN=[['cop','¡Comisario!! Hemos interceptado otro cargamento de libretas de ciencias!!'],['com','Déjame ver...'],['com','¡No puede ser!! Han quitado todas las unidades!!'],['cop','Lo peor no es eso, mi comisario. Sabemos que iban a distribuirlas en los institutos de la zona.'],['com','Esta vez hemos llegado a tiempo, pero hay que acabar con esto. No quiero libretas sin unidades en mi ciudad. Llama a Andy y los chicos, que lleven las escuadras y cartabones. Esto es trabajo para...'],['cop','Hay que ver qué bien le queda el uniforme a ese ajolote.'],['com','Ejem! eh, sí, claro.']];
 const T0=.8,WALK=1.5,X0=1520,X1=880,tA=T0+WALK,tRel=tA+1.1;let q=tA+1.7;
@@ -140,6 +149,8 @@ function copDraw(t,m){
  ctx.restore();
  if(t<tRel)stack(HW.cop.x-22,HW.cop.y+8,7)}
 // comisario
+const RUPT=[[0,30],[40,56],[60,64],[90,88],[150,108],[220,122],[253,128]];
+const RUPW=y=>{for(let i=1;i<RUPT.length;i++)if(y<=RUPT[i][0])return lerp(RUPT[i-1][1],RUPT[i][1],(y-RUPT[i-1][0])/(RUPT[i][0]-RUPT[i-1][0]));return RUPT[RUPT.length-1][1]};
 const KS=.375,CMX=705,CMY=445,SL=[215,385],EL=[205,575],HL=[200,775],SR=[598,385],ER=[625,575],HR=[632,775];
 function comBody(t,m,an){
  const turn=t<tA+.15?0:1;ctx.save();ctx.beginPath();ctx.rect(0,0,W,440);ctx.clip();
@@ -156,7 +167,7 @@ function comArms(t){
  ctx.save();ctx.beginPath();ctx.rect(0,0,W,440+160*act);ctx.clip();
  ctx.translate(CMX,CMY+Math.sin(t*1.6));ctx.scale(KS,KS);ctx.translate(-420,-700);
  const N=kf(Nk,t),F=kf(Fk,t),_p=punch(t,F),n=nat(N[0],N[1]),f=nat(F[0],F[1]);
- HW.cn=arm('rup','rfo',SR,ER,HR,[n.x,n.y],-1);arm('lup','lfo',SL,EL,HL,[f.x,f.y],1);ctx.restore()}
+ HW.cn=arm('rup','rfo',SR,ER,HR,[n.x,n.y],-1,RUPW);arm('lup','lfo',SL,EL,HL,[f.x,f.y],1);ctx.restore()}
 // objetos
 const COL=['#b8433a','#3f7d4a','#3b5aa6','#c99a2e','#7a4a8a','#2f8a8a','#b8433a'];
 function stack(cx,by,n){for(let i=0;i<n;i++){const y=by-(i+1)*9,j=((i*37)%7)-3;ctx.fillStyle='#14110e';ctx.fillRect(cx-46+j,y,92,10);ctx.fillStyle=COL[i%7];ctx.fillRect(cx-43+j,y+1,86,6);ctx.fillStyle='#efe9d6';ctx.fillRect(cx-39+j,y+7,80,2)}}

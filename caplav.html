@@ -1024,11 +1024,27 @@ onkeydown=e=>{if(ADS.p)return;if(e.key=='Escape'){e.preventDefault();if(S&&S.ph=
 onkeyup=e=>{const k=KM[e.key];if(k)keys[k]=0};
 [['bl','l'],['bul','lj'],['bj','j'],['bur','rj'],['br','r']].forEach(([id,k])=>{const b=$(id),ks=[...k];b.onpointerdown=e=>{e.preventDefault();ks.forEach(x=>keys[x]=1)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>ks.forEach(x=>keys[x]=0)});
 cv.onclick=e=>{if(adHit(e))return;if(mode!='scene'||!S||S.ph!='pick')return;const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width+cam;cs.forEach(o=>{if(Math.abs(px-o.x)<20)pick(o.i)})};
-/* Truco: ↑↑↑ ←←← →→→ salta al principio del recorrido de la escena siguiente */
-(function(){const SEQ=['ArrowUp','ArrowUp','ArrowUp','ArrowLeft','ArrowLeft','ArrowLeft','ArrowRight','ArrowRight','ArrowRight'];let h=[];
- addEventListener('keydown',e=>{if(e.repeat||ADS.p||(document.activeElement&&document.activeElement.tagName=='INPUT'))return;
-  h.push(e.key);if(h.length>SEQ.length)h.shift();
-  if(h.length==SEQ.length&&SEQ.every((k,i)=>k==h[i])){h=[];if(li+1<SC.length){go(li+1);const b=document.getElementById('go');if(b)b.click()}}},true)})();
+/* Truco: arriba arriba arriba, izq izq izq, dcha dcha dcha salta a la escena siguiente.
+   Todas las vías de entrada (teclado, botones táctiles/ratón, mando) se convierten en el mismo
+   evento "dirección" y se comparan con la secuencia, en cualquier modo (plataformas, escena,
+   batalla, final, mensajes...). Las diagonales ↖ ↗ cuentan como arriba+izq / arriba+dcha. */
+(function(){const SEQ=['U','U','U','L','L','L','R','R','R'];let h=[],lk=0;
+const fire=()=>{h=[];if(li+1>=SC.length)return;try{if(mode=='batt'&&AVS)volverAv();go(li+1);const b=document.getElementById('go');if(b)b.click()}catch(err){console.error(err)}};
+const feed=(...d)=>{if(ADS.p)return;h.push(d);if(h.length>SEQ.length)h.shift();if(h.length==SEQ.length&&SEQ.every((k,i)=>h[i].includes(k)))fire()};
+/* teclado: flechas, WASD (también por posición física) y espacio */
+const KD={ArrowUp:'U',w:'U',W:'U',' ':'U',ArrowLeft:'L',a:'L',A:'L',ArrowRight:'R',d:'R',D:'R'},CD={KeyW:'U',KeyA:'L',KeyD:'R'};
+addEventListener('keydown',e=>{lk=performance.now();if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+ const inp=document.activeElement&&document.activeElement.tagName=='INPUT';let d=KD[e.key]||CD[e.code];
+ if(inp&&!/^Arrow/.test(e.key))d=null;if(d)feed(d)},true);
+addEventListener('keyup',()=>{lk=performance.now()},true);
+/* botones en pantalla: al pulsar (ratón, dedo, lápiz) o al activarlos sin puntero (lector de pantalla, control por voz, Enter) */
+[['bl',['L']],['bul',['U','L']],['bj',['U']],['bur',['U','R']],['br',['R']]].forEach(([id,d])=>{const b=document.getElementById(id);if(!b)return;
+ b.addEventListener('pointerdown',()=>feed(...d),true);
+ b.addEventListener('click',e=>{if(e.detail===0&&performance.now()-lk>80)feed(...d)},true)});
+/* mando: cruceta o palanca izquierda */
+const gp={};(function poll(){try{const ps=navigator.getGamepads?navigator.getGamepads():[];for(const p of ps){if(!p)continue;const s=gp[p.index]||(gp[p.index]={}),B=i=>p.buttons[i]&&p.buttons[i].pressed,x=p.axes[0]||0,y=p.axes[1]||0,
+  st={U:B(12)||y<-.6,L:B(14)||x<-.6,R:B(15)||x>.6},d=['U','L','R'].filter(k=>st[k]&&!s[k]);Object.assign(s,st);if(d.length)feed(...d)}}catch(err){}requestAnimationFrame(poll)})();
+})();
 go(0);
 introStart();
 </script><script>(function(){var mq=matchMedia('(orientation:landscape) and (pointer:coarse)'),mp=matchMedia('(orientation:portrait) and (max-width:700px)'),pd=document.getElementById('pad'),sg=document.getElementById('stg'),rw=document.getElementById('rw'),bx=document.getElementById('box'),bp=document.getElementById('bp');
