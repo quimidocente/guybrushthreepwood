@@ -1024,6 +1024,11 @@ onkeydown=e=>{if(ADS.p)return;if(e.key=='Escape'){e.preventDefault();if(S&&S.ph=
 onkeyup=e=>{const k=KM[e.key];if(k)keys[k]=0};
 [['bl','l'],['bul','lj'],['bj','j'],['bur','rj'],['br','r']].forEach(([id,k])=>{const b=$(id),ks=[...k];b.onpointerdown=e=>{e.preventDefault();ks.forEach(x=>keys[x]=1)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>ks.forEach(x=>keys[x]=0)});
 cv.onclick=e=>{if(adHit(e))return;if(mode!='scene'||!S||S.ph!='pick')return;const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width+cam;cs.forEach(o=>{if(Math.abs(px-o.x)<20)pick(o.i)})};
+/* Truco: ↑↑↑ ←←← →→→ salta al principio del recorrido de la escena siguiente */
+(function(){const SEQ=['ArrowUp','ArrowUp','ArrowUp','ArrowLeft','ArrowLeft','ArrowLeft','ArrowRight','ArrowRight','ArrowRight'];let h=[];
+ addEventListener('keydown',e=>{if(e.repeat||ADS.p||(document.activeElement&&document.activeElement.tagName=='INPUT'))return;
+  h.push(e.key);if(h.length>SEQ.length)h.shift();
+  if(h.length==SEQ.length&&SEQ.every((k,i)=>k==h[i])){h=[];if(li+1<SC.length){go(li+1);const b=document.getElementById('go');if(b)b.click()}}},true)})();
 go(0);
 introStart();
 </script><script>(function(){var mq=matchMedia('(orientation:landscape) and (pointer:coarse)'),mp=matchMedia('(orientation:portrait) and (max-width:700px)'),pd=document.getElementById('pad'),sg=document.getElementById('stg'),rw=document.getElementById('rw'),bx=document.getElementById('box'),bp=document.getElementById('bp');
