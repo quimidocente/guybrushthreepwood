@@ -68,9 +68,9 @@ const LN=[['cop','¡Comisario! Ya están los informes de los ajustes de cuentas 
 const at=x=>LN.find(l=>l[1].startsWith(x)),PI=LN.indexOf(at('Hay que ver'));
 const T0=.8,WALK=1.5,X0=1520,X1=880,tA=T0+WALK,tRel=tA+1.1;let q=T0+.4;
 let TF0,TB,TP,ST,WK,TOFF;
-LN.forEach((l,i)=>{if(i==PI){TF0=LN[PI-1].e+1.3;TB=TF0+.9;TP=TB+.6;ST=[TP+1.2,TP+2.4,TP+3.6,TP+4.8];WK=ST[3]+.3+3;TOFF=WK+1.8+.5;q=TOFF+.7+.4}let c=0,pz=0;l.c=[0];for(const ch of l[1]){if(/[.,!?¡¿“”"…]/.test(ch))pz+=(ch=='.'?.22:ch==','?.15:(ch=='!'||ch=='?')?.12:0)/.81;else{c+=pz+1/17.01;pz=0}l.c.push(c)}c+=pz;l.s=q;l.e=q+c;q=l.e+(LN[i+1]&&LN[i+1][0]==l[0]?.4:.6)});
+LN.forEach((l,i)=>{if(i==PI){TF0=LN[PI-1].e+LN[PI-1].x+1.3;TB=TF0+.9;TP=TB+.6;ST=[TP+1.2,TP+2.4,TP+3.6,TP+4.8];WK=ST[3]+.3+3;TOFF=WK+1.8+.5;q=TOFF+.7+.4}let c=0,pz=0;l.c=[0];for(const ch of l[1]){if(/[.,!?¡¿“”"…]/.test(ch))pz+=(ch=='.'?.22:ch==','?.15:(ch=='!'||ch=='?')?.12:0)/.9;else{c+=pz+1/18.9;pz=0}l.c.push(c)}c+=pz;l.s=q;l.e=q+c;l.x=.1*c;q=l.e+l.x+(LN[i+1]&&LN[i+1][0]==l[0]?.4:.6)});
 const ZD=at('Déjame'),ZI=at('¡Es indignante'),ZU=at('¡Ninguno'),ZJ=at('Agente Johnson'),ZL=at('Llama a Andy'),ZT=ZL,ZY=at('Hay que ver'),ZE=at('Ejem'),
- CL=LN.filter(l=>l[0]=='cop'),ML=LN.filter(l=>l[0]=='com'),END=ZE.e+3,PU=ZI.e,tT0=PU+.55,tT1=ZU.e+.1,PC=.55;
+ CL=LN.filter(l=>l[0]=='cop'),ML=LN.filter(l=>l[0]=='com'),END=ZE.e+ZE.x+3,PU=ZI.e,tT0=PU+.55,tT1=ZU.e+.1,PC=.55;
 const FL=[];for(let o=1.25;ZD.s+o<ZI.s-.3;o+=.6)FL.push(o);
 const Nk=[[0,800,452],[ZD.s-.4,800,452],[ZD.s+.2,792,402],[ZD.s+.6,792,402],[ZD.s+1.1,800,452],[ZJ.s-.2,800,452],[ZJ.s+.3,792,402],[ZJ.s+.8,800,452],[END,800,452]];
 const Fk=[[0,625,473],[ZD.s+.3,625,473],[ZD.s+1.1,715,448]],PT=[];
@@ -198,7 +198,7 @@ function render(t){
  drawSub(t)}
 const FONT='46px VT323,"Courier New",monospace';document.fonts&&document.fonts.load('46px VT323').then(()=>LN.forEach(l=>delete l.w));
 function wrapL(l,maxW){if(l.w)return l.w;ctx.font=FONT;const ws=l[1].split(' '),out=[];let cur='';ws.forEach((w,i)=>{const sg=w+(i<ws.length-1?' ':'');if(cur&&ctx.measureText((cur+sg).trim()).width>maxW){out.push(cur);cur=sg}else cur+=sg});out.push(cur);return l.w=out}
-function drawSub(t){let l=null;for(const x of LN)if(t>=x.s)l=x;if(!l||t>l.e+1.2)return;
+function drawSub(t){let l=null;for(const x of LN)if(t>=x.s)l=x;if(!l||t>l.e+l.x+1.2)return;
  ctx.save();ctx.font=FONT;ctx.lineJoin='round';ctx.lineWidth=9;
  const L=wrapL(l,720),cop=l[0]=='cop',ax=cop?X1:705,by=cop?272:186,col=cop?'#6ec6ff':'#ffd54a',top=Math.max(40,by-(L.length-1)*40);let rem=shown(l,t-l.s);
  L.forEach((ln,i)=>{const w=ctx.measureText(ln.trim()).width,x=cl(ax-w/2,16,W-16-w),take=Math.min(rem,ln.length),txt=ln.slice(0,take);rem-=take;
