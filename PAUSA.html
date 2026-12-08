@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Método PAUSA</title>
+<meta name="claude:search" content="Ficha didáctica oscura con acentos de neón sobre el método PAUSA para resolver problemas contextualizados de Química en la PAU. Incluye una espiral de cinco pasos, una escalera de pasos, las 4 cajas de datos, una plantilla y dos ejemplos. También se puede llamar guía o estrategia de examen.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Unbounded:wght@600;800&display=swap">
+<style>
+:root{--bg:#0d0b21;--s:#171438;--s2:#221e52;--tx:#ecebff;--mu:#b4b1e2;--p:#ff3df0;--a:#22e5ff;--u:#ffe600;--g:#39ff88;--z:#b388ff;--o:#ff9f1c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(60rem 40rem at 90% -5%,#42207a66,transparent),radial-gradient(50rem 36rem at -10% 45%,#0b3f6244,transparent),var(--bg);color:var(--tx);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:72rem;margin:0 auto;padding:1rem 1.2rem 4rem}
+section{margin:4.5rem 0;--c:var(--a)}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.2;margin:0 0 1rem}
+h1{font-size:clamp(2.1rem,6vw,4rem);font-weight:800;color:var(--tx);background:linear-gradient(90deg,var(--p),var(--a),var(--u),var(--g),var(--z));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:clamp(1.25rem,3vw,1.85rem);color:var(--c);text-shadow:0 0 20px var(--c)}
+h2 u{text-decoration-thickness:3px;text-underline-offset:6px}
+h3{font-size:1.05rem}
+p,li{max-width:70ch}
+p{margin:.8rem 0}
+a{color:var(--a)}
+em{color:var(--mu)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;margin-top:1.5rem}
+.hero em{font-size:1.15rem}
+svg#sp{width:100%;max-width:26rem;justify-self:center;overflow:visible}
+#sp path{fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:d .6s ease-in-out forwards;filter:drop-shadow(0 0 5px var(--c))}
+#sp .n{opacity:0;animation:f .4s forwards;filter:drop-shadow(0 0 8px var(--c))}
+#sp circle{fill:var(--c)}
+#sp text{fill:var(--bg);font:800 15px Unbounded,sans-serif;text-anchor:middle;dominant-baseline:central}
+@keyframes d{to{stroke-dashoffset:0}}
+@keyframes f{to{opacity:1}}
+blockquote,.box{background:var(--s);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:14px;padding:1rem 1.2rem;box-shadow:0 0 30px -12px var(--c)}
+blockquote{margin:1.5rem 0;border-left:4px solid var(--c)}
+blockquote p{margin:0}
+.hero blockquote{--c:var(--p);font-size:1.25rem;margin-top:1.5rem}
+.w{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:32rem;font-size:.95rem}
+th{background:var(--s2);color:var(--c);text-align:left}
+th,td{padding:.6rem .8rem;border-bottom:1px solid #ffffff22;vertical-align:top}
+td:first-child{white-space:nowrap}
+.stairs{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;align-items:end;margin:1.5rem 0}
+.step{display:flex;flex-direction:column;min-height:calc(12rem + var(--i)*3.4rem);padding:1rem;background:linear-gradient(180deg,var(--s2),var(--s));border-top:4px solid var(--c);border-radius:6px 6px 0 0;box-shadow:0 -10px 30px -14px var(--c)}
+.step .L{font:800 3rem/1 Unbounded,sans-serif;color:var(--c);text-shadow:0 0 18px var(--c)}
+.step small,.box small{display:block;color:var(--mu);font-size:.78rem;margin-top:.6rem}
+.step h3{color:var(--c);margin:.1rem 0 0}
+.step p{margin:.1rem 0;font-size:.92rem}
+.t{margin-top:auto;align-self:flex-start;padding:.15rem .75rem;border:1px solid var(--c);border-radius:99px;color:var(--c);font-weight:700;font-size:.85rem}
+.step .t{margin-top:auto}
+.cajas{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1.2rem 0}
+.box h3{color:var(--c);margin:0}
+.box p{margin:.2rem 0}
+ol,ul{padding-left:1.2rem}
+li::marker{color:var(--c)}
+ol{list-style:none;counter-reset:n;padding:0}
+ol li{counter-increment:n;position:relative;padding-left:3rem;margin:.9rem 0}
+ol li::before{content:counter(n);position:absolute;left:0;top:0;width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;background:var(--c);color:var(--bg);font:800 .9rem Unbounded,sans-serif;box-shadow:0 0 14px var(--c)}
+.ck{list-style:none;padding:0}
+.ck li{margin:.7rem 0}
+.dn{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;align-items:start;margin:1.2rem 0 2.5rem}
+.dn span{padding:.6rem .8rem;background:var(--s);border-top:3px solid var(--c);border-radius:6px;font-weight:700;box-shadow:0 0 18px -8px var(--c)}
+.dn span:nth-child(2){margin-top:1.6rem}.dn span:nth-child(3){margin-top:3.2rem}.dn span:nth-child(4){margin-top:4.8rem}
+.dn.up{margin-top:0}.up span:nth-child(1){margin-top:4.8rem}.up span:nth-child(2){margin-top:3.2rem}.up span:nth-child(3){margin-top:1.6rem}.up span:nth-child(4){margin-top:0}
+.bt{margin-left:.5rem;padding:.3rem .9rem;border:1px solid var(--c);border-radius:99px;background:transparent;color:var(--c);font:700 .8rem Figtree,system-ui,sans-serif;text-shadow:none;cursor:pointer;vertical-align:middle;box-shadow:0 0 14px -4px var(--c)}
+.bt:hover,.bt:focus-visible{background:var(--c);color:var(--bg)}
+dialog{width:min(46rem,calc(100% - 2rem));max-height:calc(100% - 2rem);padding:0;background:var(--s);color:var(--tx);border:1px solid var(--c);border-radius:14px;box-shadow:0 0 50px -10px var(--c);overflow:auto}
+dialog::backdrop{background:#050310cc;backdrop-filter:blur(3px)}
+.dc{padding:.5rem 1.6rem 2rem}
+.dc h2{font-size:1.2rem}
+.dc h3{color:var(--c);margin-top:1.5rem}
+.dc p{max-width:none}
+.dc .eq{text-align:center;font-size:1.1rem;margin:1rem 0}
+.dc td:first-child{white-space:normal}
+.x{position:sticky;top:.6rem;float:right;margin:.6rem .6rem 0 0;width:2.4rem;height:2.4rem;border:1px solid var(--c);border-radius:50%;background:var(--bg);color:var(--c);font:700 1.4rem/1 Figtree,system-ui,sans-serif;cursor:pointer;z-index:1}
+.x:hover,.x:focus-visible{background:var(--c);color:var(--bg)}
+.cy{display:block;width:100%;max-width:32rem;margin:1.5rem auto 2.5rem;overflow:visible}
+.cy path{fill:none;stroke:var(--k);stroke-width:4;stroke-linecap:round;stroke-dasharray:9 9;animation:fl 1.2s linear infinite;filter:drop-shadow(0 0 5px var(--k))}
+.cy .nd rect{fill:var(--s2);stroke:var(--c);stroke-width:2;filter:drop-shadow(0 0 8px var(--c))}
+.cy .nd text{fill:var(--tx);font:800 16px Unbounded,sans-serif;text-anchor:middle;dominant-baseline:central}
+.cy .lb{font:700 16px Figtree,system-ui,sans-serif}
+@keyframes fl{to{stroke-dashoffset:-18}}
+.tpl{border-style:dashed}
+.tpl p{max-width:none}
+@media(max-width:60rem){
+.hero{grid-template-columns:1fr}
+.stairs{grid-template-columns:1fr}
+.step{min-height:0;margin-left:calc(var(--i)*1.2rem);border-radius:6px}
+}
+@media(max-width:34rem){.dn span{padding:.5rem;font-size:.82rem}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.cy path{animation:none}#sp path{animation:none;stroke-dashoffset:0}#sp .n{animation:none;opacity:1}}
+@media print{:root{--bg:#fff;--s:#fff;--s2:#eee;--tx:#000;--mu:#333}body{background:#fff}h1{background:none;-webkit-text-fill-color:#000}h2{color:#000;text-shadow:none}svg,.bt{display:none}.box,blockquote,.step,.dn span{box-shadow:none}.step{min-height:0}}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+<div>
+<h1>Método PAUSA</h1>
+<p><em>Problemas contextualizados de PAU</em></p>
+<blockquote><p><b>Un problema largo no es un problema difícil: es un problema desordenado.</b> Tu trabajo es ordenarlo, y luego, es la química de siempre.</p></blockquote>
+</div>
+<svg id="sp" viewBox="0 0 320 320" role="img" aria-label="P, A, U, S, A"></svg>
+</header>
+
+<p><b>¿Qué hace un cocinero?</b> No empieza echando cosas a la sartén: primero pone los ingredientes sobre la mesa, separa lo que va y lo que no, y prepara lo que hay que cortar. Luego cocina, y le sale rápido. Con <b>PAUSA</b> haces lo mismo con un problema.</p>
+
+<section>
+<h2>🧭 Los 5 pasos</h2>
+<div class="stairs">
+<div class="step" style="--c:var(--p);--i:0"><span class="L">P</span><h3><b>P</b>rimera lectura</h3><small>Qué hago</small><p>Primera lectura, a ritmo normal. Solo subrayo, no calculo nada. Al final me digo en <b>una frase</b>: «Hay que buscar..., sabiendo más o menos...»</p><span class="t">Tiempo 1,5 min</span></div>
+<div class="step" style="--c:var(--a);--i:1"><span class="L">A</span><h3><b>A</b>nalizo y <b>A</b>noto</h3><small>Qué hago</small><p>He leído antes las preguntas para saber qué buscar. Entonces hago la segunda lectura, <b>como si fuera la primera vez</b>. Lenta. Anoto cada dato <b>con su unidad</b> en una columna a la izquierda.</p><span class="t">Tiempo 2 min</span></div>
+<div class="step" style="--c:var(--u);--i:2"><span class="L">U</span><h3><b>U</b>bico los datos en 4 cajas</h3><small>Qué hago</small><p>Meto cada dato en su caja (te las explico abajo).</p><span class="t">Tiempo 2-3 min</span></div>
+<div class="step" style="--c:var(--g);--i:3"><span class="L">S</span><h3><b>S</b>igo el camino, para atrás y luego adelante</h3><small>Qué hago</small><p>Parto de lo que <b>piden</b> y voy hacia lo que <b>tengo</b>. Luego miro al revés: como ir de lo que <b>tengo</b> hacia lo que <b>piden</b>.</p><span class="t">Tiempo 2-3 min</span></div>
+<div class="step" style="--c:var(--z);--i:4"><span class="L">A</span><h3><b>A</b>seguro el resultado</h3><small>Qué hago</small><p>Compruebo y respondo con una <b>frase completa</b>.</p><span class="t">Tiempo 1 min</span></div>
+</div>
+<blockquote style="--c:var(--u)"><p>⏱️ <b>Los primeros minutos parecen tiempo perdido. Son los que más tiempo te ahorran.</b> La mayoría de errores de examen son «no vi ese dato» o «no leí la unidad». La segunda lectura rápida es una trampa: tu cerebro cree que ya se lo sabe y se salta cosas. Léela despacio, como si nunca la hubieras visto.</p></blockquote>
+</section>
+
+<section style="--c:var(--p)">
+<h2>📖 <u>P</u>rimera lectura: ¿de qué va?</h2>
+<p>¿Sabes leer o eres de los que pasean los ojos por los folios?</p>
+</section>
+
+<section style="--c:var(--a)">
+<h2>📋 <u>A</u>naliza y <u>A</u>nota</h2>
+<p>Además de volver a leer, pero despacio y con atención, después de la primera lectura del problema y también de las cuestiones, anota en una columna a la izquierda todos los datos (salvo si he descartado alguno que muy muy obviamente no influye).</p>
+</section>
+
+<section style="--c:var(--u)">
+<h2>📦 <u>U</u>bica los datos: las 4 cajas</h2>
+<p>Cada dato del enunciado va a <b>una</b> caja. Para decidir, hazte la pregunta del millón.</p>
+<div class="cajas">
+<div class="box" style="--c:#ff4d6d"><h3>🗑️ PAPELERA</h3><small>Qué va dentro</small><p>Es parte de la historia, pero no sirve para ningún cálculo.</p><small>❓ Pregunta del millón</small><p>«¿Lo voy a usar para calcular algo?» → <b>No</b></p><small>Ejemplos</small><p>Nombres, el año, la empresa, el animal, el precio</p></div>
+<div class="box" style="--c:#6f8dff"><h3>😴 DORMIDOS</h3><small>Qué va dentro</small><p>Podría influir, pero <b>no va a cambiar mi resultado</b>: o es constante o no influye en mi problema.</p><small>❓ Pregunta del millón</small><p>«Si cambio este dato, ¿cambia mi respuesta?» → <b>No</b></p><small>Ejemplos</small><p>Temperatura constante, mismo catalizador en todos los ensayos, ion espectador</p></div>
+<div class="box" style="--c:var(--g)"><h3>✅ A MANO</h3><small>Qué va dentro</small><p>Lo uso <b>tal cual</b> está escrito.</p><small>❓ Pregunta del millón</small><p>«¿Puedo meterlo ya en una fórmula?» → <b>Sí</b></p><small>Ejemplos</small><p>Concentraciones, volúmenes, tablas, la ecuación ajustada</p></div>
+<div class="box" style="--c:var(--o)"><h3>🔧 TALLER</h3><small>Qué va dentro</small><p>Todavía no me sirve: hay que <b>arreglarlo</b> o <b>fabricarlo</b>.</p><small>❓ Pregunta del millón</small><p>«¿Está en otras unidades, o no está pero se puede sacar?» → <b>Sí</b></p><small>Ejemplos</small><p>Mira abajo</p></div>
+</div>
+<h3 style="--c:var(--o)">🔧 El taller tiene dos herramientas</h3>
+<div class="cajas">
+<div class="box" style="--c:var(--o)"><p><b>Arreglar</b> (el dato está, pero con otra forma): g → mol, mg/L → mol/L, °C → K, min → s, % o riqueza → masa, absorbancia → concentración.</p></div>
+<div class="box" style="--c:var(--o)"><p><b>Fabricar</b> (el dato no está, pero se puede sacar): masa molar a partir de la fórmula, relación entre sustancias a partir de la ecuación ajustada, concentración tras hacer una mezcla, moles a partir de masa o volumen, moles sabiendo P, V y T, etc, etc.</p></div>
+</div>
+<blockquote><p>⚠️ <b>Los datos dormidos no se tiran hasta revisar que de verdad duermen para todos los apartados.</b> Un dato que duerme en el apartado a) puede despertarse en el c). Cuando cambies de apartado, <b>revisa las cajas</b>.</p></blockquote>
+</section>
+
+<section style="--c:var(--g)">
+<h2>🏃 <u>S</u>igue el camino: primero hacia atrás y luego adelante</h2>
+<p>No empieces por la fórmula. Primero fíjate en <b>qué te falta para tener la solución</b>; luego, en <b>cómo ir de tus datos a la solución</b>.</p>
+<ol>
+<li>Escribo <b>qué piden</b>, con su unidad bien escrita. (No escribo «cuánto queda de X», escribo «masa final de X, en gramos».)</li>
+<li>Me pregunto: <b>¿qué me falta para calcularlo?</b></li>
+<li>¿Lo tengo <b>A MANO</b>? Perfecto. ¿Lo veo en el <b>TALLER</b>? Lo arreglo o lo fabrico. ¿No está en ningún sitio? Vuelvo a preguntar: «¿y eso de qué cálculos podría salir?» (Ahora voy de los datos a la solución, hacia delante)</li>
+<li><u><b>Solo entonces elijo la fórmula</b></u> con consciencia.</li>
+</ol>
+<p>La tentación es escribir como un loco sin saber dónde voy a llegar. Pero si me tiro en plancha desde los datos a hacer cálculos, puedo llegar a un final muy lógico... pero que no sea el que me piden. Ambos caminos se cruzan, mira las dos vías empezando por lo que me piden para luego ver cómo puedo llegar ahí.</p>
+<svg class="cy" viewBox="0 0 460 300" role="img" aria-label="PIDEN, hacia atrás, TENGO, hacia delante"><defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--g);stroke:none;filter:none"/></marker><marker id="az" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--z);stroke:none;filter:none"/></marker></defs>
+<path d="M170 52C20 70 20 244 170 248" style="--k:var(--g)" marker-end="url(#ag)"/>
+<path d="M290 248C440 244 440 70 290 52" style="--k:var(--z)" marker-end="url(#az)"/>
+<g class="nd"><rect x="170" y="30" width="120" height="44" rx="10"/><text x="230" y="52">PIDEN</text></g>
+<g class="nd"><rect x="170" y="226" width="120" height="44" rx="10"/><text x="230" y="248">TENGO</text></g>
+<text class="lb" x="78" y="150" style="fill:var(--g)">hacia atrás</text>
+<text class="lb" x="382" y="150" text-anchor="end" style="fill:var(--z)">hacia delante</text></svg>
+<blockquote><p>🔑 <b>Primero el camino, después la fórmula.</b> Y los apartados se encadenan: lo que calculas en el a) suele servir en el b). No empieces de cero.</p></blockquote>
+</section>
+
+<section style="--c:var(--z)">
+<h2>✅ Asegúrate (paso A)</h2>
+<ul class="ck">
+<li>☐ <b>Unidades:</b> ¿son las que me pedían?</li>
+<li>☐ <b>Sentido común:</b> ¿tiene sentido un pH de 25? ¿Más masa al final que al principio? ¿Una concentración negativa?</li>
+<li>☐ <b>Releo la pregunta</b> con mi resultado al lado: ¿he calculado justo lo que preguntaban?</li>
+<li>☐ <b>Frase final con palabras del problema.</b> No basta «0,02». Escribe: «Por tanto, la concentración es 0,02 M y el agua <b>no</b> cumple el límite». En los problemas contextualizados casi siempre hay que <b>decidir o valorar</b> algo.</li>
+</ul>
+</section>
+
+<section style="--c:#8ea2ff">
+<h2>📄 Plantilla en blanco</h2>
+<div class="box tpl">
+<p><b>Problema:</b> …………………… <b>Apartado:</b> ……</p>
+<p><b>P · ¿De qué va?</b> (una frase): …………………………………………………………</p>
+<p><b>A · ¿Qué me dan y qué quieren?</b> (magnitud y unidad)</p>
+<ul><li>a) …</li><li>b) …</li><li>c) …</li></ul>
+<p><b>U · Mis 4 cajas</b></p>
+<div class="w"><table><thead><tr><th>Caja</th><th>Mis datos</th></tr></thead><tbody>
+<tr><td>🗑️ PAPELERA</td><td>…</td></tr>
+<tr><td>😴 DORMIDOS</td><td>…</td></tr>
+<tr><td>✅ A MANO</td><td>…</td></tr>
+<tr><td>🔧 TALLER · arreglar</td><td>…</td></tr>
+<tr><td>🔧 TALLER · fabricar</td><td>…</td></tr>
+</tbody></table></div>
+<p><b>S · Sigo camino hacia atrás y luego hacia delante</b></p>
+<div class="w"><table><thead><tr><th>PIDEN</th><th>NECESITO</th><th>¿DÓNDE LO TENGO? (a mano / taller)</th></tr></thead><tbody>
+<tr><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td></tr>
+</tbody></table></div>
+<p><b>A · Asegurar:</b> ☐ unidades ☐ sentido común ☐ releí la pregunta ☐ frase final</p>
+</div>
+</section>
+
+<section style="--c:var(--o)">
+<h2>✏️ Ejemplo 1 (hecho): el persulfato <button class="bt" data-d="d1">📄 Ver enunciado</button></h2>
+<p>Aquí tienes <b>solo el mapa</b>, sin resolver nada. Fíjate en cómo se ordena el enunciado.</p>
+<p><b>P · ¿De qué va?</b> Mezclo dos disoluciones, mido cuánto yodo aparece en 10 s y, con 4 experimentos, descubro cómo depende la velocidad de cada reactivo.</p>
+<p><b>A · Analizo y Anoto los datos.</b> (Los pongo en una columna a la izquierda con el título "datos", son los mismos del siguiente apartado)</p>
+<p><b>U · Las cajas</b></p>
+<div class="w"><table><thead><tr><th>Caja</th><th>Datos del problema</th></tr></thead><tbody>
+<tr><td>🗑️ PAPELERA</td><td>Tratamiento de aguas, el equipo de investigación, que el persulfato genera especies reactivas</td></tr>
+<tr><td>😴 DORMIDOS</td><td>El K⁺ (ion espectador) · la cubeta de 1,0 cm (ya va dentro del 120 de la calibración) · los 25 °C (iguales en los 4 experimentos; <b>despiertan en el apartado d</b>: la k es a 25 °C)</td></tr>
+<tr><td>✅ A MANO</td><td>Concentración de las dos «botellas» (0,050 y 0,100 mol/L) · volúmenes de la tabla · volumen final 50,0 mL · absorbancias · calibración A = 120·[I₂] · tiempo 10,0 s · [I₂] inicial = 0 · la ecuación ajustada · en el apartado e): las dos concentraciones nuevas</td></tr>
+<tr><td>🔧 TALLER · arreglar</td><td>Absorbancia → concentración de I₂ (despejando en la calibración)</td></tr>
+<tr><td>🔧 TALLER · fabricar</td><td>Concentración <b>después de mezclar</b> · velocidad a partir de lo que aparece en 10 s · órdenes (comparando experimentos) · k</td></tr>
+</tbody></table></div>
+<p><b>S · Camino hacia atrás y luego hacia delante, apartado por apartado</b></p>
+<div class="w"><table><thead><tr><th>Piden</th><th>Necesito</th><th>Dónde lo tengo</th></tr></thead><tbody>
+<tr><td>a) Concentraciones tras mezclar</td><td>Concentración de la botella, volumen que cojo, volumen final</td><td>Todo a mano</td></tr>
+<tr><td>b) Velocidad de cada experimento</td><td>Cuánto I₂ se forma y en cuánto tiempo</td><td>Tiempo a mano · I₂ en el taller (desde la absorbancia)</td></tr>
+<tr><td>c) Órdenes y ecuación de velocidad</td><td>Comparar experimentos en los que cambie <b>solo un</b> reactivo</td><td>Concentraciones del <b>a)</b> y velocidades del <b>b)</b></td></tr>
+<tr><td>d) Orden total y k</td><td>Ecuación del c), una velocidad y sus concentraciones</td><td>Todo viene de apartados anteriores</td></tr>
+<tr><td>e) Velocidad en condiciones nuevas</td><td>Ecuación, k y las dos concentraciones nuevas</td><td>Todo a mano</td></tr>
+</tbody></table></div>
+<p><b>Luego, hacia delante:</b> parto de lo que tengo (a mano y taller) y calculo en este orden: a) → b) → c) → d) → e).</p>
+<blockquote><p>💡 Fíjate: <b>del apartado c) en adelante no hay datos nuevos.</b> Todo el trabajo estaba en ordenar el a) y el b).</p></blockquote>
+</section>
+
+<section style="--c:var(--o)">
+<h2>🧩 Un ejemplo para practicar: Andy y la catalasa <button class="bt" data-d="d2">📄 Ver enunciado</button></h2>
+<p>Lee el problema con el método PAUSA y completa los ❓. Tienes la solución al final de la ficha.</p>
+<p><b>P · ¿De qué va?</b> Una enzima descompone agua oxigenada. Con 3 ensayos veo cómo depende la velocidad de la concentración, y luego decido si protege a Andy. <em>¿Cómo lo hubieras dicho tú con tus palabras? </em>❓</p>
+<p><b>A · Lee despacio y Anota los datos.</b></p>
+<p><b>U · Ubica los datos en cada caja</b></p>
+<div class="w"><table><thead><tr><th>Caja</th><th>Datos del problema</th></tr></thead><tbody>
+<tr><td>🗑️ PAPELERA</td><td>Andy, <em>Ambystoma mexicanum</em>, el gen CAT2, la regeneración de la branquia… ¿alguno más? ❓</td></tr>
+<tr><td>😴 DORMIDOS</td><td>¿Qué es igual en los tres ensayos? ❓ ¿Qué dos condiciones son constantes? ❓Cuidado: ¿en qué apartados <b>despiertan</b>?❓</td></tr>
+<tr><td>✅ A MANO</td><td>La ecuación ajustada · las tres concentraciones · ¿qué más?❓</td></tr>
+<tr><td>🔧 TALLER · arreglar</td><td>v₁ viene en mol/s y la quiero en mol/(L·s): ¿qué dato necesito? · ❓ v₂ y v₃ vienen en g/min: ¿qué tres cambios hay que hacer? · ❓ Convertir °C → ❓</td></tr>
+<tr><td>🔧 TALLER · fabricar</td><td>Masa molar del O₂ · ❓ ¿Cómo paso de «aparición de O₂» a «desaparición de H₂O₂»? · ❓ ¿Cómo paso de moles de gas a volumen?❓</td></tr>
+</tbody></table></div>
+<p><b>S · Camino hacia atrás y luego hacia delante</b> (apartado 2, volumen de O₂ por minuto)</p>
+<div class="dn"><span>PIDEN: mL de O₂ por minuto</span><span>◀── necesito ❓</span><span>◀── necesito ❓</span><span>◀── TENGO ❓</span></div>
+<div class="dn up"><span>TENGO ❓</span><span>──▶ calculo ❓</span><span>──▶ calculo ❓</span><span>──▶ PIDEN: mL de O₂ por minuto</span></div>
+</section>
+
+<section style="--c:var(--g)">
+<h2>🔑 Chuletario del ejercicio anterior</h2>
+<p><b>Solución del análisis del problema</b></p>
+<div class="w"><table><thead><tr><th>Caja</th><th>Datos</th></tr></thead><tbody>
+<tr><td>🗑️ PAPELERA</td><td>Nombre, especie, gen CAT2, regeneración de la branquia, estrés oxidativo, que el laboratorio hace los ensayos</td></tr>
+<tr><td>😴 DORMIDOS</td><td>Misma cantidad de extracto celular en los 3 ensayos (por eso la k es comparable)<br>18 °C y 1,00 atm (constantes entre ensayos)<br>«exotérmica»<br><b>Datos que luego despiertan/serán necesarios:</b><br>18 °C y 1,00 atm en el apartado 2 (volumen de gas)<br>«exotérmica» en el 3 (ΔH)<br>18 °C en el 4 (Arrhenius)</td></tr>
+<tr><td>✅ A MANO</td><td>Ecuación ajustada<br>[H₂O₂]₀ de los 3 ensayos<br>v₁ en mol/s<br>v₂ = v₃ en g/min<br>volumen 100 mL<br>masa atómica del O<br>R<br>fórmula de T(K)<br>en el apartado 2: 0,130 → 0,050 mol/L y límite de 240 s</td></tr>
+<tr><td>🔧 TALLER · arreglar</td><td>100 mL → 0,100 L y mol/s → mol/(L·s)<br>g/min → mol/s (masa molar y 60 s) → mol/(L·s)<br>°C → K</td></tr>
+<tr><td>🔧 TALLER · fabricar</td><td>Masa molar del O₂ (desde O = 16,0)<br>velocidad de desaparición del H₂O₂ (desde la del O₂ y los coeficientes de la ecuación)<br>volumen de O₂ (gas ideal con p, n, T)<br>tiempo que tarda en bajar la concentración (cuánto baja y a qué ritmo)</td></tr>
+</tbody></table></div>
+<p><b>Camino hacia atrás y luego hacia delante</b></p>
+<div class="w"><table><thead><tr><th>Piden</th><th>Necesito</th><th>Dónde lo tengo</th></tr></thead><tbody>
+<tr><td>1) v de los 3 ensayos; orden; ecuación; k</td><td>Las tres v en mol/(L·s), comparadas con las [H₂O₂]; luego v, [ ] y orden</td><td>Taller (arreglar) · comparación de ensayos</td></tr>
+<tr><td>2) mL de O₂ por min</td><td>Moles de O₂ por min y p, T</td><td>Taller (g → mol; °C → K) · R a mano</td></tr>
+<tr><td>2) ¿Llega a tiempo?</td><td>Cuánto baja la concentración, a qué ritmo, y compararlo con 240 s</td><td>Ritmo: apartado 1 y estequiometría · resto a mano</td></tr>
+<tr><td>3) Por qué orden 0; diagrama</td><td>Idea de <b>saturación</b> de la enzima; E_a baja, ΔH no cambia</td><td>Es cualitativo: va a la frase final</td></tr>
+<tr><td>4) Valorar los 45 °C</td><td>Arrhenius (k sube) <b>y</b> bioquímica (la catalasa es una proteína)</td><td>Aquí despierta la temperatura</td></tr>
+</tbody></table></div>
+<p><b>Luego, hacia delante:</b> desde las cajas, v de los 3 ensayos → orden, ecuación y k → mL de O₂ por min → ¿llega a tiempo? → apartados 3 y 4, con la frase final.</p>
+</section>
+
+<dialog id="d1" style="--c:var(--o)"><button class="x" aria-label="Cerrar">×</button><div class="dc">
+<h2>Problema de cinética química: oxidación en el tratamiento de aguas</h2>
+<p><em>Nivel: PAU – Química</em></p>
+<h3>Enunciado</h3>
+<p>En los procesos de tratamiento de aguas contaminadas se emplean diferentes agentes oxidantes capaces de transformar sustancias orgánicas perjudiciales en compuestos menos contaminantes. Uno de los oxidantes estudiados en este ámbito es el persulfato, ya que puede generar especies químicas muy reactivas capaces de degradar determinados contaminantes.</p>
+<p>Un equipo de investigación medioambiental quiere estudiar la velocidad a la que actúa este oxidante. Para ello, realiza en el laboratorio una reacción modelo entre los iones persulfato, presentes en una disolución de persulfato de potasio, y los iones yoduro, procedentes de una disolución de yoduro de potasio. Esta reacción produce yodo molecular, cuya concentración puede determinarse mediante un espectrofotómetro, gracias a que el yodo absorbe luz visible.</p>
+<p>La reacción química que tiene lugar es:</p>
+<p class="eq">S₂O₈²⁻ + 2 I⁻ → I₂ + 2 SO₄²⁻</p>
+<p>Para determinar la ley de velocidad de la reacción, se realizan cuatro experimentos diferentes. En todos ellos se utilizan una disolución de persulfato de potasio de concentración 0,050 mol L⁻¹ y una disolución de yoduro de potasio de concentración 0,100 mol L⁻¹.</p>
+<p>Se mezclan los volúmenes de ambas disoluciones indicados en la tabla y, posteriormente, se añade agua destilada hasta alcanzar siempre un volumen total de 50,0 mL. Todos los experimentos se realizan a una temperatura constante de 25 °C.</p>
+<p>Una vez iniciada cada reacción, se mide la absorbancia de la disolución mediante un espectrofotómetro equipado con una cubeta de paso óptico de 1,0 cm. La calibración del aparato permite relacionar la absorbancia con la concentración de yodo formado mediante la siguiente expresión:</p>
+<p class="eq">A = (120 L mol⁻¹) [I₂]</p>
+<p>En esta expresión, A es la absorbancia, que es una magnitud adimensional, y [I₂] representa la concentración de yodo expresada en mol L⁻¹.</p>
+<p>En todos los experimentos se considera que la concentración inicial de yodo es cero y que, durante los primeros 10,0 s, la velocidad de formación de yodo permanece aproximadamente constante.</p>
+<p>Los resultados experimentales obtenidos son los siguientes:</p>
+<div class="w"><table><thead><tr><th>Experimento</th><th>Volumen de persulfato (mL)</th><th>Volumen de yoduro (mL)</th><th>Absorbancia a los 10,0 s</th></tr></thead><tbody><tr><td>1</td><td>10,0</td><td>10,0</td><td>0,0288</td></tr><tr><td>2</td><td>20,0</td><td>10,0</td><td>0,0576</td></tr><tr><td>3</td><td>10,0</td><td>20,0</td><td>0,0576</td></tr><tr><td>4</td><td>20,0</td><td>20,0</td><td>0,1152</td></tr></tbody></table></div>
+<h3>Cuestiones</h3>
+<p><b>a)</b> Calcula las concentraciones iniciales de los iones persulfato y yoduro en cada uno de los cuatro experimentos, una vez mezcladas todas las disoluciones.</p>
+<p><b>b)</b> Calcula la concentración de yodo formada durante los primeros 10,0 s en cada experimento y determina la velocidad inicial de la reacción a partir de los datos de absorbancia.</p>
+<p><b>c)</b> Determina los órdenes parciales de reacción respecto a los iones persulfato y yoduro. Escribe la ecuación de velocidad correspondiente y justifica los resultados utilizando los datos experimentales.</p>
+<p><b>d)</b> Determina el orden total de la reacción y calcula el valor de la constante de velocidad a 25 °C, indicando sus unidades.</p>
+<p><b>e)</b> En un nuevo experimento se desea trabajar con concentraciones iniciales de persulfato de 0,015 mol L⁻¹ y de yoduro de 0,030 mol L⁻¹. Calcula la velocidad inicial de la reacción en estas condiciones.</p>
+</div></dialog>
+
+<dialog id="d2" style="--c:var(--o)"><button class="x" aria-label="Cerrar">×</button><div class="dc">
+<h2>Problema de Cinética Química (2,0 puntos)</h2>
+<p><b>El metabolismo acelerado de Andy el ajolote</b></p>
+<p>Un ajolote (<em>Ambystoma mexicanum</em>) está alojado en un acuario de investigación a 18 °C. Cuando regenera una branquia, su metabolismo celular se acelera bruscamente y genera un exceso de peróxido de hidrógeno (H₂O₂), una sustancia tóxica que puede provocar estrés oxidativo si no se elimina con rapidez.</p>
+<p>Las células de Andy utilizan el gen CAT2 para sintetizar la enzima <b>catalasa</b>, que facilita la descomposición exotérmica según la ecuación ajustada:</p>
+<p class="eq">2 H₂O₂(ac) → 2 H₂O(l) + O₂(g)  <small>(catalasa)</small></p>
+<p>Para evaluar la eficacia de la enzima, un laboratorio realiza tres ensayos a 18 °C y 1,00 atm, empleando en cada caso un volumen de 100 mL de disolución con la misma concentración de extracto celular de Andy y distintas concentraciones iniciales de H₂O₂. Los resultados experimentales medidos para la velocidad inicial de aparición de O₂ se recogen en la siguiente tabla:</p>
+<div class="w"><table><thead><tr><th>Experimento</th><th>[H₂O₂]₀ (mol·L⁻¹)</th><th>Velocidad de aparición de O₂</th></tr></thead><tbody><tr><td>1</td><td>0,050</td><td>2,0×10⁻⁵ mol·s⁻¹</td></tr><tr><td>2</td><td>0,100</td><td>3,84×10⁻² g·min⁻¹</td></tr><tr><td>3</td><td>0,200</td><td>3,84×10⁻² g·min⁻¹</td></tr></tbody></table></div>
+<h3>Cuestiones</h3>
+<p>Responde de forma razonada a las siguientes cuestiones:</p>
+<p><b>1. (0,5 puntos)</b> A partir de los datos de la tabla, expresa la velocidad inicial de reacción (<em>v</em>) en mol·L⁻¹·s⁻¹ para los tres experimentos. Deduce el orden de reacción respecto al H₂O₂, escribe la ecuación de velocidad y determina el valor numérico y las unidades de la constante cinética (<em>k</em>) a 18 °C.</p>
+<p><b>2. (0,5 puntos)</b> Calcula la velocidad de desaparición del H₂O₂ (en mol·L⁻¹·s⁻¹) y el volumen de O₂ liberado por minuto (en mL·min⁻¹) a 18 °C y 1,00 atm. Además, si durante un pico metabólico la concentración alcanza 0,130 mol·L⁻¹ y el tejido sufre daños si tarda más de 4,0 min (240 s) en descender hasta 0,050 mol·L⁻¹, justifica numéricamente si la catalasa de Andy protege sus células a tiempo.</p>
+<p><b>3. (0,5 puntos)</b> Explica desde un punto de vista cinético por qué la reacción catalizada por una enzima sigue un orden 0 en este intervalo de concentraciones. Dibuja un diagrama energético cualitativo que compare el proceso catalizado y sin catalizar, indicando cómo cambian la energía de activación (E<sub>a</sub>) y la variación de entalpía (ΔH).</p>
+<p><b>4. (0,5 puntos)</b> Un estudiante en prácticas propone calentar el acuario de Andy de 18 °C a 45 °C, argumentando que, según la ecuación de Arrhenius, aumentar la temperatura incrementará <em>k</em> y el H₂O₂ se eliminará más rápido. Evalúa críticamente esta propuesta desde los puntos de vista cinético y bioquímico.</p>
+<p><b>Datos:</b> Masa atómica: O = 16,0 u; R = 0,082 atm·L·mol⁻¹·K⁻¹; T(K) = T(°C) + 273.</p>
+</div></dialog>
+
+</main>
+<script>
+(function(){
+var C=['--p','--a','--u','--g','--z'],L='PAUSA',cx=160,cy=160,h='';
+function pt(t){var a=-Math.PI/2+t*2.7*2*Math.PI,r=146*(1-t)+14;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+for(var i=0;i<4;i++){var d='';for(var k=0;k<=40;k++){var q=pt((i+k/40)/4);d+=(k?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}
+h+='<path d="'+d+'" pathLength="1" style="--c:var('+C[i]+');animation-delay:'+(i*.55)+'s"/>'}
+for(var j=0;j<5;j++){var p=pt(j/4);
+h+='<g class="n" style="--c:var('+C[j]+');animation-delay:'+(j*.55)+'s"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="15"/><text x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'">'+L[j]+'</text></g>'}
+document.getElementById('sp').innerHTML=h;
+document.querySelectorAll('.bt').forEach(function(b){b.addEventListener('click',function(){document.getElementById(b.dataset.d).showModal()})});
+document.querySelectorAll('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()});d.querySelector('.x').addEventListener('click',function(){d.close()})})})();
+</script>
+</body>
+</html>
