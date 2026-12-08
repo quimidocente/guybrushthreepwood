@@ -64,13 +64,14 @@ function wideSleeve(u,S,E,tw){const im=IM[u],ex=sleeveExt(u),ox=A[u].x,oy=A[u].y
   if(dw>w+.5&&b>=3){ctx.drawImage(im,x0,y,b,h,ox+dl,oy+y,b,h);ctx.drawImage(im,x0+b,y,w-2*b,h,ox+dl+b,oy+y,dw-2*b,h);ctx.drawImage(im,x1+1-b,y,b,h,ox+dl+dw-b,oy+y,b,h)}
   else ctx.drawImage(im,x0,y,w,h,ox+dl,oy+y,dw,h)}}
 // guion
-const LN=[['cop','¡Comisario! Ya están los informes de los ajustes de cuentas en la zona del instituto.'],['cop','¡Ha sido terrible, en los últimos meses han caído los mejores!'],['cop','McArthur, Callahan, pequeño Joe, Wasosky, Susi “Boliexplosivo”... ¡hasta Zowie “Reglade3”!!'],['com','Déjame ver... ¡Es imposible!!'],['com','¿Pero cómo no van a salirles mal los ajustes de cuentas?!!'],['com','¡Ninguno puso las unidades!!! ¿Es que no saben que las unidades son sus amigas?!!'],['com','Agente Johnson, esto ya nos supera, es hora de tomar medidas.'],['com','Llama a Andy y los chicos y que lleven las escuadras y cartabones. Esto es trabajo para...'],['cop','Hay que ver qué bien le queda el uniforme a ese ajolote.'],['com','Ejem! eh, sí, claro.']];
+const LN=[['cop','¡Comisario! Ya están los informes de los ajustes de cuentas en la zona del instituto.'],['com','Déjame ver...'],['cop','¡Ha sido terrible, en los últimos meses han caído los mejores!'],['cop','McArthur, Callahan, pequeño Joe, Wasosky, Susi “Boliexplosivo”... ¡hasta Zowie “Reglade3”!!'],['com','¡Es indignante!!'],['com','¿Pero cómo no van a salirles mal los ajustes de cuentas?!!'],['com','¡Ninguno ha escrito las unidades!! ¿Es que no saben que las unidades son sus amigas?!!'],['com','Agente Johnson, esto ya nos supera, es hora de tomar medidas.'],['com','Llama a Andy y los chicos y que lleven las escuadras y cartabones. Esto es trabajo para...'],['cop','Hay que ver qué bien le queda el uniforme a ese ajolote.'],['com','Ejem! eh, sí, claro.']];
 const at=x=>LN.find(l=>l[1].startsWith(x)),PI=LN.indexOf(at('Hay que ver'));
 const T0=.8,WALK=1.5,X0=1520,X1=880,tA=T0+WALK,tRel=tA+1.1;let q=T0+.4;
 let TF0,TB,TP,ST,WK,TOFF;
 LN.forEach((l,i)=>{if(i==PI){TF0=LN[PI-1].e+1.3;TB=TF0+.9;TP=TB+.6;ST=[TP+1.2,TP+2.4,TP+3.6,TP+4.8];WK=ST[3]+.3+3;TOFF=WK+1.8+.5;q=TOFF+.7+.4}let c=0,pz=0;l.c=[0];for(const ch of l[1]){if(/[.,!?¡¿“”"…]/.test(ch))pz+=(ch=='.'?.22:ch==','?.15:(ch=='!'||ch=='?')?.12:0)/.81;else{c+=pz+1/17.01;pz=0}l.c.push(c)}c+=pz;l.s=q;l.e=q+c;q=l.e+(LN[i+1]&&LN[i+1][0]==l[0]?.4:.6)});
-const ZD=at('Déjame'),ZU=at('¡Ninguno'),ZJ=at('Agente Johnson'),ZL=at('Llama a Andy'),ZT=ZL,ZY=at('Hay que ver'),ZE=at('Ejem'),
- CL=LN.filter(l=>l[0]=='cop'),ML=LN.filter(l=>l[0]=='com'),END=ZE.e+3,PU=ZD.e,tT0=PU+.55,tT1=ZU.e+.1,PC=.55;
+const ZD=at('Déjame'),ZI=at('¡Es indignante'),ZU=at('¡Ninguno'),ZJ=at('Agente Johnson'),ZL=at('Llama a Andy'),ZT=ZL,ZY=at('Hay que ver'),ZE=at('Ejem'),
+ CL=LN.filter(l=>l[0]=='cop'),ML=LN.filter(l=>l[0]=='com'),END=ZE.e+3,PU=ZI.e,tT0=PU+.55,tT1=ZU.e+.1,PC=.55;
+const FL=[];for(let o=1.25;ZD.s+o<ZI.s-.3;o+=.6)FL.push(o);
 const Nk=[[0,800,452],[ZD.s-.4,800,452],[ZD.s+.2,792,402],[ZD.s+.6,792,402],[ZD.s+1.1,800,452],[ZJ.s-.2,800,452],[ZJ.s+.3,792,402],[ZJ.s+.8,800,452],[END,800,452]];
 const Fk=[[0,625,473],[ZD.s+.3,625,473],[ZD.s+1.1,715,448]],PT=[];
 function emit(t){const r=n=>{const s=Math.sin(t*91.7+n*12.9)*43758.5;return s-Math.floor(s)};
@@ -174,7 +175,7 @@ const COL=['#b8433a','#3f7d4a','#3b5aa6','#c99a2e','#7a4a8a','#2f8a8a','#b8433a'
 function stack(cx,by,n){for(let i=0;i<n;i++){const y=by-(i+1)*9,j=((i*37)%7)-3;ctx.fillStyle='#14110e';ctx.fillRect(cx-46+j,y,92,10);ctx.fillStyle=COL[i%7];ctx.fillRect(cx-43+j,y+1,86,6);ctx.fillStyle='#efe9d6';ctx.fillRect(cx-39+j,y+7,80,2)}}
 function book(t){
  if(t<ZD.s+.6||t>ZJ.s+.3)return;const u=t<ZJ.s-.2?ease(seg(t,ZD.s+.6,ZD.s+1.1)):1-ease(seg(t,ZJ.s-.2,ZJ.s+.3)),cx=lerp(792,765,u),cy=lerp(398,462,u);let p=0;
- [1.25,1.7,2.15].forEach(o=>{const s=seg(t,ZD.s+o,ZD.s+o+.35);if(s>0&&s<1)p=s});
+ FL.forEach(o=>{const s=seg(t,ZD.s+o,ZD.s+o+.35);if(s>0&&s<1)p=s});
  ctx.save();ctx.translate(cx,cy);ctx.scale(.9,.45);ctx.fillStyle='#14110e';ctx.fillRect(-50,-34,100,68);ctx.fillStyle=COL[0];ctx.fillRect(-47,-31,94,62);
  ctx.fillStyle='#f3efe2';ctx.fillRect(-44,-28,43,56);ctx.fillRect(1,-28,43,56);ctx.fillStyle='#9a9588';
  for(let y=-21;y<24;y+=7){ctx.fillRect(-40,y,35,1);ctx.fillRect(5,y,35,1)}
