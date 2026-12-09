@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PAUSA · Química 4º ESO</title>
+<meta name="claude:search" content="Ficha interactiva y oscura con neón para aprender el método PAUSA en problemas de Química de 4º de ESO. Incluye pestañas con los cinco pasos, un juego para clasificar datos en cuatro cajas, una cadena para ir de lo que piden a lo que tienes y una lista final. Se parece a una guía gamificada o estrategia de examen.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Unbounded:wght@600;800&display=swap">
+<style>
+:root{--bg:#0d0b21;--s:#171438;--s2:#221e52;--tx:#ecebff;--mu:#b4b1e2;--p:#ff3df0;--a:#22e5ff;--u:#ffe600;--g:#39ff88;--z:#b388ff;--o:#ff9f1c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(50rem 34rem at 90% -5%,#42207a66,transparent),radial-gradient(40rem 30rem at -10% 50%,#0b3f6244,transparent),var(--bg);color:var(--tx);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-wrap:break-word}
+main{max-width:54rem;margin:0 auto;padding:1rem 1.1rem 4rem}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;line-height:1.2;margin:0 0 .8rem}
+h2{font-size:clamp(1.15rem,3vw,1.5rem);color:var(--c,var(--a));text-shadow:0 0 18px var(--c,var(--a))}
+section{margin:3.2rem 0;--c:var(--a)}
+p{margin:.6rem 0}
+.hero{text-align:center;padding-top:1rem}
+.cap{width:5.33rem;height:auto;image-rendering:pixelated;display:block;margin:0 auto -.3rem;position:relative;z-index:1}
+.gr{width:4.6rem;height:.7rem;margin:0 auto;border-radius:50%;background:radial-gradient(closest-side,#000b,transparent)}
+@keyframes bo{50%{transform:translateY(-10px)}}
+h1{font-size:clamp(2.6rem,10vw,5rem);font-weight:800;background:linear-gradient(90deg,var(--p),var(--a),var(--u),var(--g),var(--z));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin:.2rem 0}
+.hero p{font-size:1.2rem;max-width:34rem;margin:.5rem auto}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin:1.6rem 0 .8rem}
+.tabs button{font:800 clamp(1.4rem,6vw,2.2rem) Unbounded,sans-serif;padding:.6rem 0;border:2px solid var(--c);border-radius:12px;background:var(--s);color:var(--c);cursor:pointer;text-shadow:0 0 14px var(--c)}
+.tabs button[aria-selected=true]{background:var(--c);color:var(--bg);text-shadow:none;box-shadow:0 0 24px -2px var(--c)}
+.panel{background:var(--s);border:1px solid var(--c);border-left:6px solid var(--c);border-radius:14px;padding:1.2rem 1.4rem;box-shadow:0 0 30px -14px var(--c);min-height:11rem}
+.panel .ic{font-size:2.4rem}
+.panel h3{font:800 1.2rem Unbounded,sans-serif;color:var(--c);margin:.2rem 0 .5rem}
+.panel .tm{display:inline-block;margin-top:.6rem;padding:.1rem .8rem;border:1px solid var(--c);border-radius:99px;color:var(--c);font-weight:700;font-size:.85rem}
+.key{margin-top:1rem;text-align:center;font-weight:700;color:var(--u)}
+details{background:var(--s);border:1px solid #ffffff33;border-radius:12px;padding:.7rem 1.1rem;margin:1rem 0}
+summary{cursor:pointer;font-weight:700;color:var(--o)}
+details p,details li{font-size:.97rem}
+.u{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:1rem;margin:1rem 0;align-items:start}
+.col{background:var(--s);border:1px solid var(--u);border-radius:14px;padding:.9rem;box-shadow:0 0 30px -14px var(--u);position:sticky;top:1rem}
+.col h3{font:800 1rem Unbounded,sans-serif;color:var(--u);margin:0 0 .7rem}
+.pool{display:flex;flex-direction:column;gap:.5rem;counter-reset:n}
+.pool .chip{width:100%;text-align:left;border-radius:12px;display:flex;gap:.7rem;align-items:center;border-color:#ffffff33;counter-increment:n}
+.pool .chip::before{content:counter(n);flex:none;width:1.7rem;height:1.7rem;display:grid;place-items:center;border-radius:50%;background:var(--u);color:var(--bg);font:800 .8rem Unbounded,sans-serif}
+.pool:empty::after{content:"🎉 ¡Columna vacía!";display:block;text-align:center;padding:1rem;color:var(--g);font-weight:700}
+.chip{font:700 .95rem Figtree,sans-serif;padding:.45rem .9rem;border-radius:99px;border:2px solid #ffffff55;background:var(--s2);color:var(--tx);cursor:pointer}
+.chip.sel{border-color:var(--u);box-shadow:0 0 18px var(--u);transform:scale(1.06)}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.bx{background:var(--s);border:2px dashed var(--c);border-radius:14px;padding:.8rem;cursor:pointer;color:var(--tx);text-align:left;font:inherit;min-height:9rem;box-shadow:0 0 24px -12px var(--c)}
+.bx b{color:var(--c);font:800 1rem Unbounded,sans-serif;display:block}
+.bx small{color:var(--mu);display:block;margin:.2rem 0 .5rem}
+.bx .chip{display:block;margin:.3rem 0;border-color:var(--c);cursor:default;font-size:.85rem;border-radius:10px}
+.bx.no{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#msg{margin:1rem 0;padding:.8rem 1.1rem;border-radius:12px;background:var(--s2);min-height:3.4rem}
+.bar{height:10px;border-radius:9px;background:var(--s2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--g));transition:width .4s}
+.chain{display:flex;flex-direction:column;align-items:center;gap:.3rem;margin:1.2rem 0}
+.blk{width:min(100%,32rem);padding:.8rem 1rem;border-radius:12px;background:var(--s2);border:2px solid var(--c);text-align:center;display:none;position:relative}
+.blk.on{display:block;animation:pop .45s}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.blk.go{background:var(--c);color:var(--bg);box-shadow:0 0 28px var(--c)}
+.blk b{display:block;font-size:.8rem;letter-spacing:.05em}
+.ar{display:none;color:var(--mu);font-size:1.3rem;line-height:1}
+.ar.on{display:block;animation:pop .45s}
+.ask{width:min(100%,32rem);font:800 1rem Unbounded,sans-serif;padding:.9rem 1rem;border-radius:14px;border:3px dashed var(--c);background:transparent;color:var(--c);cursor:pointer;animation:pl 1.3s ease-in-out infinite}
+.ask small{display:block;font:700 .75rem Figtree,sans-serif;opacity:.8;margin-top:.15rem}
+.ask.fwd{border-style:solid;background:var(--c);color:var(--bg)}
+@keyframes pl{50%{box-shadow:0 0 26px var(--c);transform:scale(1.03)}}
+.btn{display:block;margin:0 auto;font:800 1rem Unbounded,sans-serif;padding:.8rem 1.4rem;border-radius:99px;border:2px solid var(--c);background:transparent;color:var(--c);cursor:pointer;box-shadow:0 0 20px -6px var(--c)}
+.btn:hover,.btn:focus-visible{background:var(--c);color:var(--bg)}
+.ck{display:grid;gap:.6rem}
+.ck button{text-align:left;font:inherit;color:var(--tx);padding:.8rem 1rem;border-radius:12px;border:2px solid #ffffff44;background:var(--s);cursor:pointer}
+.ck button[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 18px -4px var(--c);background:var(--s2)}
+.ck button[aria-pressed=true]::before{content:"✅ "}
+.ck button[aria-pressed=false]::before{content:"⬜ "}
+.say{margin:2rem 0;padding:1rem 1.2rem;border-radius:14px;background:var(--s);border-left:5px solid var(--c);display:flex;gap:.9rem;align-items:center}
+.say span{font-size:2.2rem}
+@media(max-width:48rem){.u{grid-template-columns:1fr}.col{position:static}}
+@media(max-width:30rem){.boxes{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cap{animation:none}.bx.no{animation:none}.blk.on,.ar.on,.ask{animation:none}.bar i{transition:none}}
+@media print{:root{--bg:#fff;--s:#fff;--s2:#eee;--tx:#000;--mu:#333}body{background:#fff}h1{background:none;-webkit-text-fill-color:#000}h2{color:#000;text-shadow:none}.btn{display:none}}
+.jc{height:1.7em;width:auto;image-rendering:pixelated;vertical-align:-.4em;margin-right:.35em}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+<canvas class="cap" id="cp" width="52" height="68" role="img" aria-label="Jacinto el capibara"></canvas><div class="gr"></div>
+<h1>PAUSA</h1>
+<p><b>Un problema largo no es un problema difícil: es un problema desordenado.</b> Con PAUSA lo ordenas, y después es la química de siempre.</p>
+</header>
+
+<section>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+<p class="key">🔑 Primero el camino, después la fórmula.</p>
+</section>
+
+<section style="--c:var(--o)">
+<h2>🎯 Problemón: el cuerno de Pinchín</h2>
+<details open><summary>📄 Enunciado</summary>
+<p>Jacinto, un capibara, dirige un balneario termal. Su cliente más famoso, el unicornio Pinchín, tiene el cuerno cubierto de sarro, y el bote de limpiador cuesta 4,50 €. El bote es de salfumán (HCl comercial): <b>riqueza 36,5 % en masa, densidad 1,20 g/mL</b>. Jacinto toma 50 mL y los diluye con agua hasta 500 mL, a 25 °C.</p>
+<p>Raspa 10 g de sarro con una riqueza del 80 % en CaCO₃ (el resto es arena que no reacciona) y lo echa en la disolución: CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂. Recoge <b>2,2 g de CO₂</b>.</p>
+<ol><li>Masa de HCl puro de los 50 mL y moles.</li><li>Concentración final en g/L y mol/L.</li><li>Masa teórica de CO₂. ¿Había HCl suficiente?</li><li>Rendimiento. ¿Puede estar contento Jacinto?</li></ol>
+<p><small>Masas atómicas: H = 1; C = 12; O = 16; Cl = 35,5; Ca = 40.</small></p></details>
+</section>
+
+<section style="--c:var(--u)">
+<h2>📦 Paso U: manda cada dato a su caja</h2>
+<p>Toca un dato y luego toca su caja. Si fallas, Jacinto te da una pista.</p>
+<div class="u"><div class="col"><h3>📋 Datos</h3><div class="pool" id="pool"></div></div>
+<div class="boxes" id="boxes"></div></div>
+<div class="bar"><i id="bar"></i></div>
+<div id="msg" aria-live="polite"></div>
+</section>
+
+<section style="--c:var(--g)">
+<h2>🗺️ Paso S: el camino, primero hacia atrás</h2>
+<p>Empieza por lo que <b>piden</b> y pregúntate sin parar: <b>¿qué me falta?</b></p>
+<div class="chain" id="chain"></div>
+</section>
+
+<section style="--c:var(--z)">
+<h2>✅ Paso A: aseguro el resultado</h2>
+<div class="ck" id="ck" style="--c:var(--z)"></div>
+<div class="say" style="--c:var(--p)"><span>🦄</span><p><b>Pinchín dice:</b> «Un rendimiento de más del 100 % no es de genios: es que algo se ha torcido. Vuelve a las cajas.»</p></div>
+</section>
+
+</main>
+<script>
+(function(){
+var CD={"base": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAABECAYAAADOWhYqAAADn0lEQVR42u1ZXUhTYRh+thRaRYxIExvTgdhFQ3bREsYMhXYpERHJriKhC5FA7GaBV0UhKIFEl9GVGGNIdKkRpWS6G5F5oQymhyXLFUiIMyRPN53D2dk53/eesz8vvufmO9v3+7zP+7NvBxAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAPG6XvDQekTOJqFzrvZfGI/LSeET2uF2kvZ1WFs+l86glqUwiKrd0NFma46SoE4+FAQDK4plEVB7r91eN2Fi/X/WGXDoPAIjHwqCo1EDdRG+pB/e7AEAGgKcfUo5KEdGsre6rkKLAQVXHiBQAvHm7VvIdlaCRyloyencHgLsvFpHdKzgqrpD2AHpSdt2RR6YshTxulzw50AkA8Pqai0idPucqGf/61XJZ7jY03F3y3eF+QX1emVtXn0dnNk1VImU5KbMLSrbxXz5liYQynjcvl86rRrWV5bTqAMD1yFWShVPf/5YcktUq42/cvkZyd4XU5ECnacbjxpDX14xcOk9SaGi4G4f7BXj/j6e07QEvOYYVpaTMLj2GWLGjwCiG9NhaldRDGLWUNbQxRI2lBpYyrOzGg2J5s9YOKAo5zdShJoJaghJLTl7snDToSZkqxIodrd/WC9oztHQ0qW6nV8lZTt2pF1h1qYFnEWpBqxURVkKwfB+iYmtVstRWEiRCXl8zN460h+Sl7PaAVx1HIbcyt17eTx8jjM5sMslYrTNG5OzsXRWXK6dYVmK+JUJKEMZjYfQMztY8EfQMzkK5ZPISgqULnhUE701j+kkfc0z0+Sck30XrkxQolqk2qGcoUmj756HhoLaLpyFldlW3q4ZlWe6mkDE7nyGh7F7BMTUvyY9uerlWWkz+4S48t8CvMZR1eMpMzUtFVwiSy2ktE4+FMTKRYI5/+fgOd03emJGJBLT/OFHUqdovhXrC8MbKcjsA6Al6kT26xByztrzK7O/qDjD7PY0/sJCULLmb7bS9kJTgC7AJ/fp9UJaleWTIdUifHLYPSu/+bWcKNXEf1t5G6jAVMlpM2+erAxneubhJIehvNWx7Q37ugfoiIVt9CnpDftP9lZaUFLTJAQCePexDMrWDoL9Vbc+ev4Dj4yM4nY3M9vPHpCkhyvwv3zaK9k2mdvD+64YaGpYI6Ynp68fIRIL0bFZ/7M5nvXkgZTntAtTXgtWab6sOsZS6FboCAKrs2s+svuxewVHu/KpkHo/bVfTyVvuZ1Vep+QICJxD/AK47HKq93qxPAAAAAElFTkSuQmCC", "earL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAABECAYAAADOWhYqAAAAkklEQVR42u3VoQ3CQBSA4WuDqWhSWdGkojN0ju7CLkzABGhG6AIYBAkCSYJAFgV4DvEg3+fOXN6fy+WlxFvXVEvXVEukmcqcmGns0zT2KVJUmRPzFCmqzIkZ2joNbR0qavWtizb7Q/HTfyhizEdB5+u92M2n13m9ncPEZL/Q8XL7rx1kEwMAAAAAAAAAAAAAQDQPeGEdW20h108AAAAASUVORK5CYII=", "earR": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAABECAYAAADOWhYqAAAAlklEQVR42u3VsQ2CUBCA4YOOgoTSgoSCxgUYwZpB7NzFCZzA2hFYwNaEAegosXIBwfg03zfAJf97uVwEn1NXxVJXxbJmRp5STN810XdNrInKU4p5WROVpxLT7spod+XqqK8HjdOcnW/3bKt5yezQ6TJsEpVFYo6H/RIRcR0eMU5z9rM/9Pf3yCsAAAAAAAAAAAAAAMA7njN6HRrwyuR6AAAAAElFTkSuQmCC", "head": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAABECAYAAADOWhYqAAACQ0lEQVR42mNgGAWjgK6AkRaGyghw/idG3ZMP3xkHtYdgHjm+KIwo9ZZxq6juMaoZ9HhT/H9K9Mv6LaSKW5gGg2eoZQZVYuj+2qj/1Ey2isHLGAc8hoZFKScjwPn/8NxABgYGBobZc0/AxVOTLUgyB5te2+T1ZBcULJSGyOy5JxhKqiLg/I8vH5CkH1lvT9sKkgOEJjGED5y6+heFb6bNTFAPJTHEREvPkAsOzw0kunKma6GAHju4xKgJRks5UpLbq2+SWMXFuJ4TpZ+cvMREz+RGj2Q37JIcCy1jZ9Hyo1jl7SzkGU5d/UtUEU7TPEQo/7z6IQXxyNIjDBuPXWRgYGBg8LfSR1GDLB4XbQPJUxzPqJaPRpMcsQA9ZgiJD1ih8OLOa5It2XjsIjyp0douFlLyz+pKG6LUxkXbMDy4+xgj39hZyMPFFJRliTJrdaUNQ2j7kf/E5qNhl4dI9pCEiihOueDsqWQ5wjZ5Pcl2UeQhGQHO/3FWkgybD97Fq27t1GySPRWcPZUBX1Ww+eBdhjgrSaJb30TloScfvjO2bbsH4/7H1QkT43jGcHhuIINtMsRTvUV+BGMTl2de3HnNsPngXYa2bfdIqivJ6kRVeSn9X3TsOcPqShu8yQJXUsLnEZi+OCtJkj1D8agPLBmgO+7MdeKzponmP4wAoGTgkSqDe+jpm9juBXoMUmMEddiNbY+CUTAKRsEoGAWjYBSMglEwCkbBKBgFo2AUjIJRMApGwSgYBaNgFIyCUTAKRsEoIB4AAK091RaR7lgWAAAAAElFTkSuQmCC"};
+var J='<img class="jc" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAABECAYAAADOWhYqAAAFfklEQVR42u1bX0xbVRj/tXYJnc4QI1iwtpDijI4gD+vApmUjcW9OJAuTbEnjbObDmCa4PYw9m+0FsmQRY0I6FxIn2hBCeGTGYBEZNYYR0GyhASqyApowXShmgfqA93J6/5xz7r+WGL6Xw73nfN/5ft/fcy4A7NEOuYudWXexM7ub5NmNbN7k96LJ74UZoMySZzOyOUmDiQUsrmVswjyPHHI9TZ6lgMjNfa4DAIBk+m9RCQD4sfcUl6w3wt8AAJr8XpksvaAcZsX/5Q/rcBl1mnhI4LHYL6boYTcLjFFqaXnNFECGcsjnOoDmd142tXJ2fv6zoRwy5CEy3ncL2fQyuoud2Xi0GQDQEx0X35+L1GuSo8Qbigzo8o4pRaEnOo5LV1rF50fL85r4Sd7Oq32aDWI6oHORetS8dR0AIHiMpImZzZznI4eeynl+tDyPUGRAlT8vOUSGmxUUjzbrPi3YrUxQqXfU3plJDrMsWkh+w0cfXgVW1ssU35fuf8jFr6fa2fMZbvkIO0tzqBDksNI7vV/9oDjfUO/FxMymrITnPYdY+bOyUb4N5MtRDI7d274aBF7PvecQ78Nngts5VbRkWh7thRwvST3Del+wopCeXdW8yeDYPTHUrN7LoSV/Yh1BrrXhM0HMJ3+T5U1D/c53gwrfS1yyYh1BtFwbzfLm0f8uhzQDclWVqM6dbOvWpYRw2taylyFA7mJnNhwow9BIkrquv7tNM6iTbd3Us9zQSBLhQBn36Zs7h04c9cFVVYKe6LjqJay0aAnxaDNCkW1QXR+/zfSmGpj07CqGRpI4cdS33dvG+M5/Nq0FQQDVO/YQsY4gNSzUQol1wg5FBhAOlImGS8+uouXaKFeDtWkFI9DNW1P4Ip5UVO6nX/lT8/CrWzIDnA358P57NbLSzQPKobcYCBsqeYL3eiHlOxvyyWS7qko09SOblt6jFF43b03J3gmeY5EAQM1QSk2W5SXdHiIVkIJSUpSHWGAMechd7Mx2tR4EAHgqS3NAFT3jlK3/7NO7hhri+Qvyz8kbjzM7V5LhGfHni30PVL3Elb2puRWuJlf9orb7jbCexZeeXRWNqquxkt4BgCPHD3FZePr3TZmStFFY39B8mCvcBVBdrQdVGy0zhzyVpUjPrnJ56PyFOmw8zsDz33qesaLWw53DgqdScyv8OUTLHYGUckhK85MpUQmlkUcGmUO8ueSgeUbvARGAaHm1UQ/xeMiu5h3eQpBP4sklOyt3dhtJQal6iJY7ZNwWikgdXFUlYthJvWQ30ncKRbS+5GBZhLeh5QsIrSBY9k1hfjKlacz7NwVPZSkzj0glWSW7otYjruMBNzE8Y+zoo0QX+x5QwWjtM0rg9OxtScgZaZZm8GsCJCRhrCNI/UZgFYUiAxAumayCoOmCp4X8797G7SuN1DWnr36HxNenC1MUeCxjNfHqkOOhhT82FBd5ny9Cam5FDDsrLEsLNwGMmn6KgBbXMrYbd1LZj970MK00mviHKXg4zu4xPHJYnrlxJ5VzheAKOdIysY4g2jv7qeuvXzrJlMla097ZD/KLE493LDspFJIUb6y0sAOAkN+DxScvUNdM3Z2kztfU1VLn3fuWEU+kNIWb7rIdT6RQWUsH9Odf64YszQLD3YekxWFhXX739+7P5CV8aHsreYfqISVh5FxlAcCw9GIWBX91ueJ4LFDNVKjxeEDXnEDHAtWq+wsjV1EgiwMAfPJBIxLTS/BXl4vj088+h62tJ7Db91HHkW8TqoB4+L8fv5+zb2J6CYNj98XU0ARICkzaP9o7+7l+Vus/evkN/36IFKDnrwzN5NfVh2ieagq8AgCi28ln2tziWsZmlN+SyiP9dxjymTZnFv8e7dEupH8B+UYCeOnvQbcAAAAASUVORK5CYII=" alt=""> ';
+
+var CI={},cp=document.getElementById('cp'),cx=cp.getContext('2d'),fr=0,mo=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+['base','earL','earR','head'].forEach(function(k){var i=new Image();i.onload=function(){if(mo)draw()};i.src=CD[k];CI[k]=i});
+function ev(f,p,t,w){var v=Math.max(0,Math.sin(fr*f+p)-t)/(1-t);return Math.pow(v,w||1)}
+function draw(){if(!CI.head.complete||!CI.base.complete||!CI.earL.complete||!CI.earR.complete)return;
+cx.clearRect(0,0,52,68);cx.drawImage(CI.base,0,0);
+var ea=Math.round(ev(.052,1,.88,2)),eb=Math.round(ev(.047,4,.88,2));
+for(var j=0;j<10;j++){var d=j<6?1:0;cx.drawImage(CI.earL,0,j,52,1,-ea*d,j,52,1);cx.drawImage(CI.earR,0,j,52,1,eb*d,j,52,1)}
+cx.drawImage(CI.head,0,0);
+var cy=(fr+40)%210,bl=cy<7,gz=Math.round(Math.sin(fr*.009)*.9);cx.fillStyle='#1c1009';
+if(bl){cx.fillRect(gz+17,12,2,1);cx.fillRect(gz+33,12,2,1)}else{cx.fillRect(gz+17,11,2,3);cx.fillRect(gz+33,11,2,3)}}
+function loop(){fr++;draw();requestAnimationFrame(loop)}
+if(!mo)loop();
+var C=['--p','--a','--u','--g','--z'];
+var S=[
+['P','📖','Primera lectura','Lee todo una vez, a ritmo normal. Solo subrayas, no calculas nada. Cierra con <b>una frase</b>: «Hay que buscar… sabiendo más o menos…»','1,5 min'],
+['A','✍️','Analizo y anoto','Segunda lectura, <b>lenta</b>, como si fuera la primera vez. Apunta cada dato <b>con su unidad</b> en una columna a la izquierda.','2 min'],
+['U','📦','Ubico en 4 cajas','Cada dato va a <b>una</b> caja: papelera, dormidos, a mano o taller. ¡Pruébalo más abajo!','2-3 min'],
+['S','🗺️','Sigo el camino','Parto de lo que <b>piden</b> y voy hacia atrás. Después calculo hacia delante, desde lo que <b>tengo</b>.','2-3 min'],
+['A','✅','Aseguro','¿Unidades? ¿Tiene sentido? ¿He respondido a lo que preguntaban? Cierro con una <b>frase completa</b>.','1 min']];
+var tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+function show(i){
+[].forEach.call(tabs.children,function(b,j){b.setAttribute('aria-selected',j==i)});
+panel.style.setProperty('--c','var('+C[i]+')');
+panel.innerHTML='<span class="ic">'+S[i][1]+'</span><h3>'+S[i][0]+' · '+S[i][2]+'</h3><p>'+S[i][3]+'</p><span class="tm">⏱ '+S[i][4]+'</span>'}
+S.forEach(function(s,i){var b=document.createElement('button');b.textContent=s[0];b.setAttribute('role','tab');b.setAttribute('aria-label',s[2]);b.style.setProperty('--c','var('+C[i]+')');b.onclick=function(){show(i)};tabs.appendChild(b)});
+show(0);
+
+var B={p:['🗑️ PAPELERA','Es historia, no sirve para calcular','#ff4d6d','¿Lo voy a usar para calcular algo? Si la respuesta es no, a la papelera.'],
+d:['😴 DORMIDOS','No cambia mi resultado','#6f8dff','Si cambio este dato, ¿cambia mi respuesta? Si no cambia, duerme.'],
+m:['✅ A MANO','Lo uso tal cual','#39ff88','¿Puedo meterlo ya en una fórmula, tal como está? Entonces va a mano.'],
+t:['🔧 TALLER','Hay que arreglarlo o fabricarlo','#ff9f1c','¿Está en otras unidades o no está pero se puede sacar? Entonces va al taller.']};
+var D=[['Jacinto el capibara','p'],['El bote cuesta 4,50 €','p'],['Temperatura de 25 °C','d'],['20 % de arena en el sarro','d'],['Densidad 1,20 g/mL','m'],['Riqueza del salfumán 36,5 %','m'],['CO₂ recogido: 2,2 g','m'],['50 mL de salfumán… ¡los necesito en gramos!','t'],['Masa molar del HCl (no me la dan)','t'],['Moles de CO₂ (no me los dan)','t']];
+var pool=document.getElementById('pool'),boxes=document.getElementById('boxes'),msg=document.getElementById('msg'),bar=document.getElementById('bar'),sel=null,done=0,bx={};msg.innerHTML=J+'Empieza por el que quieras.';
+Object.keys(B).forEach(function(k){var e=document.createElement('button');e.className='bx';e.style.setProperty('--c',B[k][2]);e.innerHTML='<b>'+B[k][0]+'</b><small>'+B[k][1]+'</small>';e.onclick=function(){drop(k,e)};boxes.appendChild(e);bx[k]=e});
+D.forEach(function(d){var c=document.createElement('button');c.className='chip';c.textContent=d[0];c.onclick=function(){if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel');msg.innerHTML=J+'¿En qué caja va «'+d[0]+'»?'};c.dataset.k=d[1];pool.appendChild(c)});
+function drop(k,e){
+if(!sel){msg.innerHTML=J+'Primero toca un dato.';return}
+if(sel.dataset.k===k){sel.classList.remove('sel');e.appendChild(sel);sel.onclick=null;sel=null;done++;bar.style.width=done*10+'%';
+msg.textContent=done==D.length?'🦄 ¡Pinchín está orgulloso! Todos los datos ordenados. Ahora el problema ya no asusta.':'✅ ¡Bien! Caja correcta.'}
+else{e.classList.remove('no');void e.offsetWidth;e.classList.add('no');msg.innerHTML=J+'Casi. Pista de la caja que has elegido: <b>'+B[k][3]+'</b> Piénsalo otra vez.'}}
+
+var CH=[['🎯 PIDEN','Rendimiento de la reacción (%)'],['ME FALTA','La masa teórica de CO₂ (la real ya la tengo: 2,2 g)'],['ME FALTA','Los moles de CO₂ (la ecuación dice: 1 CaCO₃ da 1 CO₂)'],['ME FALTA','Los moles de CaCO₃ (masa pura ÷ masa molar)'],['📦 TENGO','Sarro: 10 g con riqueza 80 % (en el taller saco los gramos puros)']];
+var ch=document.getElementById('chain'),st=0,blk=[],arr=[],go=document.createElement('button');
+go.style.setProperty('--c','var(--g)');
+CH.forEach(function(c,i){var b=document.createElement('div');b.className='blk';b.style.setProperty('--c',i==0?'var(--p)':i==4?'var(--u)':'var(--g)');b.innerHTML='<b>'+c[0]+'</b>'+c[1];ch.appendChild(b);blk.push(b);if(i<4){var a=document.createElement('div');a.className='ar';a.textContent='⬇';ch.appendChild(a);arr.push(a)}});
+function lab(t,f){go.className='ask'+(f?' fwd':'');go.innerHTML=t}
+function place(){ch.insertBefore(go,blk[Math.min(st,4)].nextSibling)}
+function ini(){blk.forEach(function(b,i){b.classList.remove('go');if(i)b.classList.remove('on')});arr.forEach(function(a){a.classList.remove('on')});st=0;lab('¿Qué me falta?<small>toca aquí</small>');place()}
+blk[0].classList.add('on');ini();
+go.onclick=function(){
+if(st<4){st++;arr[st-1].classList.add('on');blk[st].classList.add('on');if(st==4)lab('➡️ Ahora, hacia delante',1);place()}
+else if(st==4){st=5;go.disabled=true;lab('Calculando…',1);for(var i=4;i>=0;i--)(function(i){setTimeout(function(){blk[i].classList.add('go');if(i==0){go.disabled=false;lab('🔁 Otra vez',1);st=6}},(4-i)*700)})(i)}
+else ini()};
+
+var K=['Unidades: ¿son las que me pedían?','Sentido común: ¿más producto que reactivo? ¿rendimiento mayor que 100 %?','Releo la pregunta con mi resultado al lado','Frase final con palabras del problema, no solo un número'];
+var ck=document.getElementById('ck');
+K.forEach(function(t){var b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};ck.appendChild(b)});
+})();
+</script>
+</body>
+</html>
