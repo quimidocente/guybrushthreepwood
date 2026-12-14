@@ -111,6 +111,13 @@ section{padding:2.5rem 0}
 .b6{--c:var(--lime);--g:rgba(163,255,79,.3);--t:6.3s}
 
 
+/* Laura: capibara + submenú */
+.laura-box{margin-top:1.4rem}
+.laura-btn .cap-wrap{width:4.5rem;height:4.5rem;flex:none;border-radius:12px;border:2px solid var(--c);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 10px var(--g)}
+.laura-btn canvas{width:2.7rem;height:auto;image-rendering:pixelated;display:block}
+.laura-btn .txt h3{font-size:1.5rem}
+.board-inner.lime{border-color:var(--lime);background:rgba(163,255,79,.05);box-shadow:0 0 22px rgba(163,255,79,.35),inset 0 0 22px rgba(163,255,79,.15)}
+
 /* Ajolote */
 .ajo{--x0:-30vw;--x1:115vw;--y0:60vh;--y1:60vh;--fx:1;--rot:0deg;position:fixed;left:0;top:0;width:clamp(170px,22vw,300px);z-index:0;pointer-events:none;opacity:0}
 @keyframes swim{0%{transform:translate(var(--x0),var(--y0));opacity:0}6%{opacity:.85}60%{opacity:.85}66%{transform:translate(var(--x1),var(--y1));opacity:0}100%{transform:translate(var(--x1),var(--y1));opacity:0}}
@@ -261,6 +268,29 @@ footer{padding:2.5rem 0 3rem;color:var(--muted);font-size:.95rem}
         <span class="go">Quiero explorar</span>
       </a>
     </div>
+
+    <div class="laura-box">
+      <button type="button" class="tile bach laura-btn a2" id="lauraBtn" aria-expanded="false" aria-controls="lauraBoard">
+        <span class="cap-wrap" aria-hidden="true"><canvas id="lauraCap" width="52" height="80"></canvas></span>
+        <span class="txt">
+          <h3>Hola, soy Laura</h3>
+          <p>Vengo a solucionar tus peores problemas... de ciencias</p>
+        </span>
+        <span class="chev" aria-hidden="true">&#9662;</span>
+      </button>
+      <div class="board-wrap" id="lauraBoard" role="region" aria-label="Contenidos de Laura">
+        <div class="board">
+          <div class="board-inner lime">
+            <div class="mini-grid">
+              <a class="tile mini b1" style="--i:0" href="Laura1Bcho.html">
+                <div class="sym">1º</div>
+                <div><h3>Laura llega a 1º de Bachillerato!!</h3></div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="bachillerato">
@@ -360,6 +390,59 @@ footer{padding:2.5rem 0 3rem;color:var(--muted);font-size:.95rem}
     b.setAttribute('aria-expanded',open);
     if(open)setTimeout(function(){w.scrollIntoView({behavior:'smooth',block:'nearest'})},300);
   });
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('lauraBtn'),w=document.getElementById('lauraBoard');
+  b.addEventListener('click',function(){
+    var open=!w.classList.contains('open');
+    w.classList.toggle('open',open);
+    b.setAttribute('aria-expanded',open);
+    if(open)setTimeout(function(){w.scrollIntoView({behavior:'smooth',block:'nearest'})},300);
+  });
+})();
+</script>
+<script>
+(function(){
+var CD={"base": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAABECAYAAADOWhYqAAADn0lEQVR42u1ZXUhTYRh+thRaRYxIExvTgdhFQ3bREsYMhXYpERHJriKhC5FA7GaBV0UhKIFEl9GVGGNIdKkRpWS6G5F5oQymhyXLFUiIMyRPN53D2dk53/eesz8vvufmO9v3+7zP+7NvBxAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAPG6XvDQekTOJqFzrvZfGI/LSeET2uF2kvZ1WFs+l86glqUwiKrd0NFma46SoE4+FAQDK4plEVB7r91eN2Fi/X/WGXDoPAIjHwqCo1EDdRG+pB/e7AEAGgKcfUo5KEdGsre6rkKLAQVXHiBQAvHm7VvIdlaCRyloyencHgLsvFpHdKzgqrpD2AHpSdt2RR6YshTxulzw50AkA8Pqai0idPucqGf/61XJZ7jY03F3y3eF+QX1emVtXn0dnNk1VImU5KbMLSrbxXz5liYQynjcvl86rRrWV5bTqAMD1yFWShVPf/5YcktUq42/cvkZyd4XU5ECnacbjxpDX14xcOk9SaGi4G4f7BXj/j6e07QEvOYYVpaTMLj2GWLGjwCiG9NhaldRDGLWUNbQxRI2lBpYyrOzGg2J5s9YOKAo5zdShJoJaghJLTl7snDToSZkqxIodrd/WC9oztHQ0qW6nV8lZTt2pF1h1qYFnEWpBqxURVkKwfB+iYmtVstRWEiRCXl8zN460h+Sl7PaAVx1HIbcyt17eTx8jjM5sMslYrTNG5OzsXRWXK6dYVmK+JUJKEMZjYfQMztY8EfQMzkK5ZPISgqULnhUE701j+kkfc0z0+Sck30XrkxQolqk2qGcoUmj756HhoLaLpyFldlW3q4ZlWe6mkDE7nyGh7F7BMTUvyY9uerlWWkz+4S48t8CvMZR1eMpMzUtFVwiSy2ktE4+FMTKRYI5/+fgOd03emJGJBLT/OFHUqdovhXrC8MbKcjsA6Al6kT26xByztrzK7O/qDjD7PY0/sJCULLmb7bS9kJTgC7AJ/fp9UJaleWTIdUifHLYPSu/+bWcKNXEf1t5G6jAVMlpM2+erAxneubhJIehvNWx7Q37ugfoiIVt9CnpDftP9lZaUFLTJAQCePexDMrWDoL9Vbc+ev4Dj4yM4nY3M9vPHpCkhyvwv3zaK9k2mdvD+64YaGpYI6Ynp68fIRIL0bFZ/7M5nvXkgZTntAtTXgtWab6sOsZS6FboCAKrs2s+svuxewVHu/KpkHo/bVfTyVvuZ1Vep+QICJxD/AK47HKq93qxPAAAAAElFTkSuQmCC", "earL": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAABECAYAAADOWhYqAAAAkklEQVR42u3VoQ3CQBSA4WuDqWhSWdGkojN0ju7CLkzABGhG6AIYBAkCSYJAFgV4DvEg3+fOXN6fy+WlxFvXVEvXVEukmcqcmGns0zT2KVJUmRPzFCmqzIkZ2joNbR0qavWtizb7Q/HTfyhizEdB5+u92M2n13m9ncPEZL/Q8XL7rx1kEwMAAAAAAAAAAAAAQDQPeGEdW20h108AAAAASUVORK5CYII=", "earR": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAABECAYAAADOWhYqAAAAlklEQVR42u3VsQ2CUBCA4YOOgoTSgoSCxgUYwZpB7NzFCZzA2hFYwNaEAegosXIBwfg03zfAJf97uVwEn1NXxVJXxbJmRp5STN810XdNrInKU4p5WROVpxLT7spod+XqqK8HjdOcnW/3bKt5yezQ6TJsEpVFYo6H/RIRcR0eMU5z9rM/9Pf3yCsAAAAAAAAAAAAAAMA7njN6HRrwyuR6AAAAAElFTkSuQmCC", "head": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAABECAYAAADOWhYqAAACQ0lEQVR42mNgGAWjgK6AkRaGyghw/idG3ZMP3xkHtYdgHjm+KIwo9ZZxq6juMaoZ9HhT/H9K9Mv6LaSKW5gGg2eoZQZVYuj+2qj/1Ey2isHLGAc8hoZFKScjwPn/8NxABgYGBobZc0/AxVOTLUgyB5te2+T1ZBcULJSGyOy5JxhKqiLg/I8vH5CkH1lvT9sKkgOEJjGED5y6+heFb6bNTFAPJTHEREvPkAsOzw0kunKma6GAHju4xKgJRks5UpLbq2+SWMXFuJ4TpZ+cvMREz+RGj2Q37JIcCy1jZ9Hyo1jl7SzkGU5d/UtUEU7TPEQo/7z6IQXxyNIjDBuPXWRgYGBg8LfSR1GDLB4XbQPJUxzPqJaPRpMcsQA9ZgiJD1ih8OLOa5It2XjsIjyp0douFlLyz+pKG6LUxkXbMDy4+xgj39hZyMPFFJRliTJrdaUNQ2j7kf/E5qNhl4dI9pCEiihOueDsqWQ5wjZ5Pcl2UeQhGQHO/3FWkgybD97Fq27t1GySPRWcPZUBX1Ww+eBdhjgrSaJb30TloScfvjO2bbsH4/7H1QkT43jGcHhuIINtMsRTvUV+BGMTl2de3HnNsPngXYa2bfdIqivJ6kRVeSn9X3TsOcPqShu8yQJXUsLnEZi+OCtJkj1D8agPLBmgO+7MdeKzponmP4wAoGTgkSqDe+jpm9juBXoMUmMEddiNbY+CUTAKRsEoGAWjYBSMglEwCkbBKBgFo2AUjIJRMApGwSgYBaNgFIyCUTAKRsEoIB4AAK091RaR7lgWAAAAAElFTkSuQmCC"};
+
+var CI={},cp=document.getElementById('lauraCap'),cx=cp.getContext('2d'),fr=0,mo=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+['base','earL','earR','head'].forEach(function(k){var i=new Image();i.onload=function(){if(mo)draw()};i.src=CD[k];CI[k]=i});
+var BWP={x:-3,y:5,l:1.1,r:1.4,tl:5,tr:5,a:-16,k:.9,h:.8,c:'#e942ff'},BWD=(BWP.c=['#e942ff','#c6f432','#ff5a5f','#22d3ff','#ff6a00','#a66bff','#39ff88','#ffb59a','#4d8dff','#ffe14d','#2ee6d6','#ff3d8b','#ff8c32','#d5a6ff','#9ff5cc','#ff8ae2','#7cc4ff','#ff6fb5','#9aa5ff','#ffb300'][(new Date().getDate()-1)%20]),BWF={ll:0,lr:1,cl:0,cr:1,kn:1},BWL=[[17,22,-8],[15,23,-7],[14,23,-6],[14,24,-5],[14,24,-4],[15,24,-3],[16,24,-2],[18,24,-1]],BCC=26.5,BCY=-2;
+var boc=document.createElement('canvas');boc.width=boc.height=160;var bcx=boc.getContext('2d');
+function bshade(h,f){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;function t(v){return Math.max(0,Math.min(255,Math.round(v*f)))}return 'rgb('+t(r)+','+t(g)+','+t(b)+')'}
+function blobe(sc,side,c,d,hl){BWL.forEach(function(r,i){
+var y0=Math.round(BCY+(r[2]-BCY)*sc),y1=Math.round(BCY+(r[2]+1-BCY)*sc),h=Math.max(1,y1-y0),xa=(r[0]-BCC)*sc,xb=(r[1]+1-BCC)*sc,w=Math.max(1,Math.round(xb-xa));
+cx.fillStyle=i>5?d:c;
+if(side<0)cx.fillRect(Math.round(BCC+xa),y0,w,h);else cx.fillRect(Math.round(BCC-xb),y0,w,h);
+if(i==1){cx.fillStyle=hl;var hw=Math.max(1,Math.round(2*sc));if(side<0)cx.fillRect(Math.round(BCC+xa)+Math.round(sc),y0,hw,h);else cx.fillRect(Math.round(BCC-xb)+w-Math.round(sc)-hw,y0,hw,h)}});if(BWP.h>0){var x0=19.5-2.5*BWP.h,x1=19.5+2.5*BWP.h,ya=-4-2*BWP.h,yb=-4+2*BWP.h,hy=Math.round(BCY+(ya-BCY)*sc),hh=Math.max(1,Math.round((yb-ya)*sc)),hx=side<0?BCC+(x0-BCC)*sc:BCC-(x1-BCC)*sc,hwd=Math.max(1,Math.round((x1-x0)*sc));cx.clearRect(Math.round(hx),hy,hwd,hh)}}
+function bbow(front){var c=BWP.c,d=bshade(c,.72),dd=bshade(c,.5),hl=bshade(c,1.4),k=BWP.k,f=front?1:0,i,main=cx;
+cx=bcx;bcx.setTransform(1,0,0,1,0,0);bcx.clearRect(0,0,160,160);cx.save();cx.translate(40+BWP.x,40+BWP.y);
+cx.fillStyle=dd;
+if((BWF.cl?1:0)==f)for(i=0;i<BWP.tl;i++)cx.fillRect(22-Math.floor(i/3),i,3,1);
+if((BWF.cr?1:0)==f)for(i=0;i<BWP.tr;i++)cx.fillRect(27+Math.floor(i/3),i,3,1);
+if((BWF.ll?1:0)==f)blobe(BWP.l,-1,c,d,hl);
+if((BWF.lr?1:0)==f)blobe(BWP.r,1,c,d,hl);
+if((BWF.kn?1:0)==f){var kw=Math.round(5*k),kh=Math.round(6*k);cx.fillStyle=d;cx.fillRect(Math.round(BCC-kw/2),Math.round(BCY-kh/2),kw,kh);cx.fillStyle=c;cx.fillRect(Math.round(BCC-kw/2)+1,Math.round(BCY-kh/2)+1,1,Math.max(1,kh-3))}
+cx.restore();cx=main;var px=BCC+BWP.x,py=BCY+BWP.y;cx.save();cx.translate(px,py);cx.rotate(BWP.a*Math.PI/180);cx.imageSmoothingEnabled=false;cx.drawImage(boc,-px-40,-py-40);cx.restore()}
+function ev(f,p,t,w){var v=Math.max(0,Math.sin(fr*f+p)-t)/(1-t);return Math.pow(v,w||1)}
+function daisy(){var d=new Date().getDate(),c=['#e942ff','#c6f432','#ff5a5f','#22d3ff','#ff6a00','#a66bff','#39ff88','#ffb59a','#4d8dff','#ffe14d','#2ee6d6','#ff3d8b','#ff8c32','#d5a6ff','#9ff5cc','#ff8ae2','#7cc4ff','#ff6fb5','#9aa5ff','#ffb300'][(d+6)%20],
+M=['..PPP..','..PPP..','PPCCCPP','PPCCCPP','PPCCCPP','.PP.PP.','.PP.PP.'];
+var x0=30,y0=36,y,x;cx.fillStyle='#3a1f0e';
+for(y=0;y<7;y++)for(x=0;x<7;x++)if(M[y][x]!='.'){cx.fillRect(x0+x-1,y0+y,3,1);cx.fillRect(x0+x,y0+y-1,1,3)}
+for(y=0;y<7;y++)for(x=0;x<7;x++)if(M[y][x]!='.'){cx.fillStyle=M[y][x]=='P'?c:(/#(ff[abde]|c6f)/.test(c)?'#8a4310':'#ffd000');cx.fillRect(x0+x,y0+y,1,1)}}
+function draw(){if(!CI.head.complete||!CI.base.complete||!CI.earL.complete||!CI.earR.complete)return;
+cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,52,80);cx.setTransform(1,0,0,1,0,12);bbow(false);cx.drawImage(CI.base,0,0);
+var ea=Math.round(ev(.052,1,.88,2)),eb=Math.round(ev(.047,4,.88,2));
+for(var j=0;j<10;j++){var d=j<6?1:0;cx.drawImage(CI.earL,0,j,52,1,-ea*d,j,52,1);cx.drawImage(CI.earR,0,j,52,1,eb*d,j,52,1)}
+cx.drawImage(CI.head,0,0);
+bbow(true);
+daisy();
+var cy=(fr+40)%210,bl=cy<7,gz=Math.round(Math.sin(fr*.009)*.9);cx.fillStyle='#1c1009';
+if(bl){cx.fillRect(gz+17,12,2,1);cx.fillRect(gz+33,12,2,1)}else{cx.fillRect(gz+17,11,2,3);cx.fillRect(gz+33,11,2,3)}}
+function loop(){fr++;draw();requestAnimationFrame(loop)}
+if(!mo)loop();
 })();
 </script>
 <script>
