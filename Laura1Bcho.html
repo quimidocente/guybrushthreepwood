@@ -215,6 +215,8 @@ body.lock{overflow:hidden}
 
 <section style="--c:var(--g)">
 <h2>🗺️ Paso R: Recorre el camino, primero hacia atrás</h2>
+<div id="lvl" role="group" aria-label="Nivel de ayuda" style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.4rem 0 .8rem"><button class="lv" data-l="0" aria-pressed="true">🛡️ Ir a lo más seguro</button><button class="lv" data-l="1" aria-pressed="false">🚀 Atrévete y aprende mejor</button><small style="color:var(--mu)">Atrévete: escribes tú el camino y los resultados.</small></div>
+<style>.lv{font:inherit;font-weight:700;padding:.45rem .9rem;border-radius:999px;border:2px solid var(--g);background:var(--s);color:var(--tx);cursor:pointer}.lv[aria-pressed=true]{background:var(--g);color:#000}</style>
 <p>Empieza por lo que <b>piden</b> y pregúntate sin parar: <b>¿qué necesito para calcularlo?</b> Elige la respuesta correcta. Cuando llegues a lo que <b>tienes</b>, calcula hacia delante: monta cada <b>factor de conversión</b> eligiendo su numerador y su denominador, siempre con todas las unidades (abajo, la unidad que quieres quitar), y <b>escribe tú el resultado</b> antes de seguir.</p>
 <div class="chain" id="chain"></div>
 
@@ -316,7 +318,7 @@ function fz(o){return typeof o=='string'?o:'<span class="fz"><span>'+o[0]+'</spa
 function pf(o){return typeof o=='string'?'':'× '}
 function q0(i){return cs||i?'':'<span>'+CP.fw.s+'</span> '}
 function pr(t){var a=CP.fw.T[t];return a[a.length-1].r}
-var fpool=[];
+var fpool=[],LV=0,HC={};
 function rtpl(r){return r.replace(/\d+(?:,\d+)?/g,function(m){return '<input class="ri" inputmode="decimal" autocomplete="off" aria-label="Resultado" data-v="'+m.replace(',','.')+'">'})}
 function tt(t){return t=='ME FALTA'?'':t}
 function meta(k){blk.forEach(function(b,i){b.classList.toggle('meta',i==k)});
@@ -324,30 +326,30 @@ arr.forEach(function(a,i){a.classList.toggle('now',i==k);if(i==k){a.textContent=
 function fwR(k,ops){if(ops)meta(k-1);var T=CP.fw.T[cs],i,h=cs?'<div class="tg">Tengo: <strong>'+pr(cs-1)+'</strong></div>':'';
 for(i=0;i<(ops?ci:T.length);i++)h+='<div class="dn">'+q0(i)+pf(T[i].o[0])+fz(T[i].o[0])+' → <strong>'+T[i].r+'</strong></div>';
 if(ops){var cu=T[ci];
-if(sb)h+='<div class="rl">'+q0(ci)+pf(cu.o[0])+fz(cu.o[0])+' → '+rtpl(cu.r)+'<button class="cb rchk">Comprobar</button></div><div class="fm"></div>';
+if(sb||LV)h+='<div class="rl">'+q0(ci)+(LV?'':pf(cu.o[0])+fz(cu.o[0]))+' → '+rtpl(cu.r)+'<button class="cb rchk">Comprueba tu respuesta</button></div><div class="fm"></div>';
 else if(typeof cu.o[0]!='string'){fpool=[];cu.o.forEach(function(o){o.forEach(function(e){if(fpool.indexOf(e)<0)fpool.push(e)})});sh(fpool);
 var op='<option value="">…</option>'+fpool.map(function(e,j){return '<option value="'+j+'">'+e+'</option>'}).join('');
-h+='<div class="bld">'+q0(ci)+'× <span class="fz"><span><select class="sn" aria-label="Numerador">'+op+'</select></span><span><select class="sd" aria-label="Denominador">'+op+'</select></span></span><button class="cb fchk">Comprobar</button></div><div class="fm"></div>'}
+h+='<div class="bld">'+q0(ci)+'× <span class="fz"><span><select class="sn" aria-label="Numerador">'+op+'</select></span><span><select class="sd" aria-label="Denominador">'+op+'</select></span></span><button class="cb fchk">Comprueba tu respuesta</button></div><div class="fm"></div>'}
 else{fo=sh(cu.o.map(function(o,j){return[j==0,o]}));h+='<div class="fos">'+oh(fo)+'</div><div class="fm"></div>'}}
-blk[k].fw.innerHTML=h;if(ops&&sb){var f=blk[k].fw.querySelector('.ri');if(f)f.focus()}}
+blk[k].fw.innerHTML=h;if(ops&&(sb||LV)){var f=blk[k].fw.querySelector('.ri');if(f)f.focus()}}
 function fwP(x){var k=N-1-cs;
-if(!x[0]){trk('fo');blk[k].fw.querySelector('.fm').innerHTML='Ese cálculo no sale de lo que tienes. Piénsalo con las unidades.';return}
+if(!x[0]){trk('fo');blk[k].fw.querySelector('.fm').innerHTML=hint('fo'+cs+'_'+ci,'Ese cálculo no sale de lo que tienes. Piénsalo con las unidades.','Mira lo que <b>tienes</b> ('+hv()+'): su unidad tiene que desaparecer, así que va <b>abajo</b>.','Pista fuerte: '+(typeof CP.fw.T[cs][ci].o[0]=='string'?'repasa la fórmula del enunciado y colócala con sus unidades.':'en el factor correcto, abajo va «'+CP.fw.T[cs][ci].o[0][1]+'».'));return}
 sb=1;fwR(k,1)}
 function fCheck(){var k=N-1-cs,box=blk[k].fw,fm=box.querySelector('.fm'),a=box.querySelector('.sn').value,b=box.querySelector('.sd').value;
 if(a===''||b===''){fm.textContent='Elige algo para el numerador y para el denominador.';return}
 var c=CP.fw.T[cs][ci].o[0],n=fpool[+a],d=fpool[+b];
 if(n==c[0]&&d==c[1]){sb=1;fwR(k,1);return}
-trk('fo');fm.innerHTML=(n==c[1]&&d==c[0])?'Casi: está al revés. La unidad que quieres quitar va <strong>abajo</strong>.':'Ese factor no sale de lo que tienes. Piénsalo con las unidades: abajo, la que quieres quitar.'}
+trk('fo');fm.innerHTML=(n==c[1]&&d==c[0])?'Casi: está al revés. La unidad que quieres quitar va <strong>abajo</strong>.':hint('fb'+cs+'_'+ci,'Ese factor no sale de lo que tienes. Piénsalo con las unidades: abajo, la que quieres quitar.','Tengo: '+hv()+'. ¿Qué unidad de esa tienes que quitar? Esa va en el <strong>denominador</strong>.','Pista fuerte: el denominador es «'+c[1]+'».')}
 function rCheck(){var k=N-1-cs,box=blk[k].fw,fm=box.querySelector('.fm'),bad=null,u=/%/.test(CP.fw.T[cs][ci].r)?'%':'';
-[].forEach.call(box.querySelectorAll('.ri'),function(i){var x=ev2(parseFloat(i.value.replace(',','.')),+i.dataset.v,u);i.style.borderColor=x[0]=='ok'?'var(--g)':'';if(x[0]!='ok'&&!bad)bad=x});
-if(bad){if([].some.call(box.querySelectorAll('.ri'),function(i){return i.value.trim()}))trk('fo');fm.textContent=bad[1];return}
+[].forEach.call(box.querySelectorAll('.ri'),function(i){var x=ev2(parseFloat(i.value.replace(',','.')),+i.dataset.v,u);i.style.borderColor=x[0]=='ok'?'var(--g)':'';if(x[0]!='ok'&&!bad){bad=x;bad.e=i.dataset.v}});
+if(bad){if([].some.call(box.querySelectorAll('.ri'),function(i){return i.value.trim()}))trk('fo');fm.innerHTML=/^Escribe/.test(bad[1])?bad[1]:hint('rc'+cs+'_'+ci,bad[1],'Escribe la operación en tu cuaderno con todas las unidades y tacha las que se cancelan: ¿cuál te queda?','Pista: debería estar entre '+rg(bad.e)+'.');return}
 fwNext()}
 function fwNext(){var T=CP.fw.T[cs],k=N-1-cs;sb=0;
 ci++;if(ci<T.length){fwR(k,1);return}
 fwR(k,0);cs++;ci=0;var u=blk[N-1-cs];u.classList.add('go');if(cs<N-1){u.firstChild.textContent='YA TENGO'}
 if(cs==N-1){trk('r');meta(-1);u.fw.innerHTML='<div class="tg">Ahora tengo: <strong>'+pr(cs-1)+'</strong> 🦄 ¡Es lo que pedían!</div>';ph=2;st=N-1;lab('🔁 Otra vez',1);go.style.display='';place();return}
 fwR(N-1-cs,1)}
-function ini(){meta(-1);ph=0;st=0;cs=0;ci=0;sb=0;blk.forEach(function(b,i){b.classList.remove('go');if(i)b.classList.remove('on');b.fw.innerHTML=''});arr.forEach(function(a){a.classList.remove('on','up','now');a.textContent='⬇';a.dataset.t='Necesito'});blk.forEach(function(b,i){b.firstChild.textContent=tt(CH[i][0])});oz.remove();go.style.display='';lab('¿Qué necesito para calcularlo?<small>toca aquí</small>');place()}
+function ini(){meta(-1);ph=0;st=0;cs=0;ci=0;sb=0;blk.forEach(function(b,i){b.classList.remove('go');if(i)b.classList.remove('on');b.fw.innerHTML=''});arr.forEach(function(a){a.classList.remove('on','up','now');a.textContent='⬇';a.dataset.t='Necesito'});blk.forEach(function(b,i){b.firstChild.textContent=tt(CH[i][0])});oz.remove();sop.remove();HC={};go.style.display='';lab('¿Qué necesito para calcularlo?<small>toca aquí</small>');place()}
 function bc(){ch.innerHTML='';blk=[];arr=[];N=CH.length;
 CH.forEach(function(c,i){var b=document.createElement('div');b.className='blk';b.style.setProperty('--c',i==0?'var(--p)':i==N-1?'var(--u)':'var(--g)');b.innerHTML='<b>'+tt(c[0])+'</b>'+c[1]+'<div class="fw"></div>';b.fw=b.querySelector('.fw');ch.appendChild(b);blk.push(b);if(i<N-1){var a=document.createElement('div');a.className='ar';a.textContent='⬇';a.dataset.t='Necesito';ch.appendChild(a);arr.push(a)}});
 blk[0].classList.add('on');ini()}
@@ -359,7 +361,7 @@ ch.onkeydown=function(e){if(e.key=='Enter'&&ph==1&&e.target.closest&&e.target.cl
 ch.onclick=function(z){if(ph==1){if(z.target.closest('.fchk')){fCheck();return}if(z.target.closest('.rchk')){rCheck();return}}var b=z.target.closest('.fo');if(!b)return;var x=fo[+b.dataset.j];
 if(ph==1){fwP(x);return}
 if(x[0]==st+1){oz.remove();st++;arr[st-1].classList.add('on');blk[st].classList.add('on');lab(st==N-1?'➡️ Calcula hacia delante':'¿Qué necesito para calcularlo?<small>toca aquí</small>',st==N-1);go.style.display='';place()}
-else{trk('fr');oz.querySelector('.fm').innerHTML='Casi, pero hay algo que no cuadra: fíjate bien en la operación y en los datos.'}};
+else{trk('fr');oz.querySelector('.fm').innerHTML=hint('fr'+st,'🦄 Pregúntate: ¿qué necesito saber ya para calcular lo de arriba? Piensa en la magnitud y su unidad.','Mira la <b>unidad</b> de lo que quieres calcular y busca qué la conecta con un dato: ¿una fórmula, una proporción de la ecuación o un cambio de unidades?','Pista fuerte: busca la opción que empieza por «'+CH[st+1][1].replace(/<[^>]*>/g,'').split(' ').slice(0,3).join(' ')+'…».')}};
 function ev2(v,e,u){if(isNaN(v))return['no','Escribe un número (con coma o punto).'];var r=v/e;
 if(Math.abs(r-1)<=.02)return['ok','✅ Correcto'];
 if(u=='%'&&v>100)return['no','Un rendimiento no puede pasar del 100 %.'];
@@ -372,31 +374,70 @@ pool.innerHTML='';sel=null;done=0;tot=P.d.length;bar.style.width='0';
 Object.keys(bx).forEach(function(k){bx[k].querySelector('.n').textContent='0'});
 sh(P.d.slice()).forEach(function(d){var c=document.createElement('button');c.className='chip';c.textContent=d[0];c.dataset.k=d[1];c.onclick=function(){if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel');msg.innerHTML=J+'¿A qué apartado va «'+d[0]+'»?'};pool.appendChild(c)});
 msg.innerHTML=J+'Elige un dato y ponlo en su apartado.';
-CH=P.c;CP=P;bc();rsm.textContent='';resetUI();
-rs.innerHTML=P.q.map(function(q,qi){if(q.c)return '';return '<div class="rq" data-qi="'+qi+'"><p><b>'+(qi+1)+'.</b> '+(q.ck||q.t)+'</p>'+q.f.map(function(f,fi){return '<div class="fr"><span>'+f[0]+':</span><input inputmode="decimal" autocomplete="off" aria-label="'+f[0]+'" data-v="'+f[2]+'" data-u="'+f[1]+'"><span>'+f[1]+'</span><em></em></div>'}).join('')+'<button class="cb">Comprobar</button></div>'}).join('');document.getElementById('cc').hidden=!rs.innerHTML}
+CH=P.c;CP=P;bc();rsm.textContent='';resetUI();ckUpd();
+rs.innerHTML=P.q.map(function(q,qi){if(q.c)return '';return '<div class="rq" data-qi="'+qi+'"><p><b>'+(qi+1)+'.</b> '+(q.ck||q.t)+'</p>'+q.f.map(function(f,fi){return '<div class="fr"><span>'+f[0]+':</span><input inputmode="decimal" autocomplete="off" aria-label="'+f[0]+'" data-v="'+f[2]+'" data-u="'+f[1]+'"><span>'+f[1]+'</span><em></em></div>'}).join('')+'<button class="cb">Comprueba tu respuesta</button></div>'}).join('');document.getElementById('cc').hidden=!rs.innerHTML}
 rs.onclick=function(e){var b=e.target.closest('.cb');if(!b)return;
-[].forEach.call(b.parentNode.querySelectorAll('.fr'),function(r){var i=r.querySelector('input'),em=r.querySelector('em'),x=ev2(parseFloat(i.value.replace(',','.')),+i.dataset.v,i.dataset.u);em.className=x[0];em.textContent=x[1]});
+[].forEach.call(b.parentNode.querySelectorAll('.fr'),function(r){var i=r.querySelector('input'),em=r.querySelector('em'),x=ev2(parseFloat(i.value.replace(',','.')),+i.dataset.v,i.dataset.u);em.className=x[0];mark(r,em,x);em.textContent=x[0]=='ok'||/^Escribe/.test(x[1])?x[1]:hint('c'+r.parentNode.dataset.qi+'_'+i.dataset.v,x[1],'Escribe la operación con unidades en el cuaderno: ¿qué unidad te sobra?','Pista: debería estar entre '+rg(i.dataset.v))});
 var rq=b.closest('.rq'),any=[].some.call(rq.querySelectorAll('input'),function(i){return i.value.trim()});if(any&&rq.querySelectorAll('.fr em:not(.ok)').length)trk('fq',+rq.dataset.qi);
-var all=rs.querySelectorAll('.fr em'),ok=rs.querySelectorAll('.fr em.ok');rsm.textContent=all.length==ok.length?'🦄 ¡Problema resuelto! Laura estaría orgullosa.':'';if(all.length&&all.length==ok.length)trk('q')};
+var all=rs.querySelectorAll('.fr em'),ok=rs.querySelectorAll('.fr em.ok');rsm.textContent=all.length==ok.length?'🦄 ¡Problema resuelto! Laura estaría orgullosa.':'';if(all.length&&all.length==ok.length)trk('q');ckUpd()};
 rs.onkeydown=function(e){if(e.key=='Enter'){var b=e.target.closest('.rq');if(b)b.querySelector('.cb').click()}};
 function resetUI(){document.querySelectorAll('.esc textarea').forEach(function(t){t.value='';t.dispatchEvent(new Event('input'))});[].forEach.call(document.querySelectorAll('#ck button'),function(b){b.setAttribute('aria-pressed','false')})}
 
 var K=['Unidades: ¿son las que me pedían?','Sentido común: ¿más producto que reactivo? ¿rendimiento mayor que 100 %?','Releo la pregunta con mi resultado al lado','Frase final con palabras del problema, no solo un número'];
 var ck=document.getElementById('ck');
 K.forEach(function(t,i){var b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');trk('ck',i)};ck.appendChild(b)});
+/* ===== AYUDAS GRADUALES · NIVEL SIN OPCIONES · MIRAR HACIA ATRÁS ===== */
+function hint(k,a,b,c,fn){var n=HC[TK.id+k]=(HC[TK.id+k]||0)+1;if(n>=3&&fn)fn();return n==1?a:n==2?b:c}
+function hv(){return cs?pr(cs-1):CP.fw.s}
+function rg(v){v=+v;var f=function(x){return String(+x.toPrecision(2)).replace('.',',')};return f(v*.75)+' y '+f(v*1.3)}
+var sop=document.createElement('div');sop.className='ops';
+function soBack(){go.style.display='none';
+sop.innerHTML='<p><b>✍️ Sin opciones.</b> Escribe el camino que seguirías: desde lo que <b>piden</b> hasta lo que <b>tienes</b>, y en cada paso qué te falta.</p><textarea id="sot" rows="3" maxlength="400" style="width:100%;font:inherit;color:var(--tx);background:var(--s);border:2px solid var(--g);border-radius:12px;padding:.6rem 1rem"></textarea><p><button class="cb" id="sov">Ver el camino y compararlo con el mío</button></p>';
+ch.insertBefore(sop,blk[0].nextSibling);sop.querySelector('#sot').focus();
+sop.querySelector('#sov').onclick=function(){
+blk.forEach(function(b){b.classList.add('on')});arr.forEach(function(a){a.classList.add('on')});
+sop.innerHTML='<p><b>¿Coincide con el tuyo?</b> Compáralo paso a paso con el camino de arriba.</p><button class="cb" id="soy">✅ Sí, coincide</button> <button class="cb" id="son">🔁 No del todo</button>';
+ch.appendChild(sop);
+function fin(ok){if(!ok)trk('fr');sop.remove();st=N-1;lab('➡️ Calcula hacia delante',1);go.style.display='';place()}
+sop.querySelector('#soy').onclick=function(){fin(1)};sop.querySelector('#son').onclick=function(){fin(0)}}}
+var g0=go.onclick;go.onclick=function(){if(LV&&ph==0&&st==0&&!sop.parentNode){soBack();return}g0.call(this)};
+[].forEach.call(document.querySelectorAll('.lv'),function(b){b.onclick=function(){LV=+b.dataset.l;[].forEach.call(document.querySelectorAll('.lv'),function(x){x.setAttribute('aria-pressed',x==b)});if(CH)bc()}});
+/* ===== PROGRESO Y CALCULADORA ===== */
+var st0=document.createElement('style');st0.textContent='#prg{position:fixed;left:.6rem;bottom:.6rem;z-index:40;background:var(--s);color:var(--tx);border:2px solid var(--g);border-radius:999px;padding:.35rem .9rem;font-size:.85rem;font-weight:700}#cbt{position:fixed;right:.6rem;bottom:.6rem;z-index:40;font-size:1.4rem;width:3rem;height:3rem;border-radius:50%;border:2px solid var(--g);background:var(--s);cursor:pointer}#calc{position:fixed;right:.6rem;bottom:4.2rem;z-index:40;width:min(16rem,calc(100vw - 1.2rem));background:var(--s);color:var(--tx);border:2px solid var(--g);border-radius:16px;padding:.6rem;box-shadow:0 8px 30px #0006}#calc[hidden],#prg[hidden]{display:none}#calc input{width:100%;box-sizing:border-box;font:inherit;font-size:1.2rem;text-align:right;padding:.4rem .6rem;border-radius:10px;border:2px solid var(--g);background:transparent;color:inherit}#calc .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;margin-top:.4rem}#calc .kp button{font:inherit;font-weight:700;padding:.55rem 0;border-radius:10px;border:1px solid var(--g);background:transparent;color:inherit;cursor:pointer}';document.head.appendChild(st0);
+var prg=document.createElement('div');prg.id='prg';prg.hidden=true;prg.setAttribute('aria-live','polite');document.body.appendChild(prg);
+function ckUpd(){if(!TK.on){prg.hidden=true;return}prg.hidden=false;
+var Q=[].slice.call(rs.querySelectorAll('.rq')),nq=Q.filter(function(q){var f=q.querySelectorAll('.fr em');return f.length&&q.querySelectorAll('.fr em.ok').length==f.length}).length,bad=[].some.call(rs.querySelectorAll('.mk'),function(m){return m.textContent=='❌'});
+prg.textContent=TK.done?'🦄 ¡Problema terminado y enviado!':'Ubica '+(TK.u?'✅':'⏳')+' · Recorre '+(TK.r?'✅':'⏳')+' · Preguntas '+(Q.length?nq+'/'+Q.length:'⏳')+(nq==Q.length&&Q.length?' ✅':bad?' ❌':'')}
+function mark(r,em,x){var m=r.querySelector('.mk');if(!m){m=document.createElement('b');m.className='mk';m.style.margin='0 .4rem';r.insertBefore(m,em)}m.textContent=x[0]=='ok'?'✅':/^Escribe/.test(x[1])?'':'❌';m.style.color=x[0]=='ok'?'var(--g)':'#ff5d5d'}
+rs.addEventListener('input',function(e){var r=e.target.closest('.fr');if(!r)return;var m=r.querySelector('.mk'),em=r.querySelector('em');if(m)m.textContent='';if(em){em.className='';em.textContent=''}ckUpd()});
+var cb0=document.createElement('button');cb0.id='cbt';cb0.textContent='🧮';cb0.setAttribute('aria-label','Calculadora');document.body.appendChild(cb0);
+var cc=document.createElement('div');cc.id='calc';cc.hidden=true;cc.innerHTML='<input id="cin" inputmode="decimal" autocomplete="off" aria-label="Calculadora"><div class="kp"></div>';document.body.appendChild(cc);
+var cin=cc.querySelector('#cin');
+function cev(){var t=cin.value.replace(/,/g,'.').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\^/g,'**');
+if(!t.trim()||!/^[0-9.+\-*\/() e]+$/i.test(t))return;
+try{var r=Function('"use strict";return ('+t+')')();cin.value=isFinite(r)?String(+r.toPrecision(10)).replace('.',','):'Error'}catch(e){cin.value='Error'}}
+['7','8','9','÷','4','5','6','×','1','2','3','−','0',',','^','+','(',')','E','⌫','C','='].forEach(function(k){var b=document.createElement('button');b.textContent=k;if(k=='=')b.style.gridColumn='span 3';
+b.onclick=function(){if(k=='=')cev();else if(k=='C')cin.value='';else if(k=='⌫')cin.value=cin.value.slice(0,-1);else{if(cin.value=='Error')cin.value='';cin.value+=k=='E'?'e':k}};cc.querySelector('.kp').appendChild(b)});
+cin.onkeydown=function(e){if(e.key=='Enter'){e.preventDefault();cev()}};
+cb0.onclick=function(){cc.hidden=!cc.hidden;if(!cc.hidden&&matchMedia('(hover:hover)').matches)cin.focus()};
+document.addEventListener('keydown',function(e){if(cc.hidden||e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target;
+if(t==cin||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)return;
+var k=e.key,m={'*':'×','/':'÷','-':'−'};
+if(/^[0-9.,+\-*\/()^]$/.test(k)){e.preventDefault();if(cin.value=='Error')cin.value='';cin.value+=m[k]||k}
+else if(k=='Enter'&&(t==document.body||t==cb0)){e.preventDefault();cev()}
+else if(k=='Backspace'){e.preventDefault();cin.value=cin.value.slice(0,-1)}
+else if(k=='Escape')cc.hidden=true});
 /* ===== IDENTIFICACIÓN, SEGUIMIENTO Y ELECCIÓN AUTOMÁTICA DE PROBLEMA ===== */
 var TRACK_URL='https://script.google.com/macros/s/AKfycbzqyzMYWlUkH73PlTtAC850EmYOREh3ejM-vuckzaMEFQiOBKi43xY3jdD64e9d0bCfZg/exec';/* ← pega aquí la URL de tu Apps Script (ver instrucciones) */
-var ROSTER={"lbaicar1012":"Laura","ccarfer1606":"Candela","lcasalv633":"Laura Ellen","fcorhua0910":"Francisco Antonio","cdarmud0903":"Carmen","jgomlop1202":"Jorge","ljimham2004":"Lara","pluzdia1604":"Pedro","amarcob1303":"Alberto","imarlop2312b":"Iván","gmolcum2010":"Gabriel","nrodrui2807":"Nadia","lruivil562":"Leonardo","aubacar0803":"Aitor"};
 /* Nº de fallos a partir del cual se avisa al alumno en la bienvenida (sobre el último problema que terminó) */
 var LIM={fu:6,fr:4,fo:6,fq:4};
 var NB={fu:'ubicar los datos en sus apartados',fr:'elegir el camino hacia atrás',fo:'las operaciones desde los datos hasta el resultado'};
 var TK={on:false,id:'',user:'',name:'',known:false,t0:0,act:0,p:-1,tmr:null,soon:null},TRIED={},SOLVED={},away=false;
 function nrm(s){return s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-var RN={};for(var rk in ROSTER)RN[nrm(rk)]=[rk,ROSTER[rk]];
 function resetTK(pi){TK.id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);TK.t0=Date.now();TK.act=0;TK.p=pi;
 TK.fu=0;TK.fr=0;TK.fo=0;TK.fq=[0,0,0,0];TK.ck=[0,0,0,0];TK.raz='';TK.dif='';TK.u=0;TK.r=0;TK.q=0;TK.done=0;TK.ab=0}
 function trkSend(beacon){clearTimeout(TK.soon);if(!TK.on||!TRACK_URL)return;
-var d=JSON.stringify({id:TK.id,user:TK.user,name:TK.name,known:TK.known,start:TK.t0,active:TK.act,p:TK.p+1,pn:PR[TK.p].n,fu:TK.fu,fr:TK.fr,fo:TK.fo,fq:TK.fq,ck:TK.ck,raz:TK.raz,dif:TK.dif,u:TK.u,r:TK.r,q:TK.q,done:TK.done,ab:TK.ab});
+var d=JSON.stringify({id:TK.id,user:TK.user,name:TK.name,known:TK.known,start:TK.t0,active:TK.act,p:TK.p+1,pn:PR[TK.p].n,fu:TK.fu,fr:TK.fr,fo:TK.fo,fq:TK.fq,ck:TK.ck,raz:TK.raz,dif:TK.dif,u:TK.u,r:TK.r,q:TK.q,done:TK.done,ab:TK.ab,lv:LV});
 try{if(beacon&&navigator.sendBeacon){navigator.sendBeacon(TRACK_URL,new Blob([d],{type:'text/plain'}));return}
 fetch(TRACK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:d,keepalive:true}).catch(function(){})}catch(e){}}
 function trkSoon(){clearTimeout(TK.soon);TK.soon=setTimeout(function(){trkSend()},3000)}
@@ -406,15 +447,17 @@ else if(ev=='fq'){if(v>=0&&v<4)TK.fq[v]++}
 else if(ev=='ck')TK.ck[v]=1;
 else if(ev=='u')TK.u=1;else if(ev=='r')TK.r=1;else if(ev=='q')TK.q=1;
 if(TK.u&&TK.r&&TK.q&&!TK.done){TK.done=1;SOLVED[TK.p]=1;fin=true}
-if(fin)trkSend();else trkSoon()}
+ckUpd();if(fin)trkSend();else trkSoon()}
 function pick(){var all=[],i;for(i=0;i<PR.length;i++)if(i!=TK.p)all.push(i);
 var a=all.filter(function(i){return !TRIED[i]});if(!a.length)a=all.filter(function(i){return !SOLVED[i]});if(!a.length)a=all;
 return a[Math.floor(Math.random()*a.length)]}
 function startProblem(){var pi=pick();TRIED[pi]=1;resetTK(pi);loadP(pi);window.scrollTo(0,0);trkSend()}
 function leave(){if(!TK.on||away)return;if(!TK.done)TK.ab=1;trkSend(true);away=true}
+var hideT=0,hidAt=0;
 document.addEventListener('visibilitychange',function(){if(!TK.on)return;
-if(document.hidden)leave();
-else if(away){away=false;startProblem();document.getElementById('away').hidden=false}});
+if(document.hidden){hidAt=Date.now();clearTimeout(hideT);hideT=setTimeout(leave,6000)}
+else{clearTimeout(hideT);if(!away&&hidAt&&Date.now()-hidAt>=6000)leave();
+if(away){away=false;startProblem();document.getElementById('away').hidden=false}hidAt=0}});
 addEventListener('pagehide',leave);
 ['raz','dif'].forEach(function(id){var t=document.getElementById(id);
 t.addEventListener('input',function(){TK[id]=t.value;trkSoon()});
@@ -427,12 +470,13 @@ fetch(TRACK_URL+'?action=info&user='+encodeURIComponent(user),ac?{signal:ac.sign
 (function(){var u=document.getElementById('lu'),h=document.getElementById('lh'),j=document.getElementById('lj'),tok=0;
 function line(t,c){var p=document.createElement('p');if(c)p.className=c;p.textContent=t;h.appendChild(p)}
 function np(n){return n==1?'1 problema':n+' problemas'}
-function check(){var raw=u.value.trim();if(!raw)return;var m=RN[nrm(raw)],my=++tok;
-TK.user=raw;TK.known=!!m;TK.name=m?m[1]:'';j.hidden=true;h.textContent='';
-line(m?'Hola '+m[1]+'!':'Hola '+raw+'! No te encuentro en la lista de clase, pero puedes practicar igualmente.');
-if(TRACK_URL)line('Buscando tus datos…');
+function check(){var raw=u.value.trim();if(!raw)return;var my=++tok;
+TK.user=raw;TK.known=false;TK.name='';j.hidden=true;h.textContent='';
+line(TRACK_URL?'Buscando tus datos…':'Hola '+raw+'! Puedes practicar igualmente.');
 getInfo(raw,function(inf){if(my!=tok)return;
-if(TRACK_URL){h.removeChild(h.lastChild)}
+var m=!!(inf&&inf.ok&&inf.known);
+if(TRACK_URL){h.textContent='';TK.known=m;TK.name=m?inf.name:'';
+line(m?'Hola '+inf.name+(inf.curso?' de '+inf.curso:'')+'!':(inf&&inf.ok?'Hola '+raw+'! No te encuentro en la lista de clase, pero puedes practicar igualmente.':'Hola '+raw+'!'))}
 if(inf&&inf.ok){(inf.tried||[]).forEach(function(p){TRIED[p-1]=1});(inf.solved||[]).forEach(function(p){SOLVED[p-1]=1});
 line(inf.n?'Hasta ahora has resuelto '+np(inf.n)+'.':'Todavía no has resuelto ningún problema.');
 if(m&&inf.n>inf.media)line('🎉 ¡Enhorabuena! Estás por encima de la media de la clase en problemas resueltos.','gz');
