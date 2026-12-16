@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Método LAURA · Química 4º ESO</title>
-<meta name="claude:search" content="Ficha interactiva y oscura con neón para aprender el método LAURA (Lee, Apunta, Ubica, Recorre el camino, Asegura) en problemas de Química de 4º de ESO. Incluye pestañas con los cinco pasos, tres problemas con un juego para poner cada dato en su apartado, una cadena para ir de lo que piden a lo que tienes y una lista final. Se parece a una guía gamificada o estrategia de examen.">
+<meta name="claude:search" content="Ficha interactiva y oscura con neón para aprender el método LAURA (Lee, Apunta, Ubica, Remonta: río arriba y río abajo, Asegura) en problemas de Química de 4º de ESO. Incluye pestañas con los cinco pasos, tres problemas con un juego para poner cada dato en su apartado, una cadena para ir de lo que piden a lo que tienes y una lista final. Se parece a una guía gamificada o estrategia de examen.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Unbounded:wght@600;800&display=swap">
 <style>
 :root{--bg:#0d0b21;--s:#171438;--s2:#221e52;--tx:#ecebff;--mu:#b4b1e2;--p:#ff3df0;--a:#22e5ff;--u:#ffe600;--g:#39ff88;--z:#b388ff;--o:#ff9f1c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -187,7 +187,7 @@ body.lock{overflow:hidden}
 <header class="hero">
 <canvas class="cap" id="cp" width="52" height="80" role="img" aria-label="Jacinto el capibara"></canvas><div class="gr"></div>
 <h1>LAURA</h1>
-<div class="ac"><span style="--c:var(--p)"><b>L</b>ee</span><span style="--c:var(--a)"><b>A</b>punta</span><span style="--c:var(--u)"><b>U</b>bica</span><span style="--c:var(--g)"><b>R</b>ecorre</span><span style="--c:var(--z)"><b>A</b>segura</span></div>
+<div class="ac"><span style="--c:var(--p)"><b>L</b>ee</span><span style="--c:var(--a)"><b>A</b>punta</span><span style="--c:var(--u)"><b>U</b>bica</span><span style="--c:var(--g)"><b>R</b>emonta</span><span style="--c:var(--z)"><b>A</b>segura</span></div>
 <p><b>Para Laura no hay problema difícil.</b> Los roe hasta que descubre las soluciones que tú no veías.</p>
 <p style="font-size:1rem;color:var(--mu)">Un problema largo es como el cuarto de un adolescente: da miedo, pero no cuesta tanto ordenarlo.</p>
 </header>
@@ -214,9 +214,7 @@ body.lock{overflow:hidden}
 </section>
 
 <section style="--c:var(--g)">
-<h2>🗺️ Paso R: Recorre el camino, primero hacia atrás</h2>
-<div id="lvl" role="group" aria-label="Nivel de ayuda" style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.4rem 0 .8rem"><button class="lv" data-l="0" aria-pressed="true">🛡️ Ir a lo más seguro</button><button class="lv" data-l="1" aria-pressed="false">🚀 Atrévete y aprende mejor</button><small style="color:var(--mu)">Atrévete: escribes tú el camino y los resultados.</small></div>
-<style>.lv{font:inherit;font-weight:700;padding:.45rem .9rem;border-radius:999px;border:2px solid var(--g);background:var(--s);color:var(--tx);cursor:pointer}.lv[aria-pressed=true]{background:var(--g);color:#000}</style>
+<h2>🗺️ Paso R: Remonta: río arriba y río abajo</h2>
 <p>Empieza por lo que <b>piden</b> y pregúntate sin parar: <b>¿qué necesito para calcularlo?</b> Elige la respuesta correcta. Cuando llegues a lo que <b>tienes</b>, calcula hacia delante: monta cada <b>factor de conversión</b> eligiendo su numerador y su denominador, siempre con todas las unidades (abajo, la unidad que quieres quitar), y <b>escribe tú el resultado</b> antes de seguir.</p>
 <div class="chain" id="chain"></div>
 
@@ -287,7 +285,7 @@ var S=[
 ['L','📖','Lee','Lee todo una vez, a ritmo normal. Solo subrayas, no calculas nada. Al final te quedas con <b>una frase</b>: «Hay que buscar… sabiendo más o menos…»'],
 ['A','✍️','Apunta','Segunda lectura, <b>lenta</b>, como si fuera la primera vez. Apunta cada dato <b>con su unidad</b> en una columna a la izquierda.'],
 ['U','📦','Ubica','Cada dato va a <b>un apartado</b>: ♻️ papelera de reciclaje, ✅ disponible o 🔧 al taller. En la libreta no hace falta dibujar los apartados: hazlo <b>de cabeza</b> o escribe el símbolo del apartado <b>al lado de cada dato</b>. ¡Pruébalo más abajo!'],
-['R','🗺️','Recorre el camino','Parte de lo que <b>piden</b> y razona qué necesitas, yendo hacia los datos que tienes. Después calcula hacia delante, desde lo que <b>tienes</b>.</p><svg viewBox="-20 0 390 180" role="img" aria-label="De PIDEN hacia atrás hasta TENGO, y de TENGO hacia delante hasta PIDEN" style="display:block;width:100%;max-width:22rem;margin:.6rem auto"><defs><marker id="mz" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--z)"/></marker><marker id="mg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--g)"/></marker></defs><path d="M116 23C70 35 70 145 114 157" fill="none" stroke="var(--z)" stroke-width="4" stroke-linecap="round" class="fl" marker-end="url(#mz)"/><path d="M224 157C270 145 270 35 226 23" fill="none" stroke="var(--g)" stroke-width="4" stroke-linecap="round" class="fl" marker-end="url(#mg)"/><rect x="120" y="6" width="100" height="34" rx="9" fill="var(--s2)" stroke="var(--g)" stroke-width="2"/><text x="170" y="29" text-anchor="middle" fill="var(--tx)" style="font:800 15px Unbounded,sans-serif">PIDEN</text><rect x="120" y="140" width="100" height="34" rx="9" fill="var(--s2)" stroke="var(--g)" stroke-width="2"/><text x="170" y="163" text-anchor="middle" fill="var(--tx)" style="font:800 15px Unbounded,sans-serif">TENGO</text><g style="font:700 16px Figtree,sans-serif"><text x="76" y="95" text-anchor="end" fill="var(--z)">hacia atrás</text><text x="264" y="95" fill="var(--g)">hacia delante</text></g></svg><p hidden>'],
+['R','🗺️','Remonta: río arriba y río abajo','<b>Río arriba lo primero:</b> parte de lo que <b>piden</b> y razona qué necesitas, yendo hacia los datos que tienes. <b>Río abajo después:</b> calcula hacia delante, desde lo que <b>tienes</b>.</p><svg viewBox="-40 0 420 180" role="img" aria-label="Río arriba lo primero: de PIDEN hasta TENGO. Río abajo después: de TENGO hasta PIDEN" style="display:block;width:100%;max-width:22rem;margin:.6rem auto"><defs><marker id="mz" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--z)"/></marker><marker id="mg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--g)"/></marker></defs><path d="M114 157C70 145 70 35 116 23" fill="none" stroke="var(--z)" stroke-width="4" stroke-linecap="round" class="fl" marker-end="url(#mz)"/><path d="M226 23C270 35 270 145 224 157" fill="none" stroke="var(--g)" stroke-width="4" stroke-linecap="round" class="fl" marker-end="url(#mg)"/><rect x="120" y="6" width="100" height="34" rx="9" fill="var(--s2)" stroke="var(--g)" stroke-width="2"/><text x="170" y="29" text-anchor="middle" fill="var(--tx)" style="font:800 15px Unbounded,sans-serif">TENGO</text><rect x="120" y="140" width="100" height="34" rx="9" fill="var(--s2)" stroke="var(--g)" stroke-width="2"/><text x="170" y="163" text-anchor="middle" fill="var(--tx)" style="font:800 15px Unbounded,sans-serif">PIDEN</text><g style="font:700 15px Figtree,sans-serif"><text text-anchor="end" fill="var(--z)"><tspan x="62" y="88">Río arriba</tspan><tspan x="62" y="107">lo primero…</tspan></text><text fill="var(--g)"><tspan x="276" y="88">…río abajo</tspan><tspan x="276" y="107">después</tspan></text></g></svg><p hidden>'],
 ['A','✅','Asegura','¿Unidades? ¿Tiene sentido? ¿Has respondido a lo que preguntaban? Cierra con una <b>frase completa</b>.']];
 var tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
 function show(i){
@@ -374,7 +372,7 @@ pool.innerHTML='';sel=null;done=0;tot=P.d.length;bar.style.width='0';
 Object.keys(bx).forEach(function(k){bx[k].querySelector('.n').textContent='0'});
 sh(P.d.slice()).forEach(function(d){var c=document.createElement('button');c.className='chip';c.textContent=d[0];c.dataset.k=d[1];c.onclick=function(){if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel');msg.innerHTML=J+'¿A qué apartado va «'+d[0]+'»?'};pool.appendChild(c)});
 msg.innerHTML=J+'Elige un dato y ponlo en su apartado.';
-CH=P.c;CP=P;bc();rsm.textContent='';resetUI();ckUpd();
+CH=P.c;CP=P;bc();rsm.textContent='';resetUI();ckUpd();otroUpd();
 rs.innerHTML=P.q.map(function(q,qi){if(q.c)return '';return '<div class="rq" data-qi="'+qi+'"><p><b>'+(qi+1)+'.</b> '+(q.ck||q.t)+'</p>'+q.f.map(function(f,fi){return '<div class="fr"><span>'+f[0]+':</span><input inputmode="decimal" autocomplete="off" aria-label="'+f[0]+'" data-v="'+f[2]+'" data-u="'+f[1]+'"><span>'+f[1]+'</span><em></em></div>'}).join('')+'<button class="cb">Comprueba tu respuesta</button></div>'}).join('');document.getElementById('cc').hidden=!rs.innerHTML}
 rs.onclick=function(e){var b=e.target.closest('.cb');if(!b)return;
 [].forEach.call(b.parentNode.querySelectorAll('.fr'),function(r){var i=r.querySelector('input'),em=r.querySelector('em'),x=ev2(parseFloat(i.value.replace(',','.')),+i.dataset.v,i.dataset.u);em.className=x[0];mark(r,em,x);em.textContent=x[0]=='ok'||/^Escribe/.test(x[1])?x[1]:hint('c'+r.parentNode.dataset.qi+'_'+i.dataset.v,x[1],'Escribe la operación con unidades en el cuaderno: ¿qué unidad te sobra?','Pista: debería estar entre '+rg(i.dataset.v))});
@@ -392,7 +390,7 @@ function hv(){return cs?pr(cs-1):CP.fw.s}
 function rg(v){v=+v;var f=function(x){return String(+x.toPrecision(2)).replace('.',',')};return f(v*.75)+' y '+f(v*1.3)}
 var sop=document.createElement('div');sop.className='ops';
 function soBack(){go.style.display='none';
-sop.innerHTML='<p><b>✍️ Sin opciones.</b> Escribe el camino que seguirías: desde lo que <b>piden</b> hasta lo que <b>tienes</b>, y en cada paso qué te falta.</p><textarea id="sot" rows="3" maxlength="400" style="width:100%;font:inherit;color:var(--tx);background:var(--s);border:2px solid var(--g);border-radius:12px;padding:.6rem 1rem"></textarea><p><button class="cb" id="sov">Ver el camino y compararlo con el mío</button></p>';
+sop.innerHTML='<p>Escribe el camino que seguirías: desde lo que <b>piden</b> hasta lo que <b>tienes</b>, y en cada paso qué te falta.</p><textarea id="sot" rows="3" maxlength="400" style="width:100%;font:inherit;color:var(--tx);background:var(--s);border:2px solid var(--g);border-radius:12px;padding:.6rem 1rem"></textarea><p><button class="cb" id="sov">Ver el camino y compararlo con el mío</button></p>';
 ch.insertBefore(sop,blk[0].nextSibling);sop.querySelector('#sot').focus();
 sop.querySelector('#sov').onclick=function(){
 blk.forEach(function(b){b.classList.add('on')});arr.forEach(function(a){a.classList.add('on')});
@@ -401,13 +399,15 @@ ch.appendChild(sop);
 function fin(ok){if(!ok)trk('fr');sop.remove();st=N-1;lab('➡️ Calcula hacia delante',1);go.style.display='';place()}
 sop.querySelector('#soy').onclick=function(){fin(1)};sop.querySelector('#son').onclick=function(){fin(0)}}}
 var g0=go.onclick;go.onclick=function(){if(LV&&ph==0&&st==0&&!sop.parentNode){soBack();return}g0.call(this)};
-[].forEach.call(document.querySelectorAll('.lv'),function(b){b.onclick=function(){LV=+b.dataset.l;[].forEach.call(document.querySelectorAll('.lv'),function(x){x.setAttribute('aria-pressed',x==b)});if(CH)bc()}});
+var st2=document.createElement('style');st2.textContent='.blk.lvh{margin-top:3.4rem;padding:1.3rem 4.6rem .8rem}.lv{position:absolute;top:-3rem;width:6rem;height:6rem;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:.25rem;font:inherit;font-weight:800;font-size:.62rem;line-height:1.05;text-align:center;border:2px solid #4a4a63;background:var(--s2);color:var(--mu);cursor:pointer;z-index:3;transition:box-shadow .25s,color .25s,border-color .25s}.lv .ic{font-size:2rem;line-height:1}.lv[data-l="0"]{left:.3rem}.lv[data-l="1"]{right:.3rem}.lv[aria-pressed=true]{border-color:#39ff14;color:#39ff14;background:#0a1a07;text-shadow:0 0 6px #39ff14;box-shadow:0 0 8px #39ff14,0 0 22px #39ff14,inset 0 0 10px #39ff1455}';document.head.appendChild(st2);
+var lvs=[['0','🛡️','A lo seguro'],['1','🚀','Arriesga y aprende mejor']].map(function(a){var b=document.createElement('button');b.type='button';b.className='lv';b.dataset.l=a[0];b.setAttribute('aria-pressed',a[0]==LV?'true':'false');b.innerHTML='<span class="ic">'+a[1]+'</span>'+a[2];b.onclick=function(ev){ev.stopPropagation();LV=+a[0];lvs.forEach(function(x){x.setAttribute('aria-pressed',x==b)});if(CH)bc()};return b});
+var bc0=bc;bc=function(){bc0();blk[0].classList.add('lvh');lvs.forEach(function(b){blk[0].appendChild(b)})};
 /* ===== PROGRESO Y CALCULADORA ===== */
 var st0=document.createElement('style');st0.textContent='#prg{position:fixed;left:.6rem;bottom:.6rem;z-index:40;background:var(--s);color:var(--tx);border:2px solid var(--g);border-radius:999px;padding:.35rem .9rem;font-size:.85rem;font-weight:700}#cbt{position:fixed;right:.6rem;bottom:.6rem;z-index:40;font-size:1.4rem;width:3rem;height:3rem;border-radius:50%;border:2px solid var(--g);background:var(--s);cursor:pointer}#calc{position:fixed;right:.6rem;bottom:4.2rem;z-index:40;width:min(16rem,calc(100vw - 1.2rem));background:var(--s);color:var(--tx);border:2px solid var(--g);border-radius:16px;padding:.6rem;box-shadow:0 8px 30px #0006}#calc[hidden],#prg[hidden]{display:none}#calc input{width:100%;box-sizing:border-box;font:inherit;font-size:1.2rem;text-align:right;padding:.4rem .6rem;border-radius:10px;border:2px solid var(--g);background:transparent;color:inherit}#calc .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;margin-top:.4rem}#calc .kp button{font:inherit;font-weight:700;padding:.55rem 0;border-radius:10px;border:1px solid var(--g);background:transparent;color:inherit;cursor:pointer}';document.head.appendChild(st0);
 var prg=document.createElement('div');prg.id='prg';prg.hidden=true;prg.setAttribute('aria-live','polite');document.body.appendChild(prg);
 function ckUpd(){if(!TK.on){prg.hidden=true;return}prg.hidden=false;
 var Q=[].slice.call(rs.querySelectorAll('.rq')),nq=Q.filter(function(q){var f=q.querySelectorAll('.fr em');return f.length&&q.querySelectorAll('.fr em.ok').length==f.length}).length,bad=[].some.call(rs.querySelectorAll('.mk'),function(m){return m.textContent=='❌'});
-prg.textContent=TK.done?'🦄 ¡Problema terminado y enviado!':'Ubica '+(TK.u?'✅':'⏳')+' · Recorre '+(TK.r?'✅':'⏳')+' · Preguntas '+(Q.length?nq+'/'+Q.length:'⏳')+(nq==Q.length&&Q.length?' ✅':bad?' ❌':'')}
+prg.textContent=TK.done?'🦄 ¡Problema terminado y enviado!':'Ubica '+(TK.u?'✅':'⏳')+' · Remonta '+(TK.r?'✅':'⏳')+' · Preguntas '+(Q.length?nq+'/'+Q.length:'⏳')+(nq==Q.length&&Q.length?' ✅':bad?' ❌':'')}
 function mark(r,em,x){var m=r.querySelector('.mk');if(!m){m=document.createElement('b');m.className='mk';m.style.margin='0 .4rem';r.insertBefore(m,em)}m.textContent=x[0]=='ok'?'✅':/^Escribe/.test(x[1])?'':'❌';m.style.color=x[0]=='ok'?'var(--g)':'#ff5d5d'}
 rs.addEventListener('input',function(e){var r=e.target.closest('.fr');if(!r)return;var m=r.querySelector('.mk'),em=r.querySelector('em');if(m)m.textContent='';if(em){em.className='';em.textContent=''}ckUpd()});
 var cb0=document.createElement('button');cb0.id='cbt';cb0.textContent='🧮';cb0.setAttribute('aria-label','Calculadora');document.body.appendChild(cb0);
@@ -427,6 +427,13 @@ if(/^[0-9.,+\-*\/()^]$/.test(k)){e.preventDefault();if(cin.value=='Error')cin.va
 else if(k=='Enter'&&(t==document.body||t==cb0)){e.preventDefault();cev()}
 else if(k=='Backspace'){e.preventDefault();cin.value=cin.value.slice(0,-1)}
 else if(k=='Escape')cc.hidden=true});
+/* ===== BOTÓN «OTRO» (neón) ===== */
+var st1=document.createElement('style');st1.textContent='#otro{position:fixed;top:calc(.8rem + env(safe-area-inset-top,0px));right:.8rem;z-index:50;font:inherit;font-weight:800;font-size:1.1rem;letter-spacing:.04em;padding:.55rem 1.3rem;border-radius:999px;border:2px solid #39ff14;background:#0a1a07;color:#39ff14;text-shadow:0 0 6px #39ff14,0 0 14px #39ff14;box-shadow:0 0 8px #39ff14,0 0 20px #39ff14,inset 0 0 8px #39ff1466;cursor:pointer;animation:neon 1.6s ease-in-out infinite}#otro[hidden]{display:none}@keyframes neon{0%,100%{box-shadow:0 0 6px #39ff14,0 0 14px #39ff14,inset 0 0 6px #39ff1466}50%{box-shadow:0 0 12px #39ff14,0 0 32px #39ff14,0 0 56px #39ff1488,inset 0 0 12px #39ff1499}}@media (prefers-reduced-motion:reduce){#otro{animation:none}}';document.head.appendChild(st1);
+var otro=document.createElement('button');otro.id='otro';otro.hidden=true;otro.textContent='Otro';otro.setAttribute('aria-label','Ir a otro problema');document.body.appendChild(otro);
+var rz0=document.getElementById('raz');
+function otroUpd(){var b=[].slice.call(ck.children);otro.hidden=!(TK.on&&TK.done&&b.length&&b.every(function(x){return x.getAttribute('aria-pressed')==='true'})&&rz0.value.trim().length>0)}
+rz0.addEventListener('input',otroUpd);
+otro.onclick=function(){otro.hidden=true;trkSend();startProblem()};
 /* ===== IDENTIFICACIÓN, SEGUIMIENTO Y ELECCIÓN AUTOMÁTICA DE PROBLEMA ===== */
 var TRACK_URL='https://script.google.com/macros/s/AKfycbzqyzMYWlUkH73PlTtAC850EmYOREh3ejM-vuckzaMEFQiOBKi43xY3jdD64e9d0bCfZg/exec';/* ← pega aquí la URL de tu Apps Script (ver instrucciones) */
 /* Nº de fallos a partir del cual se avisa al alumno en la bienvenida (sobre el último problema que terminó) */
@@ -447,7 +454,7 @@ else if(ev=='fq'){if(v>=0&&v<4)TK.fq[v]++}
 else if(ev=='ck')TK.ck[v]=1;
 else if(ev=='u')TK.u=1;else if(ev=='r')TK.r=1;else if(ev=='q')TK.q=1;
 if(TK.u&&TK.r&&TK.q&&!TK.done){TK.done=1;SOLVED[TK.p]=1;fin=true}
-ckUpd();if(fin)trkSend();else trkSoon()}
+ckUpd();otroUpd();if(fin)trkSend();else trkSoon()}
 function pick(){var all=[],i;for(i=0;i<PR.length;i++)if(i!=TK.p)all.push(i);
 var a=all.filter(function(i){return !TRIED[i]});if(!a.length)a=all.filter(function(i){return !SOLVED[i]});if(!a.length)a=all;
 return a[Math.floor(Math.random()*a.length)]}
