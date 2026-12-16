@@ -175,10 +175,8 @@ footer{padding:2.5rem 0 3rem;color:var(--muted);font-size:.95rem}
 @media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:2.5rem}.cluster{max-width:300px}}
 @media (prefers-reduced-motion:reduce){.el,.tile,.hero h1,.board-wrap.open .mini{animation:none}.board-wrap.open .mini{opacity:1;transform:none}.tile,.btn,.board-wrap,.chev{transition:none}html{scroll-behavior:auto}}
 /* Botón Capitán Lavoisier */
-.tile.capitan{grid-column:1/-1;flex-direction:row;align-items:center;gap:1.4rem;--c:var(--amber);--g:rgba(255,176,32,.35)}
-.tile.capitan img{flex:none;width:clamp(62px,18vw,93px);height:auto;image-rendering:pixelated}
-.tile.capitan h3{font-size:clamp(1.3rem,4.5vw,1.9rem)}
-.tile.capitan .go{display:block;margin-top:.6rem}
+.tile.capitan{--c:var(--cyan);--g:rgba(34,211,238,.35);--t:5.4s}
+.tile.capitan .sym img{max-width:88%;max-height:88%;image-rendering:pixelated}
 </style>
 </head>
 <body>
@@ -367,12 +365,10 @@ footer{padding:2.5rem 0 3rem;color:var(--muted);font-size:.95rem}
       <p>Ahora, a jugar. Repasa la tabla periódica sin darte cuenta de que estás estudiando. ¡Vaya! ¡Se me ha escapado! ;)</p>
     </div>
     <div class="grid">
-      <a class="tile capitan" href="CapLav.html">
-        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAABKCAYAAABD7Y99AAACIklEQVR4nGNkoDF49f6LATJfTJDnAozNRGvL8YGRa/mAAkZ6WPLqzZcEGFtMhGcBjD0a5wMC6BPnb7/0w9hiwjyFMPZonA9P8Ordt/2v3n3bj01uQIOdpqldvz/rPzL/YuE0FPto7vMVKTUMK1JqsMqN3KzGgk9SWtnhPz55dPD07gGS0hDJPn+y/j/Dk/UkuYl6lhML9Puz/iMntBUpNRipH2+wYwMygdTLnVhNIjWu0YFIjhaDgrsBVrkHOy/A8zvdUvtSzXgMMZr43GRzFF55mO+xxvnTuwcYfz6qIssBZms/YBVfqhnPEH19IYoYztRDruVhXxSIUvdg5wXaxjm2eEYGVPc5rmDHBkjO54QALBt9PFSL4nh+u2YMj+K0nF2ujRHdAEIAmwX4AF6fayUexhC7Nt8WpxypgGCwwyzDZiE+ORbm2QQtH7z1OQMD/uClNOjxWo4crMTI8dsdIMnywR3sMLB+wgas4oEFAbS3nBJLcIHh2WP5elQCpXTktn6BYdfgSHDfvv3+z8DAwPD/vCzdLB9Yn8Pihp4+hoHBEefUBoyGjxkYGBgYuLhYceaokdtFHrV81PJRy0ctpylggbUwRl59ji5w59YXqhisakhYzeBovcLiHBmYutRjaDi9p5GgHDIYrc9HLR80lsPz+bmLj4nSgE8dsWbAAN6OorYV5kDg1WNtjITkKLZcUFAQ6xjc+/fvGYmRJwaM3AQHALoKruQ9S4Y7AAAAAElFTkSuQmCC" width="93" height="222" alt="">
-        <div>
-          <h3>Aprende a cambiar de unidades con el Capitán Lavoisier</h3>
-          <span class="go">A jugar</span>
-        </div>
+      <a class="tile capitan" href="caplav.html">
+        <div class="sym" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB8CAYAAACi9XTEAAAD+UlEQVR4nO2dz0tUURTHrzptLII0ytSFmo5mEv1YSINEEtEmoUVhS/sPomWta9nf4LIfi6JpUVQIURNtqoWiTlMKWY2QCmEi9GNan5u8w+3defPme7+f3fG9d94dPhwOZ97zToMhgvaWbKWW9/+yWmzwma/RZzKSPigYHAoGJ1PrBSSN1mO3tQ0ltZQtaTcmcn2uPZoVDA4Fg0PB4HidudKI3XN999jFWyuRx7sutnq938/ytIi1nswKBoeCwaFgcOB6cLV7btrQejIrGBwKBoeCwYH/Lrr4aCDy+OKHGRF37T9YV+d3H56OPM4KBoeCwaFgcOB7sEZb0yERby6m63xjfkdfoMAKBoeCwaFgcILvwQfO3a71EiJZeHc+1vWsYHAoGBwKBif4HmxzvfBWxBP9zSKenN8Q8bXckUTzucIKBoeCwaFgcILrwfbzVg27R8bFNZ/r82EbVjA4FAwOBYMTXA/+t4fNisj3HBo3n2vPtWEFg0PB4FAwOMH1YJvZ++Oxri9/XI083tbTEis/38kikVAwOBQMTvA9WOPhjWciPnv1lIhde6yWzzesYHAoGBwKBgdujw5X7D09tLnY7qGuaD3Xfk877v7RrGBwKBgcCgaHPVjZP3rq5umklmKMMWb0ypPI49wvmggoGBwKBqfue3ClUonsoR2t/U753ue/O53fnPsaeXyjsM8pX9/YTqfzuV904FAwOBQMTup68KfyutNvB3bu3S5iu+cuvOoV8a9vb/5zZekgs/uoiLuPl0TM/aIDg4LBoWBw+E6WQqm4LuLe7I5U5dNgBYNDweBQMDhVn4O174ptlpZ/OOUfHpRzoT332nNivc3F2tyrfV5WMDgUDA4Fg8M52DNJz7karGBwKBgcCgbHuQe7Pq9Nms3lY9ZfSlueh4L2eVnB4FAwOBQMDudgz9R67rVhBYNDweBQMDiZaj+vTRpt70g0tM/LCgaHgsGhYHDg5mBtj4u5wnMRp21utbHXa0y7iLTPywoGh4LBoWBw6r4Hf16ZF7G2J8dA7oSI0/5etL1e7fk2/z84MCgYHAoGp+57sI3Wk4uNkyL+U+yp9pJi0bhn0vrLiIi4T1bgUDA4FAwOXA92pW98zWu+3k75e7+lpRmv+R+/fiHiM8Mj4nk+5+DAoGBwKBiczN18odZriMWFsVys6/NT0yIeGx2Klc839voGsx1O17OCwaFgcCgYnNTtF+3KnQcvI9/rvjxxySnfroHRWOtZm5uqaj4NzsGBQcHgUDA4dd+DXbF/q9B3j7R7YNL3s2EFg0PB4FAwOME/Dz7Z/DTW9fdMU6rvxwoGh4LBoWBw4Odgew6tNtocnPT9WcHgUDA4FAzOX4WlD5VEkdNIAAAAAElFTkSuQmCC" alt=""></div>
+        <h3>Aprende a cambiar de unidades con el Capitán Lavoisier</h3>
+        <span class="go">A jugar</span>
       </a>
       <a class="tile a4" href="ruleta.html">
         <div class="sym">Ti</div>
