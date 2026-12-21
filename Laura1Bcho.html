@@ -208,7 +208,9 @@ body.lock{overflow:hidden}
 <p class="key">🔑 Primero razona, después calcula.</p>
 </section>
 
-<nav class="cur" id="cur" aria-label="Elige curso"><div class="cr" id="cursos"></div><div class="cr cr2" id="bloques" hidden></div><p id="curmsg" role="status" hidden></p></nav>
+<nav class="cur" id="cur" aria-label="Elige curso"><div class="cr" id="cursos"></div><div class="cr cr2" id="bloques" hidden></div><p id="curmsg" role="status" hidden></p>
+<style>#nota{text-align:left;margin:.6rem 0}#nota summary{display:inline-block;list-style:none;cursor:pointer;font-weight:800;text-decoration:underline;text-underline-offset:.2em;color:var(--g);padding:.3rem 0;text-shadow:0 0 6px var(--g);animation:notaneon 1.2s ease-in-out 5}#nota summary::-webkit-details-marker{display:none}#nota p{margin:.3rem 0 0}@keyframes notaneon{0%,100%{opacity:1;text-shadow:0 0 6px var(--g),0 0 16px var(--g)}50%{opacity:.35;text-shadow:none}}@media (prefers-reduced-motion:reduce){#nota summary{animation:none}}</style>
+<details id="nota"><summary>Nota</summary><p>Laura no viene a dar clases de química: te enseña a roer problemas. Y hasta los roedores veteranos disfrutan royendo los de cursos anteriores, para tener los fundamentos claros cuando vuelvan a salir en ejercicios nuevos... porque lo harán.</p></details></nav>
 
 <section style="--c:var(--o)">
 <div class="ph"><h2>🎯 Problemote</h2></div>
@@ -529,8 +531,8 @@ function otroUpd(){otro.hidden=!(TK.on&&TK.done&&rz0.value.trim().length>0&&docu
 rz0.addEventListener('input',otroUpd);
 otro.onclick=function(){otro.hidden=true;trkSend();startProblem()};
 /* ===== CURSOS Y BLOQUES ===== */
-var CUR={c:2,b:-1};
-(function(){var CS=['2º ESO','4º ESO','1º de Bachillerato','2º de Bachillerato'],BL=['Sistema periódico y estructura atómica','Enlace químico','Cinética química'],cu=document.getElementById('cursos'),bl=document.getElementById('bloques'),mg=document.getElementById('curmsg'),cb=[],bb=[],shown=2;
+var CUR={c:1,b:-1};
+(function(){var CS=['2º ESO','4º ESO','1º de Bachillerato','2º de Bachillerato'],BL=['Sistema periódico y estructura atómica','Enlace químico','Cinética química'],cu=document.getElementById('cursos'),bl=document.getElementById('bloques'),mg=document.getElementById('curmsg'),cb=[],bb=[],shown=1;
 function mk(t,box){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');box.appendChild(b);return b}
 function sw(){if(!TK.on)return;if(!TK.done)TK.ab=1;otro.hidden=true;trkSend();var a=document.getElementById('cursos'),y=a.getBoundingClientRect().top;startProblem(true);window.scrollBy({top:a.getBoundingClientRect().top-y,behavior:'instant'})}
 function paint(){cb.forEach(function(b,i){b.setAttribute('aria-pressed',i==shown)});bb.forEach(function(b,i){b.setAttribute('aria-pressed',CUR.c==3&&CUR.b==i)});bl.hidden=shown!=3}
