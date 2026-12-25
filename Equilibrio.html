@@ -98,6 +98,12 @@ body{max-width:1440px}
 .lado>button.ib svg:has(text),.lado>button.sep svg{width:28px;height:28px}
 .lado>button.hv.on{background:#f9a8d4;color:#500724}.lado>button.sep.on{background:#a5f3fc;color:#083344}
 #e2 button.hp{display:none!important}
+/* tabla ICE: aspa chica en la esquina y ficha inferior en el móvil */
+.flot{z-index:100}.flot header{padding-right:40px;flex-wrap:wrap}
+.flot .x{position:absolute;top:5px;right:5px;width:26px;height:26px;min-width:0;min-height:0;margin:0;padding:0;font-size:13px;line-height:1;border-radius:8px;z-index:2;touch-action:manipulation}
+.icebtn{touch-action:manipulation}
+@media(max-width:600px){.flot{left:6px!important;right:6px!important;top:auto!important;bottom:calc(6px + env(safe-area-inset-bottom,0px))!important;width:auto!important;height:auto!important;max-height:70vh;font-size:13px!important}.flot header{cursor:default}.flot .cuerpo{min-height:0;-webkit-overflow-scrolling:touch}.flot td,.flot th{padding:4px 3px}.flot .asa{display:none}}
+#invita{text-align:center;font-size:22px;font-weight:700;color:#fde047;margin:24px 0}.visto #invita,section:not(.visto)>#invita~#k0{display:none}
 </style></head><body>
 <header><h1>Equilibrio químico</h1><b id="stars">⭐ 0 / 9</b></header>
 <div class="barra"><nav><button class="on">0. ¿De dónde sale K?</button><button disabled>1. Le Châtelier (próximamente)</button><button disabled>2. Precipitación (próximamente)</button></nav><button id="andy" class="axo" type="button" aria-label="Andy, el ajolote: ver una pista" aria-controls="pista">
@@ -150,9 +156,9 @@ body{max-width:1440px}
 <section class="p sim0"><div class="fila0"><canvas id="c0" width="800" height="490" role="img" aria-label="Balancín de reacción dentro de un reactor"></canvas><canvas id="g0" width="800" height="490" hidden role="img" aria-label="Velocidades frente al tiempo"></canvas>
 <div class="bot0"><button id="go0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span>Reaccionar</span></button>
 <button id="v0" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 16l4-5 4 3 6-8"/></svg><span>Ver gráfica</span></button></div></div>
-<p class="mu" style="text-align:center">En realidad las sustancias están bien mezcladas, esto es una simulación. Y el equilibrio compara velocidades, no cantidades ni concentraciones.</p>
+<p class="mu" style="text-align:center">En realidad las sustancias están bien mezcladas, esto es una simulación. Y mira el equilibrio: <b><u>se igualan las velocidades</u></b>, no las concentraciones ni las cantidades.</p>
 </section>
-<section class="p see" style="border-top:5px solid #22d3ee"><h2>👀 Qué ocurre</h2><div id="k0"></div></section></div></div>
+<section class="p see" style="border-top:5px solid #22d3ee"><h2>👀 Qué ocurre</h2><p id="invita">Pulsa ▶ y compruébalo</p><div id="k0"></div></section></div></div>
 <div id="e2" hidden></div>
 <div id="e3" hidden><select id="r3" aria-label="Sal"></select><div class="grid"><section class="p"><canvas id="pc" width="600" height="500" style="touch-action:none"></canvas><p class="mu">Toca una bureta para abrirla y que gotee. Arrastra su barra para fijar la concentración.</p></section>
 <section class="p"><h2>Producto de solubilidad</h2><div class="row"><button id="go3">▶ Reaccionar</button><button id="acid">＋ ácido</button><button id="clr">↻ Vaciar</button></div><label>⏩ Rapidez<input type="range" id="sp3" min="0.1" max="3" step="0.1" value="0.4"></label><div id="av3"></div><div id="law3" style="text-align:center;min-height:100px"></div>
@@ -348,7 +354,7 @@ function reactor(id,keys){
   for(const m of heli)P.dot(m.x,m.y,6,'#f9a8d4');
   [[cat,'◆ catalizador','#a3e635'],[he>0,'● gas inerte (He)','#f9a8d4'],[sep,'┆ separación artificial','#a5f3fc']].filter(l=>l[0]).forEach(([,t,c],i)=>{g.save();g.font='bold 17px sans-serif';g.textAlign='left';g.fillStyle=c;g.fillText(t,86,64+i*24);g.restore()});
   if(!lim)R.s.forEach((s,i)=>{const [fx,fy]=sitio(i,R),c=[mezclaColor(R,i)],sol=!gas(i),val=sol?n[i]:n[i]/V,fr=val/(sol?2:R.mx);
-   g.save();g.translate(fx,fy);g.scale(FS,FS);erlen(g,0,-100,86,100,c,s,f(val,R.mx<1&&!sol?3:2)+(sol?' mol':' M'),fr);if(avisoNivel&&i===0)flechasNivel(g,-54,-4-88*Math.max(0,Math.min(1,fr)));g.restore()});
+   g.save();g.translate(fx,fy);g.scale(FS,FS);erlen(g,0,-100,86,100,c,s,f(val,R.mx<1&&!sol?3:2)+(sol?' mol':' M'),fr);const fila=R.s.map((_,j)=>j).filter(j=>sitio(j,R)[1]===fy),lado=fila.length>1&&i===fila[fila.length-1]?54:-54;if(avisoNivel)flechasNivel(g,lado,-4-88*Math.max(0,Math.min(1,fr)));g.restore()});
   const p=(ng()+he)*.082*T/V;if(!R.liq&&!lim){g.save();g.translate(-72,108);g.scale(1.35,1.35);manometro(g,0,0,42,p,f(p,1));g.restore()}
   if(!lim){const k=chico();g.save();g.translate(585,78);g.scale(k,k);g.translate(-585,-78);termometro(g,585,T,R.T0,200,Tg);g.restore()}
   fire(g,(Tg-R.T0)/100,(R.T0-Tg)/100,tick);
@@ -478,7 +484,7 @@ $('#rx0').onchange=()=>{R=RS[$('#rx0').value];const m=R==RS.m;C.splice(0,3,...(m
 // lo que se ve (flechas, barras, Q) va 1,1 s por detrás de las partículas
 function visto(t){let i=pas.length-1;while(i>0&&pas[i][0]>t)i--;const p=pas[i],q=pas[i+1];return q&&t>p[0]?p[1]+(q[1]-p[1])*(t-p[0])/(q[0]-p[0]):p[1]}
 const arranca=()=>{if(run){run=false;pon(c0);ini()}run=true;$('#go0').classList.add('on');say('Fíjate: el balancín se nivela cuando Q llega a Kc, pero las moléculas siguen cruzando.')};
-$('#go0').onclick=()=>{if(crece){rapido=true;$('#go0').classList.add('on')}else arranca()};
+$('#go0').onclick=()=>{$('#invita').closest('section').classList.add('visto');if(crece){rapido=true;$('#go0').classList.add('on')}else arranca()};
 const icoG=$('#v0 svg').innerHTML,icoB='<path d="M12 3v18M7 21h10M4 7h16M4 7l-3 7h6zM20 7l-3 7h6z"/>',pc=matchMedia('(min-width:1000px)');
 let graf=false,partida=false;
 // ordenador: balanza y gráfica lado a lado; pantallas estrechas: una u otra
@@ -486,11 +492,11 @@ function vista(){const t=$('#v0'),n=!graf?'Ver gráfica':pc.matches?'Quitar grá
  $('#g0').hidden=!graf;$('#c0').hidden=graf&&!pc.matches;$('#g0').width=partida?560:800;$('.b0').classList.toggle('partida',partida);
  t.setAttribute('aria-pressed',graf);t.title=n;t.querySelector('span').textContent=n;t.querySelector('svg').innerHTML=!graf?icoG:pc.matches?icoG+'<path d="M3 3l18 18"/>':icoB}
 $('#v0').onclick=()=>{graf=!graf;vista()};pc.addEventListener('change',vista);
-const IDA=[[-190,-60],[-110,-215],[110,-215],[172,-70]],VUE=[[190,-18],[90,-62],[-90,-62],[-172,-24]];
+const IDA=[[-200,-60],[-125,-252],[125,-252],[184,-70]],VUE=[[200,-30],[118,-135],[-118,-135],[-184,-30]];
 let crece=false,rapido=false,fino=[0,0]; // fino: concentraciones de la entrada sin redondear
 const CF=()=>R==RS.m?['#a78bfa','#fdba74']:['#22d3ee','#ff4fa3'];
 const bez=(q,v,i)=>{const r=1-v;return r*r*r*q[0][i]+3*r*r*v*q[1][i]+3*r*v*v*q[2][i]+v*v*v*q[3][i]};
-function flecha(q,v,c,dt){const meta=Math.min(95,370*Math.sqrt(v));
+function flecha(q,v,c,dt,rotulo){const meta=Math.min(95,370*Math.sqrt(v));
  // el grosor persigue suavemente a su valor final: sin saltos
  q.w=(q.w??0)+(meta-(q.w??0))*(1-Math.exp(-dt/.25));const w=q.w;if(w<.5)return;
  // cuerpo en cuña: nace fino y engorda hasta la punta; el ancho final crece con la raíz de la velocidad, para que las lentas también se vean
@@ -498,8 +504,21 @@ function flecha(q,v,c,dt){const meta=Math.min(95,370*Math.sqrt(v));
   izq.push([x-dy/d*r,y+dx/d*r]);der.unshift([x+dy/d*r,y-dx/d*r])}
  // una sola silueta (cuerpo y punta) para que el borde neón recorra solo el contorno
  const[x3,y3]=q[3],an=Math.atan2(y3-q[2][1],x3-q[2][0]),k0=Math.min(1,w/25),l=(10+w*.4)*k0,m=(6+w*.6)*k0,P3=(u,v)=>[x3+u*Math.cos(an)-v*Math.sin(an),y3+u*Math.sin(an)+v*Math.cos(an)];
- g.save();g.beginPath();[...izq,P3(-2,m),P3(l,0),P3(-2,-m),...der].forEach(pt=>g.lineTo(...pt));g.closePath();g.fillStyle=c;g.globalAlpha=.85;g.fill();
- g.globalAlpha=1;g.strokeStyle=c;g.shadowColor=c;g.shadowBlur=12;g.lineWidth=2;g.lineJoin='round';g.stroke();g.shadowBlur=4;g.strokeStyle='#ffffffcc';g.lineWidth=.8;g.stroke();g.restore()}
+ g.save();g.translate(0,-10-P3(l,0)[1]);g.beginPath();[...izq,P3(-2,m),P3(l,0),P3(-2,-m),...der].forEach(pt=>g.lineTo(...pt));g.closePath();g.fillStyle=c;g.globalAlpha=.85;g.fill();
+ g.globalAlpha=1;g.strokeStyle=c;g.shadowColor=c;g.shadowBlur=12;g.lineWidth=2;g.lineJoin='round';g.stroke();g.shadowBlur=4;g.strokeStyle='#ffffffcc';g.lineWidth=.8;g.stroke();
+ // rótulo del color de su flecha, justo encima del arco
+ if(rotulo){g.font='bold 22px sans-serif';g.textAlign='center';g.fillStyle=c;g.shadowColor='#000';g.shadowBlur=6;g.fillText(rotulo,bez(q,.5,0),bez(q,.5,1)-w/4-10)}g.restore()}
+// vuelta: la molécula va al nacimiento de la flecha rosa, la recorre por debajo y baja a su sitio
+function bajoFlecha(m,u,tx,ty){const w=VUE.w||0,l=(10+w*.4)*Math.min(1,w/25),baja=-10-(-30+.785*l),
+ S=[m.x0,m.y0],L=[VUE[0][0]+28+(m.n%3)*7+m.k*6,-36],alto=baja-92+m.k*22+(m.n%3-1)*7,
+ // una sola curva continua: pasa por el inicio de la flecha rosa sin detenerse y cae suavemente en su sitio
+ tramos=[[S,[S[0]+(L[0]-S[0])*.5,S[1]],[L[0]+16,L[1]+14],L],[L,[L[0]-32,L[1]-28],[Math.max(tx+70,-105),alto],[tx,ty]]],
+ camino=[S],largo=[0];
+ for(const q of tramos)for(let n=1;n<=40;n++){const a=camino[camino.length-1],b=[bez(q,n/40,0),bez(q,n/40,1)];camino.push(b);largo.push(largo[largo.length-1]+Math.hypot(b[0]-a[0],b[1]-a[1]))}
+ // misma aceleración y frenada que los reactivos
+ const meta=u*u*(3-2*u)*largo[largo.length-1];let n=1;while(n<camino.length-1&&largo[n]<meta)n++;
+ const z=Math.min(1,(meta-largo[n-1])/(largo[n]-largo[n-1]||1)),a=camino[n-1],b=camino[n];
+ return[a[0]+(b[0]-a[0])*z,a[1]+(b[1]-a[1])*z]}
 function frame(now){requestAnimationFrame(frame);const k10=rapido?10:1,dt=Math.min(.05,(now-(last||now))/1000);last=now;if($('#e0').hidden)return;
  const{nb,nc,kd,ki,K}=R,vel=y=>{const a=Math.max(0,c0[0]-y),b=Math.max(0,c0[1]-nb*y),c=Math.max(0,c0[2]+nc*y);return{a,b,c,vd:acel*kd*a*b**nb,vi:acel*ki*c**nc}};
  let{vd,vi}=vel(x);const dtm=run?dt:0,s=dtm*.8;t+=s;T+=dtm;
@@ -521,25 +540,32 @@ function frame(now){requestAnimationFrame(frame);const k10=rapido?10:1,dt=Math.m
  g.beginPath();g.moveTo(388,270);g.quadraticCurveTo(384,380,336,432);g.lineTo(464,432);g.quadraticCurveTo(416,380,412,270);g.fill();g.beginPath();g.roundRect(318,428,164,18,7);g.fill();
  g.beginPath();g.roundRect(...(partida?[290,356,220,64,16]:[336,372,128,40,12]));g.fillStyle='#fef9c3';g.fill();g.strokeStyle='#f59e0b';g.lineWidth=3;g.stroke();P.txt('Kc = '+K,400,partida?402:400,partida?42:24,'#0b1024');P.dot(400,268,17,met);P.dot(400,268,7,'#fde047');
  g.save();g.translate(400,268);g.rotate(th);P.box(-385,-10,770,8,'#e2e8f0');
- const vf=acel*R.kd*.16*.16**R.nb;flecha(IDA,crece?(Math.min(Math.sqrt(vf),95/370)*acel*R.kd*fino[0]*fino[1]**R.nb/vf)**2:vd,CF()[0],dt*k10);flecha(VUE,vi,CF()[1],dt*k10);
- for(const m of mol){const[tx,ty]=sitio0(m.muere||m);let k=m.k;
-  if(m.u<1){m.u=Math.min(1,m.u+dtm/1.6);const v=m.u*m.u*(3-2*m.u),q=m.k==2?IDA:VUE,tr=[[m.x0,m.y0],q[1],q[2],[tx,ty]];m.x=bez(tr,v,0);m.y=bez(tr,v,1);if(v<.5)k=m.de}else{m.x=tx;m.y=ty}
-  if(m.nace){if(m.u<.5)continue;}if(m.muere&&m.u>=.5)continue;
+ for(const l of[0,1]){const xs=mol.filter(m=>m.u>=1&&!m.muere&&(m.k==2)==l).map(m=>sitio0(m)[0]);if(!xs.length)continue;
+  const x1=Math.min(...xs)-20,x2=Math.max(...xs)+20,p=Math.sin(now/650+l*2),r=(x2-x1)/2*(.97+.03*p);
+  g.save();g.translate((x1+x2)/2,-20);g.scale(r*1.2,11);const so=g.createRadialGradient(0,0,0,0,0,1);[[0,.46],[.2,.41],[.4,.3],[.6,.17],[.75,.08],[.88,.025],[1,0]].forEach(([q,al])=>so.addColorStop(q,`rgba(0,0,0,${al*(1+.12*p)})`));g.fillStyle=so;g.beginPath();g.arc(0,0,1,0,7);g.fill();g.restore()}
+ const vf=acel*R.kd*.16*.16**R.nb;flecha(IDA,crece?(Math.min(Math.sqrt(vf),95/370)*acel*R.kd*fino[0]*fino[1]**R.nb/vf)**2:vd,CF()[0],dt*k10,partida?'':'v directa →');flecha(VUE,vi,CF()[1],dt*k10,partida?'':'← v inversa');
+ const flota=l=>3*Math.sin(now/650+l*2);
+ for(const m of mol){const[tx,y0]=sitio0(m.muere||m),ty=y0-20+flota((m.muere||m).k==2);let k=m.k;
+  if(m.u<1){m.u=Math.min(1,m.u+dtm/(m.k==2?1.6:2));const v=m.u*m.u*(3-2*m.u),q=m.k==2?IDA:VUE,tr=[[m.x0,m.y0],q[1],q[2],[tx,ty]];if(m.k==2){m.x=bez(tr,v,0);m.y=bez(tr,v,1)}else[m.x,m.y]=bajoFlecha(m,m.u,tx,ty)}else{m.x=tx;m.y=ty}
+  // ida y vuelta se transforman en la misma vertical: el centro del balancín
+  const cruzado=m.u>=1||(m.k==2?m.x>=0:m.x<=0);if(!cruzado&&m.de!=null)k=m.de;
+  if(m.nace&&!cruzado)continue;if(m.muere&&cruzado)continue;
   const at=R.at[k];at.forEach((n,i)=>bola(g,m.x+(i?8:-8),m.y,10,C[k]));at.forEach((n,i)=>P.txt(n,m.x+(i?9:-8),m.y+4,n.length>2?9:10,C[k]=='#e2e8f0'?'#0b1024':'#fff'));
   if(m.s){g.strokeStyle='#fde047';g.lineWidth=4;g.beginPath();g.arc(m.x-8,m.y,13,0,7);g.stroke()}}
  mol=mol.filter(m=>!(m.muere&&m.u>=1));
  g.shadowColor='#000';g.shadowBlur=8;
- if(!partida){P.txt(R.ida+':  '+f(vd*.8/u,1)+' por segundo',0,-128,19,R==RS.m?'#ddd6fe':'#67e8f9');P.txt(R.vue+':  '+f(vi*.8/u,1)+' por segundo',0,-72,19,R==RS.m?'#fed7aa':'#ff9ccb');
- }
  g.restore();if(!partida){P.txt('Reactivos',110,475,22,'#e8eeff');P.txt('Productos',690,475,22,'#e8eeff');P.txt(Math.abs(th)<.008&&T>1.6&&vd>0&&Math.abs(vd-vi)<.04*Math.max(vd,vi)?'⚖ Equilibrio':'',400,478,24,'#fde047');}
  const[A,B,Cn]=R.s,pot=n=>n>1?'<sup>'+n+'</sup>':'',den=a*b**nb,q=den?c**nc/den:c?Infinity:NaN,r=Math.min(20,Math.max(.001,q/K||.001)),
  sp=(txt,z,col)=>`<span style="font-size:${z.toFixed(1)}px;white-space:nowrap;color:${col||'inherit'}">${txt}</span>`,
  tam=v=>Math.min(30,12+v*180),sig=isNaN(q)?'?':q>K*1.02?'&gt;':q<K*.98?'&lt;':'=';
  if(++cont%6==0)$('#k0').innerHTML=`<div style="display:flex;align-items:center;justify-content:center;gap:7px;min-height:150px;flex-wrap:wrap">${sp('<b>Q</b>',26*r**.25)} = <div style="display:inline-grid;grid-template-rows:1fr auto 1fr;justify-items:center;align-items:center"><div class="num">${sp(c<5e-4?'0':'['+Cn+']'+pot(nc),c<5e-4?26:tam(c),R==RS.m?'#2dd4bf':'#ff6b8f')}</div><div style="justify-self:stretch;height:0;border-top:3px solid"></div><div class="den">${sp(a<5e-4?'0':'['+A+']',a<5e-4?26:tam(a),R==RS.m?'#94a3b8':'#c084fc')} · ${sp(b<5e-4?'0':'['+B+']'+pot(nb),b<5e-4?26:tam(b),R==RS.m?'#f1f5f9':'#fb8a3c')}</div></div> <span style="display:inline-flex;align-items:center;gap:8px;white-space:nowrap"><b style="font-size:30px">${sig}</b> ${sp('<b>Kc</b>',26*r**-.25,'#fde047')}</span></div><p>Q = ${isNaN(q)?'sin definir':isFinite(q)?f(q,1):'∞'}; Kc = ${K}</p><p class="mu">[${A}] = ${f(a,3)} mol/L; [${B}] = ${f(b,3)} mol/L; [${Cn}] = ${f(c,3)} mol/L</p>`;
  if(T>1.1&&(!hist.length||t-hist.at(-1)[0]>.15)){hist.push([t,V.vd,V.vi]);if(hist.length>200)hist.shift()}
- const W=$('#g0').width;h.clearRect(0,0,W,490);[['v directa: '+R.ida,[]],['v inversa: '+R.vue,[14,8]]].forEach(([tx,d],i)=>{const y=28+i*34;h.strokeStyle=CF()[i];h.lineWidth=5;h.setLineDash(d);h.beginPath();h.moveTo(90,y);h.lineTo(146,y);h.stroke();h.setLineDash([]);h.fillStyle='#e8eeff';h.font='bold 22px sans-serif';h.textAlign='left';h.fillText(tx,160,y+8)});h.save();h.translate(0,80);const t0=hist.length<200?0:hist[0][0]/.8,t1=Math.max(t0+15,t/.8),mx=Math.max(.005,...hist.map(q=>Math.max(q[1],q[2])))*.8*1.1,
+ const W=$('#g0').width;h.clearRect(0,0,W,490);h.save();h.translate(0,80);const t0=hist.length<200?0:hist[0][0]/.8,t1=Math.max(t0+15,t/.8),mx=Math.max(.005,...hist.map(q=>Math.max(q[1],q[2])))*.8*1.1,
  E=ejes(h,W,410,80,mx,t0,t1,v=>f(v,3),'Velocidad de reacción, v (mol/(L·s))');
- [[1,CF()[0]],[2,CF()[1]]].forEach(([i,c])=>{h.strokeStyle=c;h.lineWidth=5;h.setLineDash(i>1?[14,8]:[]);h.beginPath();hist.forEach(q=>h.lineTo(E.x(q[0]/.8),E.y(q[i]*.8)));h.stroke()});h.setLineDash([]);if(!hist.length){h.fillStyle='#9fb0d8';h.font='22px sans-serif';h.textAlign='center';h.fillText('Pulsa ▶ para ver las velocidades',W/2+20,210)}h.restore()}
+ [[1,CF()[0]],[2,CF()[1]]].forEach(([i,c])=>{h.strokeStyle=c;h.lineWidth=5;h.setLineDash(i>1?[14,8]:[]);h.beginPath();hist.forEach(q=>h.lineTo(E.x(q[0]/.8),E.y(q[i]*.8)));h.stroke()});h.setLineDash([]);h.font='bold 22px sans-serif';h.textAlign='left';
+ {const L=[['v directa: '+R.ida,[]],['v inversa: '+R.vue,[14,8]]],x0=(80+W-45)/2-(70+Math.max(...L.map(q=>h.measureText(q[0]).width)))/2;
+ L.forEach(([tx,d],i)=>{const y=62+i*32;h.strokeStyle=CF()[i];h.lineWidth=5;h.setLineDash(d);h.beginPath();h.moveTo(x0,y);h.lineTo(x0+56,y);h.stroke();h.setLineDash([]);h.fillStyle='#e8eeff';h.fillText(tx,x0+70,y+8)})}
+ if(!hist.length){h.fillStyle='#9fb0d8';h.font='22px sans-serif';h.textAlign='center';h.fillText('Pulsa ▶ para ver las velocidades',W/2+20,210)}h.restore()}
 pon([0,0,0]);ini();requestAnimationFrame(frame);
 {let quieto=false;const para=()=>{quieto=true;crece=rapido=false};$('#e0').addEventListener('pointerdown',e=>{if(!rapido&&!e.target.closest('#go0,#v0'))para()});$('#e0').addEventListener('input',para,{once:true});$('#e0').addEventListener('change',para,{once:true});
  let antes,t=0;const v=[0,0,0],paso=ahora=>{if(quieto)return;t+=(ahora-(antes??ahora))/1000*(rapido?10:1);antes=ahora;const sr=[t-.5,t-3,-1].map(x=>Math.max(0,Math.min(1,x/2))*.16),nv=sr.map(x=>Math.round(x*100)/100);fino=sr;
@@ -579,7 +605,7 @@ e0:['Prueba varias concentraciones iniciales y pulsa Reaccionar cada vez. ¿Qué
 'Empieza solo con productos (reactivos a 0). ¿Hacia dónde va la reacción?',
 'Compara Q y Kc: si Q < Kc gana la ida; si Q > Kc gana la vuelta.',
 'Abre la gráfica: ¿qué les pasa a las dos velocidades al llegar al equilibrio?',
-'Cuando el balancín esté nivelado, mira los «por segundo». La reacción no se ha parado.',
+'Cuando el balancín esté nivelado, mira las dos flechas: siguen ahí, igual de gruesas. La reacción no se ha parado.',
 'Sigue la molécula con el aro amarillo: va y vuelve aunque haya equilibrio.',
 'En el equilibrio, ¿son iguales las concentraciones? Compáralas con las velocidades.',
 'Cambia a la reacción del metanol y fíjate en el exponente del H₂ en Q.',
@@ -626,7 +652,7 @@ const knob=(inp,cv)=>{const fk=document.createElement('div');fk.className='fk';c
  k.onpointerdown=e=>{e.preventDefault();o={a:ang(e),v:+inp.value};k.setPointerCapture(e.pointerId)};
  k.onpointermove=e=>{if(!o)return;const a=ang(e),d=((a-o.a+540)%360)-180;o.a=a;o.v=Math.max(min,Math.min(max,o.v+d*(max-min)/270));pon(o.v)};k.onpointerup=k.onpointercancel=()=>o=null;
  k.onkeydown=e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pon(+inp.value+d*.1)}};pinta()};
-const flotante=(padre,sel)=>{const b=document.createElement('button');b.className='icebtn';b.textContent='ICE';sel.after(b);
+const flotante=(padre,sel)=>{const b=document.createElement('button');b.className='icebtn';b.type='button';b.textContent='Tabla ICE';sel.after(b);
  const w=document.createElement('div');w.className='flot';w.hidden=true;w.innerHTML='<header><b>Tabla ICE</b><span class="bots"><button class="x" aria-label="Cerrar">✕</button></span></header><div class="cuerpo"></div><div class="asa"></div>';padre.append(w);
  b.onclick=()=>w.hidden=!w.hidden;w.querySelector('.x').onclick=()=>w.hidden=true;
  const arrastra=(el,fn)=>{let o=null;el.onpointerdown=e=>{if(e.target.closest('button'))return;const c=w.getBoundingClientRect();o=[e.clientX,e.clientY,c];el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(o)fn(e.clientX-o[0],e.clientY-o[1],o[2])};el.onpointerup=el.onpointercancel=()=>o=null};
