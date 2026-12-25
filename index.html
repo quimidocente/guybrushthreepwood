@@ -220,6 +220,17 @@ footer{padding:2.5rem 0 3rem;color:var(--muted);font-size:.95rem}
 .sym.lattice .a1{animation-delay:-.4s}.sym.lattice .a2{animation-delay:-1.1s}.sym.lattice .a3{animation-delay:-1.8s}.sym.lattice .a4{animation-delay:-2.5s}
 @keyframes latP{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 @media (prefers-reduced-motion:reduce){.sym.lattice .a{animation:none}}
+/* Icono Equilibrio: balanza que oscila hasta quedarse en reposo */
+.sym.bal{padding:0;text-shadow:none}
+.sym.bal svg{width:90%;height:90%;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;color:var(--c);filter:drop-shadow(0 0 3px var(--c))}
+.sym.bal .beam{transform-origin:32px 14px;animation:balBeam 6s ease-in-out infinite}
+.sym.bal .panL{animation:balL 6s ease-in-out infinite}
+.sym.bal .panR{animation:balR 6s ease-in-out infinite}
+.sym.bal .dot{stroke:none}
+@keyframes balBeam{0%,100%{transform:rotate(-10deg)}18%{transform:rotate(7deg)}34%{transform:rotate(-4deg)}48%{transform:rotate(2deg)}60%,85%{transform:rotate(0)}}
+@keyframes balL{0%,100%{transform:translateY(3.5px)}18%{transform:translateY(-2.4px)}34%{transform:translateY(1.4px)}48%{transform:translateY(-.7px)}60%,85%{transform:translateY(0)}}
+@keyframes balR{0%,100%{transform:translateY(-3.5px)}18%{transform:translateY(2.4px)}34%{transform:translateY(-1.4px)}48%{transform:translateY(.7px)}60%,85%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.sym.bal .beam,.sym.bal .panL,.sym.bal .panR{animation:none}}
 </style>
 </head>
 <body>
@@ -390,6 +401,19 @@ footer{padding:2.5rem 0 3rem;color:var(--muted);font-size:.95rem}
             <a class="tile mini b6" style="--i:5" href="cinetica3_4.html">
               <div class="sym">A→B</div>
               <div><h3>Mecanismos de reacción</h3><p>Etapas, intermedios y etapa lenta.</p></div>
+            </a>
+          </div>
+          <div class="sub"><h3>Equilibrio químico</h3></div>
+          <div class="mini-grid">
+            <a class="tile mini b3" style="--i:6" href="Equilibrio.html">
+              <div class="sym bal" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 14V52M22 55H42M26 52H38"/>
+                <g class="beam"><path d="M12 14H52"/></g>
+                <circle cx="32" cy="12" r="3.5"/>
+                <g class="panL"><path d="M12 14L4 34M12 14L20 34M3 34Q12 45 21 34Z"/><circle class="dot" cx="9" cy="31" r="3" fill="#FF4DB8"/><circle class="dot" cx="15" cy="31" r="3" fill="#FF4DB8"/></g>
+                <g class="panR"><path d="M52 14L44 34M52 14L60 34M43 34Q52 45 61 34Z"/><circle class="dot" cx="49" cy="31" r="3" fill="#A3FF4F"/><circle class="dot" cx="55" cy="31" r="3" fill="#A3FF4F"/></g>
+              </svg></div>
+              <div><h3>Equilibrio</h3><p>El que encuentra el equilibrio, descansa aprobando Química</p></div>
             </a>
           </div>
         </div>
