@@ -2120,6 +2120,244 @@ function drawGauge(x, y, r, val, max, zones) {
   cx.textBaseline = 'alphabetic'; cx.lineCap = 'butt';
 }
 
+/* Tablón de Boyle: tres tablas con veta, nudos y grietas (se pinta una vez y se reutiliza) */
+let TABLON;
+function tablon(w, h) {
+  if (TABLON) return TABLON;
+  const cv2 = document.createElement('canvas'), k = 3; cv2.width = w * k; cv2.height = h * k;
+  const g = cv2.getContext('2d'); g.scale(k, k);
+  let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  g.beginPath(); g.roundRect(0, 0, w, h, 7); g.clip();
+  const ph = h / 3;
+  ['#6e4523', '#7a4f29', '#64401f'].forEach((col, i) => {
+    const y0 = i * ph, kx = [w * .84, w * .13, w * .7][i], ky = y0 + ph * [.4, .62, .55][i];
+    g.save(); g.beginPath(); g.rect(0, y0, w, ph); g.clip();
+    g.fillStyle = col; g.fillRect(0, y0, w, ph);
+    for (let n = 0; n < 26; n++) { // vetas irregulares que rodean el nudo
+      const b = y0 + r() * ph, f = r() * 6, a = .6 + r() * 2;
+      g.strokeStyle = r() < .72 ? `rgba(48,22,6,${.15 + r() * .4})` : `rgba(255,214,150,${.1 + r() * .2})`;
+      g.lineWidth = .4 + r() * r() * 2.4; g.beginPath();
+      for (let x = 0; x <= w; x += 3) {
+        const d = b - ky, bend = (d < 0 ? -1 : 1) * 8 * Math.exp(-(((x - kx) / 22) ** 2) - (d / 13) ** 2);
+        g.lineTo(x, b + Math.sin(x / 37 + f) * a + Math.sin(x / 11 + f * 2) * .5 + bend);
+      }
+      g.stroke();
+    }
+    g.fillStyle = '#3d1e0a'; g.beginPath(); g.ellipse(kx, ky, 7, 3.6, 0, 0, 7); g.fill();
+    for (const q of [1.5, 2.1]) { g.strokeStyle = 'rgba(45,20,5,.5)'; g.lineWidth = .9; g.beginPath(); g.ellipse(kx, ky, 7 * q, 3.6 * q * .8, 0, 0, 7); g.stroke(); }
+    g.strokeStyle = 'rgba(30,12,2,.75)'; g.lineWidth = 1.1; // grieta en un extremo
+    const ex = i % 2 ? w : 0, dir = i % 2 ? -1 : 1, cy = y0 + ph * .5;
+    g.beginPath(); g.moveTo(ex, cy - 1); g.lineTo(ex + dir * 9, cy + 1); g.lineTo(ex + dir * 15, cy); g.lineTo(ex + dir * 23, cy + 2); g.stroke();
+    g.restore();
+    g.fillStyle = 'rgba(255,220,160,.35)'; g.fillRect(0, y0 + 1, w, 1);
+    g.fillStyle = 'rgba(30,12,2,.8)'; g.fillRect(0, y0 + ph - 1.5, w, 2);
+  });
+  g.fillStyle = 'rgba(30,12,2,.25)'; g.beginPath(); g.roundRect(20, 8, w - 40, h - 16, 30); g.fill();
+  g.strokeStyle = '#3a1d0a'; g.lineWidth = 4; g.beginPath(); g.roundRect(0, 0, w, h, 7); g.stroke();
+  return TABLON = cv2;
+}
+
+/* Rótulo del zepelín: se pinta en plano y se adhiere al casco, igual en los dos costados */
+const ROT = document.createElement('canvas'); ROT.width = 600; ROT.height = 312;
+function rotulo(v, r) {
+  const g = ROT.getContext('2d'); g.setTransform(3, 0, 0, 3, 0, 0); g.clearRect(0, 0, 200, 104);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  const t = (txt, x, y, n, col) => { g.font = `bold ${n}px "Trebuchet MS", sans-serif`; g.lineWidth = 2.5; g.strokeStyle = '#000'; g.strokeText(txt, x, y); g.fillStyle = col; g.fillText(txt, x, y); };
+  const raya = (x, y, w, col) => { g.fillStyle = '#000'; g.fillRect(x - w / 2 - 1, y - 2, w + 2, 4); g.fillStyle = col; g.fillRect(x - w / 2, y - 1, w, 2); };
+  const A = '#8ffcff', B = '#ffb3ea';
+  t('V', 82, 13, 22, A); raya(82, 26, 20, A); t('T', 82, 39, 22, A); t('= cte', 122, 26, 22, A);
+  t('Aquí:', 24, 52, 14, A);
+  t(v[0], 48, 71, 18, B); g.fillStyle = '#000'; g.fillRect(18, 82.1, 60, 1.8); t(v[1], 48, 95, 18, B);
+  g.font = 'bold 18px "Trebuchet MS", sans-serif';
+  const res = '= ' + r; t(res, 138, 83, Math.min(18, Math.floor(18 * 112 / g.measureText(res).width)), B);
+}
+function pegar(pr, rot, radio, C) { // malla de triángulos sobre el costado visible
+  const lado = C > 0 ? 1 : -1, NX = 14, NY = 8;
+  const P = (i, j) => {
+    const a = lado * (i / NX - .5) * 196, y = (j / NY - .5) * 100 - 2, R = radio(a / 130), yy = Math.max(-R * .97, Math.min(R * .97, y)), z = lado * Math.sqrt(R * R - yy * yy);
+    return { d: pr([a, yy, z + lado]), s: [i / NX * 600, j / NY * 312], v: rot([0, yy, z])[2] };
+  };
+  const tri = (a, b, c) => {
+    if (a.v + b.v + c.v <= 0) return;
+    const [x0, y0] = a.s, [x1, y1] = b.s, [x2, y2] = c.s, den = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
+    const coef = k => { const p = a.d[k], q = b.d[k] - p, w = c.d[k] - p, m = (q * (y2 - y0) - w * (y1 - y0)) / den, n = (w * (x1 - x0) - q * (x2 - x0)) / den; return [m, n, p - m * x0 - n * y0]; };
+    const [ma, mc, me] = coef(0), [mb, md, mf] = coef(1);
+    const gx = (a.d[0] + b.d[0] + c.d[0]) / 3, gy = (a.d[1] + b.d[1] + c.d[1]) / 3;
+    cx.save(); cx.beginPath();
+    for (const p of [a, b, c]) { const dx = p.d[0] - gx, dy = p.d[1] - gy, m = Math.hypot(dx, dy) || 1; cx.lineTo(p.d[0] + dx / m * .7, p.d[1] + dy / m * .7); }
+    cx.clip(); cx.transform(ma, mb, mc, md, me, mf); cx.drawImage(ROT, 0, 0); cx.restore();
+  };
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) { const a = P(i, j), b = P(i + 1, j), c = P(i + 1, j + 1), d = P(i, j + 1); tri(a, b, c); tri(a, c, d); }
+}
+
+/* Globo aerostático en 3D: gajos que giran despacio, semitransparentes para ver el gas */
+function globo3D(R, tk, t) {
+  const bez = (p, u) => [0, 1].map(k => (1 - u) ** 3 * p[0][k] + 3 * (1 - u) ** 2 * u * p[1][k] + 3 * (1 - u) * u * u * p[2][k] + u ** 3 * p[3][k]);
+  const perfil = [];
+  for (let i = 0; i <= 9; i++) perfil.push(bez([[0, -tk], [.55, -tk], [1, -.6 * tk], [1, 0]], i / 9));
+  for (let i = 1; i <= 9; i++) perfil.push(bez([[1, 0], [1, .55], [.55, .85], [.28, 1.12]], i / 9));
+  const N = 24, faces = [], cols = [[255, 40, 150], [255, 180, 0], [0, 220, 255]];
+  for (let j = 0; j < N; j++) for (let i = 0; i < perfil.length - 1; i++) {
+    const a = j / N * 2 * Math.PI + t * .35, b = a + 2 * Math.PI / N, m = (a + b) / 2, [r0, y0] = perfil[i], [r1, y1] = perfil[i + 1];
+    const q = [[r0, y0, a], [r1, y1, a], [r1, y1, b], [r0, y0, b]].map(([r, y, f]) => [R * r * Math.sin(f), R * y]);
+    let ny = -(r1 - r0), nr = y1 - y0; const h = Math.hypot(nr, ny) || 1; nr /= h; ny /= h;
+    const z = nr * Math.cos(m), d = Math.max(0, -.45 * nr * Math.sin(m) - .5 * ny + .72 * z), l = .84 + .24 * d;
+    faces.push({ q, z, f: `rgba(${cols[(j >> 1) % 3].map(v => Math.min(255, v * l + 70 * d ** 10) | 0)},${z > 0 ? .84 : 1})` });
+  }
+  faces.sort((a, b) => a.z - b.z);
+  for (const { q, f } of faces) { cx.beginPath(); q.forEach(v => cx.lineTo(...v)); cx.closePath(); cx.fillStyle = f; cx.fill(); }
+}
+
+/* Zepelín en 3D: malla proyectada, con luz y giro real sobre el eje vertical */
+function zepelin3D(ox, oy, giro) {
+  const th = Math.acos(giro), C = Math.cos(th), S = Math.sin(th), faces = [];
+  const rot = ([a, b, c]) => [a * C - c * S, b, a * S + c * C];
+  const pr = q => { const [X, Y, Z] = rot(q), k = 900 / (900 - Z); return [ox + X * k, oy + (Y + Z * .12) * k, Z]; };
+  const luz = [-.35, -.75, .56];
+  const cara = (pts, rgb, normal, doble) => {
+    let n = rot(normal); const m = Math.hypot(...n) || 1; n = n.map(v => v / m);
+    if (doble && n[2] < 0) n = n.map(v => -v);
+    if (n[2] < -.12) return;
+    const d = n[0] * luz[0] + n[1] * luz[1] + n[2] * luz[2], l = .42 + .68 * Math.max(0, d), e = 90 * Math.max(0, d) ** 14;
+    const q = pts.map(pr);
+    faces.push({ q, z: q.reduce((t, v) => t + v[2], 0) / q.length, f: `rgb(${rgb.map(v => Math.min(255, v * l + e) | 0)})` });
+  };
+  const N = 20, M = 28;
+  const radio = u => 69 * Math.pow(Math.max(0, 1 - u * u), u > 0 ? .68 : .9); // u: -1 cola, 1 morro redondeado
+  const U = i => -Math.cos(Math.PI * i / N);
+  const pt = (u, a) => [u * 130, radio(u) * Math.sin(a), radio(u) * Math.cos(a)];
+  for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) {
+    const a = j / M * 2 * Math.PI, b = (j + 1) / M * 2 * Math.PI, u = U(i), v = U(i + 1), um = (u + v) / 2, am = (a + b) / 2;
+    const r = radio(um), dr = (radio(v) - radio(u)) / ((v - u) * 130);
+    cara([pt(u, a), pt(v, a), pt(v, b), pt(u, b)], ((i >> 1) + (j >> 1)) % 2 ? [255, 205, 45] : [250, 158, 22], [-dr * (r > 0), Math.sin(am), Math.cos(am)]);
+  }
+  for (const [dy, dz] of [[-1, 0], [1, 0], [0, 1], [0, -1]]) { // cuatro alerones redondeados
+    const f = ([a, h]) => [a, dy * h, dz * h];
+    cara([[-70, 34], [-108, 66], [-122, 68], [-130, 62], [-131, 34], [-120, 16]].map(f), [150, 162, 176], [0, dz, dy], true);
+  }
+  const G = (a, b, c) => [a * 46 - (b ? a * 9 : 0), b ? 90 : 62, c * 17];
+  cara([G(-1, 0, 1), G(1, 0, 1), G(1, 1, 1), G(-1, 1, 1)], [190, 200, 210], [0, 0, 1]);
+  cara([G(-1, 0, -1), G(1, 0, -1), G(1, 1, -1), G(-1, 1, -1)], [190, 200, 210], [0, 0, -1]);
+  cara([G(1, 0, -1), G(1, 0, 1), G(1, 1, 1), G(1, 1, -1)], [170, 180, 192], [1, 0, 0]);
+  cara([G(-1, 0, -1), G(-1, 0, 1), G(-1, 1, 1), G(-1, 1, -1)], [170, 180, 192], [-1, 0, 0]);
+  for (const z of [-18, 18]) for (let a = -28; a <= 18; a += 15) cara([[a, 72, z], [a + 10, 72, z], [a + 10, 81, z], [a, 81, z]], [225, 250, 255], [0, 0, z]);
+  const h = 4 + 11 * Math.abs(Math.sin(performance.now() / 60));
+  cara([[-52, 78 - h, 0], [-48, 78, 0], [-52, 78 + h, 0], [-56, 78, 0]], [215, 225, 235], [0, 0, 1], true);
+  faces.sort((a, b) => a.z - b.z);
+  cx.lineJoin = 'round';
+  for (const { q, f } of faces) {
+    cx.beginPath(); q.forEach(v => cx.lineTo(v[0], v[1])); cx.closePath();
+    cx.fillStyle = f; cx.fill(); cx.strokeStyle = 'rgba(70,35,5,.45)'; cx.lineWidth = .8; cx.stroke();
+  }
+  pegar(pr, rot, radio, C);
+}
+
+/* Placa de cobre algo oxidado: se pinta una vez y se reutiliza */
+let LATON;
+function laton(W, H) {
+  if (LATON) return LATON;
+  const cv3 = document.createElement('canvas'); cv3.width = W * 3; cv3.height = H * 3;
+  const c = cv3.getContext('2d'); c.scale(3, 3);
+  let s = 11; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const grad = cols => { const g = c.createLinearGradient(0, 0, W, H); cols.forEach((v, i) => g.addColorStop(i / (cols.length - 1), v)); return g; };
+  const caja = (i, rad, f) => { c.fillStyle = f; c.beginPath(); c.roundRect(i, i, W - 2 * i, H - 2 * i, rad); c.fill(); };
+  caja(0, 9, grad(['#ffd9c9', '#a8553c', '#5e2a1c']));
+  caja(5, 6, grad(['#d98a72', '#f7bda8', '#c8755c', '#e59e87']));
+  c.save(); c.beginPath(); c.roundRect(5, 5, W - 10, H - 10, 6); c.clip();
+  for (let i = 0; i < 700; i++) { const x = r() * W, y = r() * H, l = 8 + r() * 50, a = r(); c.fillStyle = a < .5 ? `rgba(255,255,255,${a * .5})` : `rgba(40,30,20,${(a - .5) * .3})`; c.fillRect(x - l / 2, y, l, .5); }
+  for (let i = 0; i < 45; i++) { // óxido y verdín, sobre todo en los bordes
+    const borde = r() < .75, x = r() * W, y = borde ? (r() < .5 ? r() * 26 : H - r() * 26) : r() * H, rad = 3 + r() * 17;
+    const g = c.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, r() < .55 ? 'rgba(120,45,25,.38)' : 'rgba(120,45,25,0)'); g.addColorStop(1, 'rgba(120,45,25,0)');
+    c.fillStyle = g; c.fillRect(x - rad, y - rad, 2 * rad, 2 * rad);
+  }
+  c.restore();
+  c.strokeStyle = '#6e2f20'; c.lineWidth = 1.2; c.beginPath(); c.roundRect(7.5, 7.5, W - 15, H - 15, 7); c.stroke(); // por fuera de los tornillos
+  for (const [x, y] of [[17, 17], [W - 17, 17], [17, H - 17], [W - 17, H - 17]]) {
+    const g = c.createRadialGradient(x - 2, y - 2, .5, x, y, 6); g.addColorStop(0, '#ffe3d8'); g.addColorStop(1, '#7a3422');
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, 5, 0, 7); c.fill();
+    c.strokeStyle = '#43180e'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x - 3, y + 2); c.lineTo(x + 3, y - 2); c.stroke();
+  }
+  return LATON = cv3;
+}
+
+/* Placa discreta de cada ley: madera, tela y metal */
+function drawLey() {
+  const L = [
+    { x: 446, y: 152, w: 246, h: 108, f: ['P × V'], v: [`${P().toFixed(1)} atm × ${V().toFixed(1)} L`], r: `${(P() * V()).toFixed(0)} atm L`, bg: '#6b4526', ink: '#f7efdc' },
+    { x: 14, y: 30, w: 248, h: 156, f: ['V', 'T'], v: [`${Math.round(V() * 50)} L`, `${Math.round(Tk())} K`], r: `${(V() * 50 / Tk()).toFixed(2)} L/K`, bg: '', ink: '#1b2338' },
+    { x: 456, y: 6, w: 236, h: 136, f: ['P', 'T'], v: [`${P().toFixed(2)} atm`, `${Math.round(Tk())} K`], r: `${(P() / Tk()).toFixed(4)} atm/K`, bg: '#3b4658', ink: '#1c0a06' }
+  ][ms];
+  let giro = 1;
+  if (ms == 1) { // vuelo de lado a lado; el balanceo no baja hasta la llama del globo
+    const t = performance.now() / 1000, f = t * .22;
+    L.x = 220 - 208 * Math.cos(f);
+    L.y = 22 + 16 * Math.sin(t * .9);
+    giro = Math.max(-1, Math.min(1, Math.sin(f) * 7)); // media vuelta en cada extremo
+  }
+  const { x, y, w, h } = L, mid = x + w / 2, cy = y + h / 2;
+  cx.save();
+  const grad = (y0, y1, cols) => { const g = cx.createLinearGradient(0, y0, 0, y1); cols.forEach((c, i) => g.addColorStop(i / (cols.length - 1), c)); return g; };
+  const box = (i, r, fill) => { cx.fillStyle = fill; cx.beginPath(); cx.roundRect(x + i, y + i, w - 2 * i, h - 2 * i, r); cx.fill(); };
+  const dot = (px, py, r, fill) => { cx.fillStyle = fill; cx.beginPath(); cx.arc(px, py, r, 0, 7); cx.fill(); };
+  if (ms == 0) { // tablón de madera
+    cx.drawImage(tablon(w, h), x, y, w, h);
+    for (const [i, j] of [[10, 10], [w - 10, 10], [10, h - 10], [w - 10, h - 10]]) { dot(x + i, y + j, 3, '#c9962f'); dot(x + i - 1, y + j - 1, 1.1, '#fff0b8'); }
+  } else if (ms == 1) { // zepelín en 3D
+    rotulo(L.v, L.r);
+    zepelin3D(x + 128, cy - 6, giro);
+  } else { // placa de cobre algo oxidado
+    cx.drawImage(laton(w, h), x, y, w, h);
+  }
+  cx.fillStyle = L.ink; cx.textBaseline = 'alphabetic';
+  const ft = (t, a, b) => { // contorno negro y relleno sin resplandor encima
+    if (ms != 1) return cx.fillText(t, a, b);
+    cx.lineJoin = 'round'; cx.lineWidth = 2.5; cx.strokeStyle = '#000'; cx.strokeText(t, a, b);
+    const g = cx.shadowBlur; cx.shadowBlur = 0; cx.fillText(t, a, b); cx.shadowBlur = g;
+  };
+  const line = (pre, a, tail, yy, size) => {
+    let pw, fw, tw;
+    do { // reduce la letra hasta que quepa dentro del cartel
+      cx.font = `bold ${size}px "Trebuchet MS", sans-serif`;
+      pw = cx.measureText(pre).width; fw = Math.max(...a.map(q => cx.measureText(q).width)) + 6; tw = cx.measureText(tail).width;
+    } while (pw + fw + tw > w - (ms == 2 ? 56 : 34) && --size > 11);
+    let xx = mid + (ms == 1 ? 14 : 0) - (pw + fw + tw) / 2;
+    cx.textAlign = 'left'; ft(pre, xx, yy + size * .35); ft(tail, xx + pw + fw, yy + size * .35);
+    cx.textAlign = 'center'; xx += pw + fw / 2;
+    if (a.length == 1) ft(a[0], xx, yy + size * .35);
+    else { ft(a[0], xx, yy - 5); (ms == 1 && cx.strokeRect(xx - fw / 2, yy, fw, 2), cx.fillRect(xx - fw / 2, yy, fw, 2)); ft(a[1], xx, yy + size); }
+  };
+  const k = ms == 1 ? cy - 9 : cy;
+  const neon = col => { if (ms == 1) { cx.shadowColor = col; cx.shadowBlur = 12; cx.fillStyle = col; } };
+  const texto = () => {
+    if (ms == 0) { // tablón: cálculo en una línea, números grandes y unidades algo menores
+      line('', L.f, ' = cte', y + 25, 22);
+      cx.font = 'bold 15px "Trebuchet MS", sans-serif'; cx.textAlign = 'left'; cx.fillText('Aquí:', x + 14, y + 57);
+      const tr = [[P().toFixed(1), 1], [' atm', 0], [' × ', 1], [V().toFixed(1), 1], [' L', 0], [' = ', 1], [(P() * V()).toFixed(0), 1], [' atm L', 0]];
+      let n = 30, total;
+      const fuente = g => cx.font = `bold ${g ? n : Math.round(n * .74)}px "Trebuchet MS", sans-serif`;
+      const ancho = () => tr.reduce((q, [t, g]) => (fuente(g), q + cx.measureText(t).width), 0);
+      while ((total = ancho()) > w - 20 && n > 12) n--;
+      let px = mid - total / 2;
+      for (const [t, g] of tr) { fuente(g); cx.fillText(t, px, y + 88); px += cx.measureText(t).width; }
+      return;
+    }
+    neon('#8ffcff');
+    line('', L.f, ' = cte', k - (ms == 1 ? 28 : 34), ms == 1 ? 21 : 24);
+    cx.font = 'bold 15px "Trebuchet MS", sans-serif'; cx.textAlign = 'left'; ft('Aquí:', x + (ms == 1 ? 46 : 24), k + (ms == 1 ? 4 : 9));
+    neon('#ffb3ea');
+    line('', L.v, ' = ' + L.r, k + (ms == 1 ? 30 : 36), 18);
+  };
+  if (ms != 1) { cx.fillStyle = ms ? 'rgba(255,222,208,.95)' : 'rgba(20,8,0,.85)'; cx.translate(0, 1.4); texto(); cx.translate(0, -1.4); cx.fillStyle = L.ink; } // borde de luz del grabado
+  if (ms == 1) { const c = x + 128; cx.translate(c, 0); cx.scale(Math.max(.08, Math.abs(giro)), 1); cx.translate(-c - 10, 0); } // gira con la nave, sin reflejarse
+  if (ms != 1) texto();
+  if (ms == 0) { // la veta asoma un poco a través de la pintura
+    cx.strokeStyle = 'rgba(90,52,22,.35)'; cx.lineWidth = .7;
+    for (let j = 9; j < h - 6; j += 4) { cx.beginPath(); cx.moveTo(x + 8, y + j); cx.bezierCurveTo(x + w * .35, y + j - 2, x + w * .65, y + j + 2, x + w - 8, y + j); cx.stroke(); }
+  }
+  if (ms == 1) { cx.shadowBlur = 0; }
+  cx.restore();
+}
+
 function drawLawScene() {
   const now = performance.now() / 1000, dt = Math.min(.05, now - (SCN.last || now));
   SCN.last = now;
@@ -2127,9 +2365,27 @@ function drawLawScene() {
   SCN.p += (P() - SCN.p) * Math.min(1, dt * 7);
   SCN.v += (V() - SCN.v) * Math.min(1, dt * 5);
   [sceneCannon, sceneCharles, sceneCooker][ms](now, dt);
+  if (ms == 2) drawLey(); // en Boyle se dibuja dentro del cañón, detrás del ajolote
 }
 
 function sceneCannon(t, dt) { stepCannon(dt); drawCannon(); }
+
+/* Bolitas de Charles: coordenadas en unidades de R; rebotan en direcciones al azar y llenan todo el globo */
+function gasGlobo(arr, R, tk, wk, dt, r, sp) {
+  const perfil = tk2 => [[[0, -tk2], [.55, -tk2], [1, -.6 * tk2], [1, 0]], [[1, 0], [1, .55], [.55, .85], [.28, 1.12]]].flatMap(p => Array.from({ length: 13 }, (_, i) => { const u = i / 12; return [0, 1].map(k => (1 - u) ** 3 * p[0][k] + 3 * (1 - u) ** 2 * u * p[1][k] + 3 * (1 - u) * u * u * p[2][k] + u ** 3 * p[3][k]); }));
+  const P = perfil(tk), mx = (r + 2) / (R * wk), my = (r + 2) / (R * .95);
+  const ancho = y => { for (let i = 1; i < P.length; i++) if (y >= P[i - 1][1] && y <= P[i][1]) return P[i - 1][0] + (P[i][0] - P[i - 1][0]) * (y - P[i - 1][1]) / (P[i][1] - P[i - 1][1] || 1); return 0; };
+  const dentro = (X, Y) => Y > -tk + my && Y < 1.05 && Math.abs(X) < ancho(Y) - mx;
+  const azar = () => { let X, Y, n = 0; do { X = rnd() * 2 - 1; Y = -tk + rnd() * (tk + 1.05); } while (!dentro(X, Y) && ++n < 60); return [X, Y]; };
+  for (const d of arr) {
+    if (d.x === undefined || d.X === undefined) [d.X, d.Y] = azar();
+    if (!dentro(d.X, d.Y)) { d.X *= .96; d.Y *= .96; } // el globo se ha encogido
+    const X = d.X + d.vx * sp * dt / R, Y = d.Y + d.vy * sp * dt / R;
+    if (dentro(X, Y)) { d.X = X; d.Y = Y; }
+    else { const [tx, ty] = azar(), v = Math.hypot(d.vx, d.vy), a = Math.atan2(ty - d.Y, tx - d.X); d.vx = v * Math.cos(a); d.vy = v * Math.sin(a); }
+    d.x = d.X * R * wk; d.y = d.Y * R * .95;
+  }
+}
 
 /* Charles: globo aerostático que se hincha y sube, con bolitas dentro */
 function sceneCharles(t, dt) {
@@ -2145,6 +2401,7 @@ function sceneCharles(t, dt) {
   cx.lineTo(W, gy); cx.fill();
   cx.fillStyle = '#1a1533'; cx.fillRect(0, gy, W, H - gy);
   cx.fillStyle = '#ffd36e'; for (const hx of [60, 120, 560, 615, 665]) cx.fillRect(hx, gy - 11, 7, 8);
+  drawLey(); // el zepelín se pinta antes: pasa por detrás del globo
   const R = 70 + 50 * f, bw = 54, bh = 30, rope = 30, sway = Math.sin(t * .9) * .03 * f;
   const yb = gy - 84 * f + Math.sin(t * 1.3) * 2 * f, mouthY = -(bh + rope), cyE = mouthY - 1.06 * R;
   cx.save(); cx.translate(350 + Math.sin(t * .6) * 6 * f, yb); cx.rotate(sway);
@@ -2153,16 +2410,12 @@ function sceneCharles(t, dt) {
   const env = () => { cx.beginPath(); cx.moveTo(-.28 * R, 1.12 * R); cx.bezierCurveTo(-.55 * R, .85 * R, -R, .55 * R, -R, 0); cx.bezierCurveTo(-R, -.6 * R * tk, -.55 * R, -tk * R, 0, -tk * R); cx.bezierCurveTo(.55 * R, -tk * R, R, -.6 * R * tk, R, 0); cx.bezierCurveTo(R, .55 * R, .55 * R, .85 * R, .28 * R, 1.12 * R); cx.closePath(); };
   env(); cx.save(); cx.clip();
   cx.fillStyle = 'rgba(10,16,32,.62)'; cx.fillRect(-R, -R * 1.2, 2 * R, 2.5 * R);
-  cx.globalAlpha = .5;
-  cx.fillStyle = '#ff4fa3'; cx.fillRect(-R, -R * 1.2, 2 * R, 2.5 * R);
-  for (const [rx, c] of [[.78, '#f59e0b'], [.5, '#22d3ee'], [.22, '#ff4fa3']]) { cx.fillStyle = c; cx.beginPath(); cx.ellipse(0, 0, rx * R, 1.3 * R, 0, 0, 7); cx.fill(); }
-  cx.globalAlpha = 1; cx.strokeStyle = 'rgba(0,0,0,.2)'; cx.lineWidth = 1;
-  for (const i of [-.6, -.3, 0, .3, .6]) { cx.beginPath(); cx.moveTo(0, -tk * R); cx.quadraticCurveTo(i * 1.6 * R, 0, i * .45 * R, 1.12 * R); cx.stroke(); }
+  globo3D(R, tk, t);
   const gl = cx.createRadialGradient(0, R, 0, 0, R, 1.3 * R); gl.addColorStop(0, `rgba(255,200,90,${.6 * tt})`); gl.addColorStop(1, 'rgba(255,200,90,0)');
   cx.fillStyle = gl; cx.fillRect(-R, -R * 1.2, 2 * R, 2.5 * R);
   cx.restore(); env(); cx.strokeStyle = 'rgba(255,255,255,.45)'; cx.lineWidth = 2; cx.stroke(); cx.restore();
-  stepDotsE(SCN.g1, .84 * R * wk, .78 * R * .95, dt, 4.6, .9 * spd());
-  drawDots(SCN.g1, 0, cyE + .03 * R, 4.6, col);
+  gasGlobo(SCN.g1, R, tk, wk, dt, 4.6, .9 * spd());
+  drawDots(SCN.g1, 0, cyE, 4.6, col);
   cx.strokeStyle = '#d9b99b'; cx.lineWidth = 1.6; cx.beginPath();
   for (const s of [-1, 1]) { cx.moveTo(s * .28 * R * wk, mouthY - .02 * R); cx.lineTo(s * bw / 2, -bh); }
   cx.stroke();
@@ -2202,7 +2455,7 @@ function sceneCharles(t, dt) {
     cx.globalCompositeOperation = 'source-over';
   }
   cx.restore();
-  sCaption('Más temperatura → el gas se expande: el globo se hincha y sube (V ÷ T = constante)');
+  sCaption('Más temperatura → el gas se expande: el globo se hincha y sube');
 }
 
 /* Gay-Lussac: olla exprés (volumen fijo) con bolitas dentro, manómetro y válvula que silba */
@@ -2245,7 +2498,7 @@ function sceneCooker(t, dt) {
     for (const d of [0, 8]) { cx.beginPath(); cx.arc(350, 110, 34 + d, -.5, .5); cx.stroke(); cx.beginPath(); cx.arc(350, 110, 34 + d, Math.PI - .5, Math.PI + .5); cx.stroke(); }
     cx.lineCap = 'butt';
   }
-  if (over > .6) { cx.save(); cx.translate(420, 70); cx.rotate(-.15); cx.globalAlpha = .6 + .4 * Math.sin(t * 14); cx.fillStyle = '#ffd0e6'; cx.font = 'italic bold 22px Georgia'; cx.textAlign = 'left'; cx.fillText('¡Piiiiii!', 0, 0); cx.restore(); cx.globalAlpha = 1; }
+  if (over > .6) { cx.save(); cx.translate(300, 62); cx.rotate(-.15); cx.globalAlpha = .6 + .4 * Math.sin(t * 14); cx.fillStyle = '#ffd0e6'; cx.font = 'italic bold 22px Georgia'; cx.textAlign = 'left'; cx.fillText('¡Piiiiii!', 0, 0); cx.restore(); cx.globalAlpha = 1; }
   drawGauge(225, 96, 44, p, 3, [[1.8, '#34d399'], [2.4, '#f59e0b'], [3, '#ef4444']]);
   sCaption('Más temperatura → más presión: sube la aguja y la válvula empieza a silbar');
 }
@@ -2510,6 +2763,7 @@ function drawCannon() {
   cx.fillStyle = '#fbbf24'; cx.beginPath(); cx.roundRect(CX0 - 16, 84, CW + 32, 10, 4); cx.fill();
   for (const f of C.fly) { const [tx, ty] = cnSlot(f.s, yp), u = f.u, sx = f.s % 2 ? 156 : 124; cnItem(f.k, sx + (tx - sx) * u, yp - 40 + (ty - yp + 40) * u - 90 * 4 * u * (1 - u), u * 6.28); }
   cx.restore();
+  drawLey();
   /* cosas lanzadas y Andy en vuelo */
   for (const o of C.out) cnItem(o.k, o.x, o.y, o.r);
   if (C.st == 'fly' || C.st == 'gel') {
@@ -2529,7 +2783,7 @@ function drawCannon() {
     cx.save(); cx.globalAlpha = 1 - C.tm / 1.2; cx.translate(mx + 95, 75 - C.tm * 20); cx.rotate(-.1);
     cx.font = 'bold 46px ' + HF; cx.textAlign = 'center'; cx.fillStyle = '#fbbf24'; cx.strokeStyle = '#7c2d12'; cx.lineWidth = 5; cx.strokeText('¡¡POOOP!!', 0, 0); cx.fillText('¡¡POOOP!!', 0, 0); cx.restore();
   }
-  sCaption('Cada peso empuja el émbolo: menos volumen → más presión (P × V = constante)');
+  sCaption('Cada peso empuja el émbolo: menos volumen → más presión');
 }
 function cnMeter() {
   const C = CN, v = 10 * C.h / C.H0, p = 10 / v;
