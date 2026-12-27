@@ -7,6 +7,41 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&family=Snippet&family=Della+Respira&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<style>
+#pre{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#060a18;font-family:sans-serif;transition:opacity .5s}
+#preN{font-size:clamp(3rem,16vw,6rem);font-weight:700;color:#fff;text-shadow:0 0 8px #fff,0 0 18px #22d3ee,0 0 40px #22d3ee}
+#preB{width:min(70vw,360px);height:12px;border:2px solid #f0abfc;border-radius:9px;box-shadow:0 0 12px #e879f9,inset 0 0 8px #e879f9}
+#preB i{display:block;height:100%;width:0;border-radius:9px;background:#f0abfc;box-shadow:0 0 16px #e879f9}
+#pre p{margin:0;padding:0 16px;text-align:center;color:#a5f3fc;text-shadow:0 0 10px #22d3ee}
+html.cargando body>:not(#pre){opacity:0!important}
+#pre{opacity:0;animation:preVer 0s .4s forwards}
+@keyframes preVer{to{opacity:1}}
+</style>
+<div id="pre" role="status"><div id="preN">0 %</div><div id="preB"><i></i></div><p>Metiendo energía cinética a las partículas…</p></div>
+<script>
+(() => {
+  // Hasta que la página está lista no se enseña a medias; el preloader solo asoma si tarda más de 0,4 s
+  const root = document.documentElement, box = document.getElementById('pre'), num = document.getElementById('preN'), bar = document.querySelector('#preB i');
+  let v = 0, goal = 35, last = performance.now();
+  const t0 = last, ver = () => root.classList.remove('cargando');
+  root.classList.add('cargando');
+  window.preCarga = n => { goal = Math.max(goal, n); };
+  const tick = now => {
+    v = Math.min(goal, v + Math.max(0, now - last) * .12); last = now;
+    num.textContent = Math.floor(v) + ' %'; bar.style.width = v + '%';
+    if (v < 100) return requestAnimationFrame(tick);
+    ver(); box.style.animation = 'none'; box.style.opacity = 0; setTimeout(() => box.remove(), 500);
+  };
+  requestAnimationFrame(tick);
+  addEventListener('DOMContentLoaded', () => {
+    if (performance.now() - t0 < 400) { ver(); box.remove(); } else preCarga(100);
+  });
+  setTimeout(() => { ver(); box.remove(); }, 60000);
+})();
+</script>
 <style>
 :root{--hf:Mali,"Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS",cursive;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#060a18;--pn:#0f1730;--tx:#e8eeff;--mu:#9fb0d8;--bd:#24305a;--ac:#7c3aed;--ac2:#22d3ee;--ch:#16204a}
 :root[data-theme="dark"]{--bg:#060a18;--pn:#0f1730;--tx:#e8eeff;--mu:#9fb0d8;--bd:#24305a;--ch:#16204a}
@@ -145,13 +180,13 @@ background:radial-gradient(ellipse at center,#f8e9bd 45%,#e8cd8f 80%,#b98d4d 100
 #pv_pg li{margin:7px 0;padding-left:2em;text-indent:-2em}
 #pv_pg button{font:700 20px PergaminoFont,Georgia,serif;color:#fdf0c8;background:#7a3310;border:2px solid #4a1d07;border-radius:30px;padding:9px 26px;cursor:pointer}
 </style>
-</head>
-<body>
+<script>preCarga(35)</script>
 <header>
   <h1 id="ttl">La teoría de las cosas chiquititas que se menean mucho</h1>
   <p class="sub" id="sub">Teoría cinético molecular</p>
   <div class="stars">⭐ <span id="st">0</span></div>
 </header>
+<script>preCarga(50)</script>
 <nav id="tabs">
   <button>🔬 Explora</button>
   <button>🧊 Agua: sólido, líquido y gas</button>
@@ -1649,6 +1684,7 @@ function go(m) {
 
   if (m == 0) {
     cfgT(-270, 500, 5, 25);
+    vol = .9; $('#V').value = 9; $('#vV').textContent = '9.0 L'; // el émbolo empieza unos 2 cm a la izquierda del tope
     mkGas(40);
     $('#bt').innerHTML = '<button onclick="hot()">🔥 ¡Calor extremo!</button><button onclick="cold()">❄️ Casi cero absoluto</button>';
     say('¡Hola! Soy Andy 👋 Arrastra el pistón o mueve los controles para ver qué hacen estas bolitas.', 1);
@@ -3380,5 +3416,6 @@ const ro=new ResizeObserver(()=>requestAnimationFrame(poner));ro.observe(documen
 document.addEventListener('click',()=>setTimeout(poner,60));
 })();
 </script>
+<script>preCarga(95);</script>
 </body>
 </html>

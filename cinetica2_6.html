@@ -66,23 +66,28 @@ ul.ch li.d{color:var(--ok);font-weight:600}
 #cargaNeonB{box-sizing:border-box;width:min(70vw,360px);height:12px;border:2px solid #f0abfc;border-radius:9px;box-shadow:0 0 12px #e879f9,inset 0 0 8px #e879f9}
 #cargaNeonB i{display:block;height:100%;width:0;border-radius:9px;background:#f0abfc;box-shadow:0 0 16px #e879f9}
 #cargaNeon p{margin:0;padding:0 16px;text-align:center;font:16px sans-serif;color:#a5f3fc;text-shadow:0 0 10px #22d3ee}
+html.cargando body>:not(#cargaNeon){opacity:0!important}
 </style>
 <div id="cargaNeon" role="status"><div id="cargaNeonN">0 %</div><div id="cargaNeonB"><i></i></div><p>Superando la energía de activación…</p></div>
 <script>
 (() => {
-  const box = document.getElementById('cargaNeon'), num = document.getElementById('cargaNeonN'), bar = document.querySelector('#cargaNeonB i');
+  // Hasta que la página está lista no se enseña a medias; el preloader solo asoma si tarda más de 0,4 s
+  const root = document.documentElement, box = document.getElementById('cargaNeon'), num = document.getElementById('cargaNeonN'), bar = document.querySelector('#cargaNeonB i');
   let v = 0, goal = 35, last = performance.now();
+  const t0 = last, ver = () => root.classList.remove('cargando');
+  root.classList.add('cargando');
   window.pctNeon = n => { goal = Math.max(goal, n); };
   const tick = now => {
     v = Math.min(goal, v + Math.max(0, now - last) * .12); last = now;
     num.textContent = Math.floor(v) + ' %'; bar.style.width = v + '%';
     if (v < 100) return requestAnimationFrame(tick);
-    box.style.animation = 'none'; box.style.opacity = 0; setTimeout(() => box.remove(), 500);
+    ver(); box.style.animation = 'none'; box.style.opacity = 0; setTimeout(() => box.remove(), 500);
   };
   requestAnimationFrame(tick);
-  const t0 = performance.now();
-  addEventListener('load', () => performance.now() - t0 < 400 ? box.remove() : pctNeon(100));
-  setTimeout(() => box.remove(), 60000);
+  addEventListener('DOMContentLoaded', () => {
+    if (performance.now() - t0 < 400) { ver(); box.remove(); } else pctNeon(100);
+  });
+  setTimeout(() => { ver(); box.remove(); }, 60000);
 })();
 </script>
 <script>

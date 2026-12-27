@@ -114,23 +114,28 @@ body{max-width:1440px}
 #cargaNeonB{box-sizing:border-box;width:min(70vw,360px);height:12px;border:2px solid #f0abfc;border-radius:9px;box-shadow:0 0 12px #e879f9,inset 0 0 8px #e879f9}
 #cargaNeonB i{display:block;height:100%;width:0;border-radius:9px;background:#f0abfc;box-shadow:0 0 16px #e879f9}
 #cargaNeon p{margin:0;padding:0 16px;text-align:center;font:16px sans-serif;color:#a5f3fc;text-shadow:0 0 10px #22d3ee}
+html.cargando body>:not(#cargaNeon){opacity:0!important}
 </style>
 <div id="cargaNeon" role="status"><div id="cargaNeonN">0 %</div><div id="cargaNeonB"><i></i></div><p>Igualando velocidades de ida y de vuelta…</p></div>
 <script>
 (() => {
-  const box = document.getElementById('cargaNeon'), num = document.getElementById('cargaNeonN'), bar = document.querySelector('#cargaNeonB i');
+  // Hasta que la página está lista no se enseña a medias; el preloader solo asoma si tarda más de 0,4 s
+  const root = document.documentElement, box = document.getElementById('cargaNeon'), num = document.getElementById('cargaNeonN'), bar = document.querySelector('#cargaNeonB i');
   let v = 0, goal = 35, last = performance.now();
+  const t0 = last, ver = () => root.classList.remove('cargando');
+  root.classList.add('cargando');
   window.pctNeon = n => { goal = Math.max(goal, n); };
   const tick = now => {
     v = Math.min(goal, v + Math.max(0, now - last) * .12); last = now;
     num.textContent = Math.floor(v) + ' %'; bar.style.width = v + '%';
     if (v < 100) return requestAnimationFrame(tick);
-    box.style.animation = 'none'; box.style.opacity = 0; setTimeout(() => box.remove(), 500);
+    ver(); box.style.animation = 'none'; box.style.opacity = 0; setTimeout(() => box.remove(), 500);
   };
   requestAnimationFrame(tick);
-  const t0 = performance.now();
-  addEventListener('load', () => performance.now() - t0 < 400 ? box.remove() : pctNeon(100));
-  setTimeout(() => box.remove(), 60000);
+  addEventListener('DOMContentLoaded', () => {
+    if (performance.now() - t0 < 400) { ver(); box.remove(); } else pctNeon(100);
+  });
+  setTimeout(() => { ver(); box.remove(); }, 60000);
 })();
 </script>
 <script>
@@ -199,7 +204,7 @@ body{max-width:1440px}
 </section>
 <section class="p see" style="border-top:5px solid #22d3ee"><h2>👀 Qué ocurre</h2><p id="invita">Pulsa <button type="button" aria-label="Reaccionar" onclick="document.getElementById('go0').click()" style="font:inherit;color:inherit;background:none;border:0;box-shadow:none;padding:4px 8px;min-width:0;min-height:0;cursor:pointer">▶</button> y compruébalo</p><div id="k0"></div></section></div></div>
 <div id="e2" hidden></div>
-<div id="e3" hidden><select id="r3" aria-label="Sal"></select><div class="grid"><section class="p"><canvas id="pc" width="600" height="500" style="touch-action:manipulation"></canvas><p class="mu">Toca una bureta para abrirla y que gotee. Arrastra su barra para fijar la concentración.</p></section>
+<div id="e3" hidden><select id="r3" aria-label="Sal"></select><div class="grid"><section class="p"><div class="esc3"><canvas id="pc" width="600" height="500" style="touch-action:manipulation"></canvas></div><p class="mu">Toca una bureta para abrirla y que gotee. Arrastra su barra para fijar la concentración.</p></section>
 <section class="p"><h2>Producto de solubilidad</h2><div class="row"><button id="go3">▶ Reaccionar</button><button id="acid">＋ ácido</button><button id="clr">↻ Vaciar</button></div><label>⏩ Rapidez<input type="range" id="sp3" min="0.1" max="3" step="0.1" value="0.4"></label><div id="av3"></div><div id="law3" style="text-align:center;min-height:100px"></div>
 <div id="fl3"></div><label><span id="lC"></span><input type="range" id="cC" min="-7" max="-1" step="0.1"></label><label><span id="lA"></span><input type="range" id="cA" min="-7" max="-1" step="0.1"></label>
 <label>Concentración en las buretas <b id="da"></b><input type="range" id="d" min="-5" max="-1" value="-2" step="0.5"></label><label>Volumen por apertura <b id="lvb">10 mL</b><input type="range" id="vb" min="5" max="50" step="5" value="10" oninput="document.getElementById('lvb').textContent=this.value+' mL'"></label><label>Temperatura (K)<input type="range" id="tp" min="278" max="473" step="1"></label>
@@ -857,6 +862,7 @@ function mision(i){const m=Ms[i];D.innerHTML='';C.scrollTop=0;const top=cab();le
 document.querySelector('header h1').after(document.querySelector('#abre'));document.querySelector('#abre').onclick=()=>{C.hidden=false;mapa()};mapa();
 })();</script>
 <style>
+.esc3 canvas{display:block;width:100%;height:auto;max-width:calc((100vh - 130px)*1.2);margin:auto}
 .sigue{position:fixed!important;top:env(safe-area-inset-top,0px);z-index:28;margin:0!important;background:var(--pn)!important;box-shadow:-12px 0 0 var(--pn),12px 0 0 var(--pn);isolation:isolate}
 #pin{position:fixed;top:calc(env(safe-area-inset-top,0px) - 3px);z-index:29;width:36px;height:36px;min-height:0;margin:0;padding:8px;border:0;background:none;box-shadow:none;color:#2f5fa8;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #pin[hidden]{display:none}#pin svg{display:block;width:100%;height:100%;overflow:visible;transform:rotate(40deg);transition:transform .2s}#pin[aria-pressed=true] svg{transform:none}
@@ -865,12 +871,15 @@ document.querySelector('header h1').after(document.querySelector('#abre'));docum
 @keyframes pinNeon{0%,100%{filter:none}50%{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #22d3ee)}}
 @keyframes pinHalo{0%,100%{opacity:.08}50%{opacity:.49}}
 @media(prefers-reduced-motion:reduce){#pin.neon svg{animation:none}#pin.neon::before{animation:none;opacity:.41}}
+/* contorno de los escenarios cuando acompañan el scroll */
+.sigue{border-radius:12px;box-shadow:0 0 0 3px var(--cont,#2f5fa8),0 10px 24px 4px rgba(0,0,0,.45)!important}
+#e2 .stage.sigue{--cont:#6a5acd}.esc3.sigue{--cont:#0e7490}
 </style>
 <button type="button" id="pin" hidden aria-pressed="false" aria-label="Fijar el reactor en su sitio"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="pinPlata" gradientUnits="userSpaceOnUse" x1="10.9" x2="13.1" y1="0" y2="0"><stop offset="0" stop-color="#5d6672"/><stop offset=".35" stop-color="#fff"/><stop offset=".65" stop-color="#c3cad3"/><stop offset="1" stop-color="#69727f"/></linearGradient></defs><path d="M11.1 14h1.8l-.35 6L12 24l-.55-4z" fill="url(#pinPlata)"/><ellipse cx="12" cy="14.8" rx="2" ry=".8" fill="#dfe4ea" stroke="#6b7480" stroke-width=".4"/><g fill="currentColor"><path d="M8.5 3.5h7l-.9 6.2c2.5.8 4 2.3 4.2 4.3H5.2c.2-2 1.7-3.5 4.2-4.3z"/><ellipse cx="12" cy="3" rx="4.6" ry="1.9"/></g><ellipse cx="11.2" cy="2.5" rx="2.8" ry=".8" fill="#fff" opacity=".35"/><path d="M10.3 4.5l-.5 5.5c-1.5.6-2.5 1.4-3 2.5" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width=".9" stroke-linecap="round"/></svg></button>
 <script>
 (()=>{const pin=document.getElementById('pin'),hueco=document.createElement('div');
 /* escenarios con reactor y color de su chincheta */
-const reactores=[['.fila0','#2f5fa8'],['#e2 .stage','#6a5acd']];
+const reactores=[['.fila0','#2f5fa8'],['#e2 .stage','#6a5acd'],['#e3 .esc3','#0e7490']];
 let fijado=null,actual=null,quieto=false,estrenada=false;
 function soltar(){if(!fijado)return;fijado.classList.remove('sigue');fijado.style.left=fijado.style.width='';hueco.remove();fijado=null}
 function estado(){pin.setAttribute('aria-pressed',quieto);pin.setAttribute('aria-label',quieto?'Hacer que el reactor me siga':'Fijar el reactor en su sitio')}
