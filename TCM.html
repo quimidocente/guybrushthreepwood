@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer;color:var(--tx)}
 #seg{order:1}.row{order:2}#moli{order:3;margin-top:0}.pn{order:4}
 #cnb{left:4px;gap:4px}#cnb button{width:30px;height:30px;font-size:15px;border-radius:8px;border-width:1px}
 }
-canvas{width:100%;display:block;border-radius:16px;border:2px solid var(--bd);background:#060a18;box-shadow:0 0 30px #7c3aed44;touch-action:none}
+canvas{width:100%;display:block;border-radius:16px;border:2px solid var(--bd);background:#060a18;box-shadow:0 0 30px #7c3aed44;touch-action:pan-x pan-y pinch-zoom}
 .stage,.stage canvas{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}canvas:focus,canvas:focus-visible{outline:none}
 .shake{animation:sh .15s infinite}@keyframes sh{50%{transform:translate(2px,-2px)}}
 #moli{display:flex;gap:12px;align-items:center;margin-top:10px;background:var(--pn);border:2px solid var(--bd);border-radius:16px;padding:8px 12px;min-height:112px;box-shadow:0 4px 20px #00000044}
@@ -269,9 +269,11 @@ const jar = { x: BW / 2, y: BH / 2, vx: 0, vy: 0, w: 7.6, h: 8.8, wall: 0.55, ti
 const ST = [0, 1, 2, 3].map(() => ({ s: 0, rows: [], fb: '' }));
 let CHt0 = 0; // instante en que se pulsa «Charles»: ahí un rótulo vuelve a quedar de frente
 
-const Tk = () => Math.max(Tc + 273.15, 20),
+const Tk = () => Math.max(Tc + 273.15, 1),
+      // velocidad relativa de las bolas; por debajo de 150 K se frena más, para que se note (recurso visual)
+      vRel = k => Math.sqrt(k / 298.15) * Math.min(1, Math.sqrt(k / 150)),
       perfTempFactor = t => 1 + 4 * Math.max(0, Math.min(1, (t + 50) / 250)),
-      spd = () => mode === 3 ? 160 * perfTempFactor(Tc) : 160 * Math.sqrt(Tk() / 298.15),
+      spd = () => mode === 3 ? 160 * perfTempFactor(Tc) : 160 * vRel(Tk()),
       P = () => ps.length * Tk() / (40 * 298.15) / vol,
       V = () => vol * 10;
 const vF = () => (mode === 2 && ms === 1) ? 50 : 1;
@@ -1620,6 +1622,7 @@ function cfgT(a, b, s, v) {
 }
 
 function go(m) {
+  stopAnim();
   $('#lV').firstChild.textContent = 'Volumen (pistón) ';
   Object.assign($('#V'), { min: 3, max: 10, step: .5 });
   mode = m; open = false; vol = 1; hb = []; dragPiston = false; tool = 'none'; cv.style.cursor = 'default';
@@ -1645,7 +1648,7 @@ function go(m) {
   $('#N').value = 40;
 
   if (m == 0) {
-    cfgT(-250, 500, 5, 25);
+    cfgT(-270, 500, 5, 25);
     mkGas(40);
     $('#bt').innerHTML = '<button onclick="hot()">🔥 ¡Calor extremo!</button><button onclick="cold()">❄️ Casi cero absoluto</button>';
     say('¡Hola! Soy Andy 👋 Arrastra el pistón o mueve los controles para ver qué hacen estas bolitas.', 1);
@@ -1791,6 +1794,12 @@ cv.addEventListener('dblclick', e => {
   }
 });
 
+// El dedo mueve y amplía la página, salvo cuando está arrastrando algo de la escena
+for (const ev of ['touchstart', 'touchmove']) cv.addEventListener(ev, e => {
+  if (e.cancelable && (dragPiston || (mode === 1 && tool === 'jar'))) e.preventDefault();
+}, { passive: false });
+cv.addEventListener('pointercancel', () => { dragPiston = false; });
+
 cv.addEventListener('wheel', e => {
   if (mode === 1 && tool === 'jar') {
     e.preventDefault();
@@ -1874,29 +1883,35 @@ function hot() {
 
 function cold() {
   star('cold');
-  anim(-250);
+  anim(-270);
   say('Cerca del cero absoluto (−273 °C, 0 K) las partículas casi se paran.', 1);
 }
 
+// Una sola animación de temperatura: termina siempre y se cancela si se toca la barra o se cambia de pestaña
+let animId = 0;
+const stopAnim = () => clearInterval(animId);
 function anim(t) {
-  const T = $('#T'), iv = setInterval(() => {
-    const v = +T.value, d = t - v;
-    if (Math.abs(d) < 8) {
-      clearInterval(iv);
-      T.value = t;
-      setT(t);
-      return;
-    }
-    T.value = v + d * .15;
-    setT(T.value);
+  stopAnim();
+  const T = $('#T'), v0 = +T.value, t0 = performance.now();
+  animId = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / 1200), v = v0 + (t - v0) * k;
+    T.value = v;
+    setT(v);
+    if (k === 1) stopAnim();
   }, 40);
 }
+for (const ev of ['pointerdown', 'keydown']) $('#T').addEventListener(ev, stopAnim);
+// El frasco de perfume se abre al pulsar sobre él
+cv.addEventListener('click', e => {
+  const q = getLogicCoords(e);
+  if (mode === 3 && !open && Math.abs(q.x - BC) < 70 && q.y > BY0 - 60 && q.y < 430) openF();
+});
 
 function setT(v) {
   const oldT = Tc, o = Tk();
   Tc = +v;
   if (mode != 1) {
-    const k = mode === 3 ? perfTempFactor(Tc) / perfTempFactor(oldT) : Math.sqrt(Tk() / o);
+    const k = mode === 3 ? perfTempFactor(Tc) / perfTempFactor(oldT) : vRel(Tk()) / vRel(o);
     for (const p of ps) { p.vx *= k; p.vy *= k; }
   }
   $('#vT').textContent = Math.round(Tc) + ' °C';
@@ -2609,6 +2624,7 @@ function sceneCharles(t, dt) {
 /* Pizarra torcida de restaurante con gallo de tiza */
 function drawMenu(t) {
   cx.save();
+  cx.translate(82, 114); cx.scale(.9, .9); cx.translate(-86, -92); // deja sitio arriba al pitido
   cx.strokeStyle = '#94a3b8'; cx.lineWidth = 1.5;
   cx.beginPath(); cx.moveTo(34, 30); cx.lineTo(86, 8); cx.lineTo(138, 24); cx.stroke();
   cx.fillStyle = '#e2e8f0'; cx.beginPath(); cx.arc(86, 8, 3.5, 0, 7); cx.fill();
@@ -2651,7 +2667,7 @@ function drawMenu(t) {
   line('#f87171', 'M-9 -18 C-11 -26 -5 -26 -4 -21 C-3 -28 3 -26 2 -20 C6 -25 10 -20 6 -16'); // cresta
   line('#f87171', 'M-10 -6 C-13 0 -7 1 -7 -4'); // barbilla
   line('#fbbf24', 'M-12 -12 L-21 -9 L-12 -7'); // pico
-  line('#7dd3fc', 'M17 -9 C22 -26 36 -20 33 -10 M18 -5 C28 -16 40 -8 35 1 M17 2 C26 -3 34 4 31 11'); // cola
+  line('#f8fafc', 'M17 -9 C22 -26 36 -20 33 -10 M18 -5 C28 -16 40 -8 35 1 M17 2 C26 -3 34 4 31 11'); // cola
   cx.fillStyle = '#f8fafc'; cx.beginPath(); cx.arc(-5, -12, 1.8, 0, 7); cx.fill();
   cx.restore();
   cx.restore();
@@ -2697,7 +2713,7 @@ function sceneCooker(t, dt) {
     for (const d of [0, 8]) { cx.beginPath(); cx.arc(350, 110, 34 + d, -.5, .5); cx.stroke(); cx.beginPath(); cx.arc(350, 110, 34 + d, Math.PI - .5, Math.PI + .5); cx.stroke(); }
     cx.lineCap = 'butt';
   }
-  if (over > .6) { cx.save(); cx.translate(314, 62); cx.rotate(-.15); cx.globalAlpha = .6 + .4 * Math.sin(t * 14); cx.fillStyle = '#ffd0e6'; cx.font = 'italic bold 22px Georgia'; cx.textAlign = 'left'; cx.fillText('¡Piiiiii!', 0, 0); cx.restore(); cx.globalAlpha = 1; }
+  if (over > .6) { cx.save(); cx.translate(376, 88); cx.rotate(-.15); cx.globalAlpha = .6 + .4 * Math.sin(t * 14); cx.fillStyle = '#ffd0e6'; cx.font = 'italic bold 18px Georgia'; cx.textAlign = 'left'; cx.fillText('¡Piiiiii!', 0, 0); cx.restore(); cx.globalAlpha = 1; }
   drawMenu(t);
   drawGauge(265, 100, 36, p, 3, [[1.8, '#34d399'], [2.4, '#f59e0b'], [3, '#ef4444']], 44);
   sCaption('Más temperatura → más presión: sube la aguja y la válvula empieza a silbar');
