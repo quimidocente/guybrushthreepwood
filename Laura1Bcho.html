@@ -190,6 +190,43 @@ body.lock{overflow:hidden}
 .lgc .btn{margin-top:1rem}.btn[hidden]{display:none}
 .cur{margin:-1.6rem 0 0}.cr{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.5rem 0}.cr[hidden]{display:none}.cr button{font:700 .95rem Figtree,sans-serif;padding:.5rem 1rem;border-radius:99px;border:2px solid var(--o);background:transparent;color:var(--o);cursor:pointer}.cr button[aria-pressed=true]{background:var(--o);color:var(--bg);box-shadow:0 0 14px -2px var(--o)}.cr2 button{border-color:var(--a);color:var(--a)}.cr2 button[aria-pressed=true]{background:var(--a);color:var(--bg);box-shadow:0 0 14px -2px var(--a)}#curmsg{text-align:center;color:var(--mu);margin:.4rem 0}#en table.tb,#en .tb{border-collapse:collapse;margin:.6rem 0;font-size:.92rem;max-width:100%}.tb th,.tb td{border:1px solid #ffffff44;padding:.25rem .6rem;text-align:left}.tb th{background:var(--s2)}.nt{background:var(--s);border:1px dashed #ffffff44;border-radius:12px;padding:.8rem 1rem;margin:.7rem 0}.nt small{display:block;color:var(--mu)}details.sol{margin-top:.6rem}details.sol summary{cursor:pointer;color:var(--a);font-weight:700}details.sol p{margin:.4rem 0 0}</style></head>
 <body class="lock">
+<style>
+#cargaNeon{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;margin:0;background:#060a18;font-family:sans-serif;transition:opacity .5s;opacity:0;animation:cargaNeonVer 0s .4s forwards}
+@keyframes cargaNeonVer{to{opacity:1}}
+#cargaNeonN{font:700 clamp(3rem,16vw,6rem) sans-serif;color:#fff;text-shadow:0 0 8px #fff,0 0 18px #22d3ee,0 0 40px #22d3ee}
+#cargaNeonB{box-sizing:border-box;width:min(70vw,360px);height:12px;border:2px solid #f0abfc;border-radius:9px;box-shadow:0 0 12px #e879f9,inset 0 0 8px #e879f9}
+#cargaNeonB i{display:block;height:100%;width:0;border-radius:9px;background:#f0abfc;box-shadow:0 0 16px #e879f9}
+#cargaNeon p{margin:0;padding:0 16px;text-align:center;font:16px sans-serif;color:#a5f3fc;text-shadow:0 0 10px #22d3ee}
+</style>
+<div id="cargaNeon" role="status"><div id="cargaNeonN">0 %</div><div id="cargaNeonB"><i></i></div><p>Leyendo enunciados…</p></div>
+<script>
+(() => {
+  const box = document.getElementById('cargaNeon'), num = document.getElementById('cargaNeonN'), bar = document.querySelector('#cargaNeonB i');
+  let v = 0, goal = 35, last = performance.now();
+  window.pctNeon = n => { goal = Math.max(goal, n); };
+  const tick = now => {
+    v = Math.min(goal, v + Math.max(0, now - last) * .12); last = now;
+    num.textContent = Math.floor(v) + ' %'; bar.style.width = v + '%';
+    if (v < 100) return requestAnimationFrame(tick);
+    box.style.animation = 'none'; box.style.opacity = 0; setTimeout(() => box.remove(), 500);
+  };
+  requestAnimationFrame(tick);
+  const t0 = performance.now();
+  addEventListener('load', () => performance.now() - t0 < 400 ? box.remove() : pctNeon(100));
+  setTimeout(() => box.remove(), 60000);
+})();
+</script>
+<script>
+// El dedo mueve y amplía la página, salvo cuando ha cogido algo para arrastrarlo
+(() => {
+  let cogido = false;
+  const orig = Element.prototype.setPointerCapture;
+  Element.prototype.setPointerCapture = function (id) { cogido = true; return orig.call(this, id); };
+  addEventListener('pointerdown', e => { if (e.isPrimary) cogido = false; }, true);
+  addEventListener('touchmove', e => { if (cogido && e.touches.length === 1 && e.cancelable) e.preventDefault(); }, { capture: true, passive: false });
+})();
+</script>
+
 <div id="login" class="ov"><div class="lgc"><h1>LAURA</h1><label for="lu">Identifícate y pulsa «Intro»</label><input id="lu" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="tu usuario" maxlength="40"><div id="lh" aria-live="polite"></div><button id="lj" class="btn" style="--c:var(--g)" hidden>Empezar</button></div></div>
 <div id="away" class="ov" hidden><div class="lgc"><h2>↩️ Has salido de la pestaña</h2><p>Para que no busques soluciones fuera, el ejercicio se ha reiniciado y tienes un <b>problema nuevo</b>. El anterior queda anotado como abandonado (salvo que ya lo hubieras resuelto).</p><button id="aw" class="btn" style="--c:var(--a)">Entendido</button></div></div>
 <main id="app" inert>
@@ -704,5 +741,6 @@ if(d.scroll){t.scrollTop=d.s+d.y0-e.clientY;return}hold(e.clientX-d.x,e.clientY-
 addEventListener('scroll',draw,{passive:true});addEventListener('resize',function(){pos=null;draw()});
 new MutationObserver(function(){draw()}).observe(t,{childList:true});draw()})();
 </script>
+<script>pctNeon(95)</script>
 </body>
 </html>

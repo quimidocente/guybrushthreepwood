@@ -164,7 +164,44 @@ body.jgon #box .tv{display:none}
 #qz .ql{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:2}
 #pz{font-family:'Retro Gaming',VT323,monospace;font-weight:400;font-size:19px}#pz .frc b,#pz .frc,#pz .am{font-weight:400}#pz .frc b{font-weight:400}
 #pz .am{display:inline-block;transition:opacity .7s,transform .7s}#pz .am.fuera{opacity:0;transform:translateY(-8px)}
-</style></head><body><div id="app">
+</style></head><body>
+<style>
+#cargaNeon{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;margin:0;background:#060a18;font-family:sans-serif;transition:opacity .5s;opacity:0;animation:cargaNeonVer 0s .4s forwards}
+@keyframes cargaNeonVer{to{opacity:1}}
+#cargaNeonN{font:700 clamp(3rem,16vw,6rem) sans-serif;color:#fff;text-shadow:0 0 8px #fff,0 0 18px #22d3ee,0 0 40px #22d3ee}
+#cargaNeonB{box-sizing:border-box;width:min(70vw,360px);height:12px;border:2px solid #f0abfc;border-radius:9px;box-shadow:0 0 12px #e879f9,inset 0 0 8px #e879f9}
+#cargaNeonB i{display:block;height:100%;width:0;border-radius:9px;background:#f0abfc;box-shadow:0 0 16px #e879f9}
+#cargaNeon p{margin:0;padding:0 16px;text-align:center;font:16px sans-serif;color:#a5f3fc;text-shadow:0 0 10px #22d3ee}
+</style>
+<div id="cargaNeon" role="status"><div id="cargaNeonN">0 %</div><div id="cargaNeonB"><i></i></div><p>Conservando la masa del Capitán Lavoisier…</p></div>
+<script>
+(() => {
+  const box = document.getElementById('cargaNeon'), num = document.getElementById('cargaNeonN'), bar = document.querySelector('#cargaNeonB i');
+  let v = 0, goal = 35, last = performance.now();
+  window.pctNeon = n => { goal = Math.max(goal, n); };
+  const tick = now => {
+    v = Math.min(goal, v + Math.max(0, now - last) * .12); last = now;
+    num.textContent = Math.floor(v) + ' %'; bar.style.width = v + '%';
+    if (v < 100) return requestAnimationFrame(tick);
+    box.style.animation = 'none'; box.style.opacity = 0; setTimeout(() => box.remove(), 500);
+  };
+  requestAnimationFrame(tick);
+  const t0 = performance.now();
+  addEventListener('load', () => performance.now() - t0 < 400 ? box.remove() : pctNeon(100));
+  setTimeout(() => box.remove(), 60000);
+})();
+</script>
+<script>
+// El dedo mueve y amplía la página, salvo cuando ha cogido algo para arrastrarlo
+(() => {
+  let cogido = false;
+  const orig = Element.prototype.setPointerCapture;
+  Element.prototype.setPointerCapture = function (id) { cogido = true; return orig.call(this, id); };
+  addEventListener('pointerdown', e => { if (e.isPrimary) cogido = false; }, true);
+  addEventListener('touchmove', e => { if (cogido && e.touches.length === 1 && e.cancelable) e.preventDefault(); }, { capture: true, passive: false });
+})();
+</script>
+<div id="app">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="px" filterUnits="userSpaceOnUse" x="-20" y="-20" width="500" height="440" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation=".9" result="bl"/><feFlood x="1.5" y="1.5" width="1" height="1"/><feComposite x="0" y="0" width="4" height="4"/><feTile result="t"/><feComposite in="bl" in2="t" operator="in"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feMorphology operator="dilate" radius="1.5"/></filter><filter id="px3" filterUnits="userSpaceOnUse" x="-21" y="-21" width="501" height="441" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation=".7" result="bl"/><feFlood x="1" y="1" width="1" height="1"/><feComposite x="0" y="0" width="3" height="3"/><feTile result="t"/><feComposite in="bl" in2="t" operator="in"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feMorphology operator="dilate" radius="1"/></filter></svg>
 <div id="hud"></div>
 <div id="rw"><div id="stg"><canvas id="cv" width="400" height="225" role="img" aria-label="Capitán Lavoisier corre y salta por plataformas y, al final, ayuda a un capibara arquero a cazar a un dragón de tres cabezas con una conversión de unidades"></canvas><div id="ov"></div><canvas id="cf" width="400" height="225"></canvas><canvas id="tx"></canvas><div id="pz"></div><div id="bp"><div id="p0"></div><div id="p1"></div></div><div id="fo"><p id="fom"></p><button id="fob" type="button">Volver a empezar</button></div></div><div id="jg"><span class="jt jt0" aria-hidden="true">🐹</span><button data-o="0" class="jb jo0" aria-label="Factores de conversión: paso correcto">👍</button><button data-x="0" class="jb jx0" aria-label="Factores de conversión: paso incorrecto">👎</button><span class="jt jt1" aria-hidden="true">🐲</span><button data-o="1" class="jb jo1" aria-label="Reglas de 3: paso correcto">👍</button><button data-x="1" class="jb jx1" aria-label="Reglas de 3: paso incorrecto">👎</button></div></div>
@@ -1439,4 +1476,5 @@ jgLogin(introStart);
 function f(){if(mq.matches)rw.appendChild(pd);else bx.parentNode.insertBefore(pd,bx)}
 function g(){var p=mp.matches,v=bp.style.display;if(p){bp.classList.add('bf');if(bp.previousElementSibling!==rw)rw.after(bp)}else{bp.classList.remove('bf');if(bp.parentNode!==sg)sg.insertBefore(bp,document.getElementById('fo'))}if(v&&v!='none')bp.style.display=p?'grid':'block';dispatchEvent(new Event('resize'))}window.placeBP=g;(mp.addEventListener?mp.addEventListener('change',g):mp.addListener(g));g();
 (mq.addEventListener?mq.addEventListener('change',f):mq.addListener(f));f();dispatchEvent(new Event('resize'));
-['selectstart','dragstart','contextmenu'].forEach(function(n){sg.addEventListener(n,function(e){e.preventDefault()})})})();</script><script>['selectstart','dragstart'].forEach(function(n){document.addEventListener(n,function(e){var t=e.target&&e.target.nodeType==1?e.target:e.target&&e.target.parentElement;if(!t||!t.closest||!t.closest('input,textarea'))e.preventDefault()})})</script></body></html>
+['selectstart','dragstart','contextmenu'].forEach(function(n){sg.addEventListener(n,function(e){e.preventDefault()})})})();</script><script>['selectstart','dragstart'].forEach(function(n){document.addEventListener(n,function(e){var t=e.target&&e.target.nodeType==1?e.target:e.target&&e.target.parentElement;if(!t||!t.closest||!t.closest('input,textarea'))e.preventDefault()})})</script><script>pctNeon(95)</script>
+</body></html>

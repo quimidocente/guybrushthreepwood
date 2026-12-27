@@ -107,6 +107,43 @@ body{max-width:1440px}
 .lado>button.lupa svg{width:28px;height:28px}.lado>button.lupa.on{background:#fde047;color:#422006}
 #e2 button.stop{display:none!important}
 </style></head><body>
+<style>
+#cargaNeon{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;margin:0;background:#060a18;font-family:sans-serif;transition:opacity .5s;opacity:0;animation:cargaNeonVer 0s .4s forwards}
+@keyframes cargaNeonVer{to{opacity:1}}
+#cargaNeonN{font:700 clamp(3rem,16vw,6rem) sans-serif;color:#fff;text-shadow:0 0 8px #fff,0 0 18px #22d3ee,0 0 40px #22d3ee}
+#cargaNeonB{box-sizing:border-box;width:min(70vw,360px);height:12px;border:2px solid #f0abfc;border-radius:9px;box-shadow:0 0 12px #e879f9,inset 0 0 8px #e879f9}
+#cargaNeonB i{display:block;height:100%;width:0;border-radius:9px;background:#f0abfc;box-shadow:0 0 16px #e879f9}
+#cargaNeon p{margin:0;padding:0 16px;text-align:center;font:16px sans-serif;color:#a5f3fc;text-shadow:0 0 10px #22d3ee}
+</style>
+<div id="cargaNeon" role="status"><div id="cargaNeonN">0 %</div><div id="cargaNeonB"><i></i></div><p>Igualando velocidades de ida y de vuelta…</p></div>
+<script>
+(() => {
+  const box = document.getElementById('cargaNeon'), num = document.getElementById('cargaNeonN'), bar = document.querySelector('#cargaNeonB i');
+  let v = 0, goal = 35, last = performance.now();
+  window.pctNeon = n => { goal = Math.max(goal, n); };
+  const tick = now => {
+    v = Math.min(goal, v + Math.max(0, now - last) * .12); last = now;
+    num.textContent = Math.floor(v) + ' %'; bar.style.width = v + '%';
+    if (v < 100) return requestAnimationFrame(tick);
+    box.style.animation = 'none'; box.style.opacity = 0; setTimeout(() => box.remove(), 500);
+  };
+  requestAnimationFrame(tick);
+  const t0 = performance.now();
+  addEventListener('load', () => performance.now() - t0 < 400 ? box.remove() : pctNeon(100));
+  setTimeout(() => box.remove(), 60000);
+})();
+</script>
+<script>
+// El dedo mueve y amplía la página, salvo cuando ha cogido algo para arrastrarlo
+(() => {
+  let cogido = false;
+  const orig = Element.prototype.setPointerCapture;
+  Element.prototype.setPointerCapture = function (id) { cogido = true; return orig.call(this, id); };
+  addEventListener('pointerdown', e => { if (e.isPrimary) cogido = false; }, true);
+  addEventListener('touchmove', e => { if (cogido && e.touches.length === 1 && e.cancelable) e.preventDefault(); }, { capture: true, passive: false });
+})();
+</script>
+
 <header><h1>Equilibrio químico</h1><b id="stars">⭐ 0 / 9</b></header>
 <div class="barra"><nav><button class="on">0. ¿De dónde sale K?</button><button disabled>1. Le Châtelier (próximamente)</button><button disabled>2. Precipitación (próximamente)</button></nav><button id="andy" class="axo" type="button" aria-label="Andy, el ajolote: ver una pista" aria-controls="pista">
         <svg viewBox="34 52 232 164" xmlns="http://www.w3.org/2000/svg">
@@ -162,7 +199,7 @@ body{max-width:1440px}
 </section>
 <section class="p see" style="border-top:5px solid #22d3ee"><h2>👀 Qué ocurre</h2><p id="invita">Pulsa <button type="button" aria-label="Reaccionar" onclick="document.getElementById('go0').click()" style="font:inherit;color:inherit;background:none;border:0;box-shadow:none;padding:4px 8px;min-width:0;min-height:0;cursor:pointer">▶</button> y compruébalo</p><div id="k0"></div></section></div></div>
 <div id="e2" hidden></div>
-<div id="e3" hidden><select id="r3" aria-label="Sal"></select><div class="grid"><section class="p"><canvas id="pc" width="600" height="500" style="touch-action:none"></canvas><p class="mu">Toca una bureta para abrirla y que gotee. Arrastra su barra para fijar la concentración.</p></section>
+<div id="e3" hidden><select id="r3" aria-label="Sal"></select><div class="grid"><section class="p"><canvas id="pc" width="600" height="500" style="touch-action:manipulation"></canvas><p class="mu">Toca una bureta para abrirla y que gotee. Arrastra su barra para fijar la concentración.</p></section>
 <section class="p"><h2>Producto de solubilidad</h2><div class="row"><button id="go3">▶ Reaccionar</button><button id="acid">＋ ácido</button><button id="clr">↻ Vaciar</button></div><label>⏩ Rapidez<input type="range" id="sp3" min="0.1" max="3" step="0.1" value="0.4"></label><div id="av3"></div><div id="law3" style="text-align:center;min-height:100px"></div>
 <div id="fl3"></div><label><span id="lC"></span><input type="range" id="cC" min="-7" max="-1" step="0.1"></label><label><span id="lA"></span><input type="range" id="cA" min="-7" max="-1" step="0.1"></label>
 <label>Concentración en las buretas <b id="da"></b><input type="range" id="d" min="-5" max="-1" value="-2" step="0.5"></label><label>Volumen por apertura <b id="lvb">10 mL</b><input type="range" id="vb" min="5" max="50" step="5" value="10" oninput="document.getElementById('lvb').textContent=this.value+' mL'"></label><label>Temperatura (K)<input type="range" id="tp" min="278" max="473" step="1"></label>
@@ -290,7 +327,7 @@ function reactor(id,keys){
  let frozen=false;
  const el=$('#'+id),q=s=>el.querySelector(s);
  el.innerHTML=`<select aria-label="Reacción">${keys.map(k=>`<option value="${k}">${RX[k].t}, ΔH ${RX[k].H>0?'>':RX[k].H<0?'<':'≈'} 0</option>`).join('')}</select>
-<div class="grid"><section class="p"><canvas class="cv" width="900" height="555" style="touch-action:none" aria-label="Reactor con émbolo y depósito de helio"></canvas><p class="mu" style="text-align:center">Arrastra el émbolo y toca los matraces o arrastra su nivel.</p><div class="row ex"><button class="sep">Separación artificial</button><button class="cat">Catalizador</button><button class="hv" aria-pressed="false">Gas inerte</button><button class="hp">P o V cte</button></div></section>
+<div class="grid"><section class="p"><canvas class="cv" width="900" height="555" style="touch-action:manipulation" aria-label="Reactor con émbolo y depósito de helio"></canvas><p class="mu" style="text-align:center">Arrastra el émbolo y toca los matraces o arrastra su nivel.</p><div class="row ex"><button class="sep">Separación artificial</button><button class="cat">Catalizador</button><button class="hv" aria-pressed="false">Gas inerte</button><button class="hp">P o V cte</button></div></section>
 <section class="p"><div class="row" style="justify-content:flex-start"><button class="go">▶ Reaccionar</button><button class="stop">⏸ Pausar</button></div>
 <label>⏩ Rapidez <b class="ls"></b><input type="range" class="sp" min="0.1" max="3" step="0.1" value="0.4"></label>
 <label>Apuesta antes de tocar <select class="bet" style="width:100%"><option value="">¿Hacia dónde irá?</option><option value="1">→ Hacia productos</option><option value="-1">← Hacia reactivos</option><option value="0">No se desplaza</option></select></label>
@@ -856,4 +893,5 @@ new ResizeObserver(()=>requestAnimationFrame(poner)).observe(document.body);
 document.addEventListener('click',()=>setTimeout(poner,60));
 })();
 </script>
+<script>pctNeon(95)</script>
 </body></html>

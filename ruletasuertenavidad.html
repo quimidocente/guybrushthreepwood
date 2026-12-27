@@ -73,6 +73,43 @@ body:has(#su[hidden]){background:var(--nac) center bottom/auto min(100vh,800px) 
 #nv i{position:absolute;top:-30px;font-style:normal;color:#fff;text-shadow:0 0 6px #bfe6ff;animation:nieve linear infinite}
 @keyframes nieve{50%{margin-left:28px}to{transform:translateY(calc(100vh + 60px)) rotate(360deg)}}
 </style></head><body>
+<style>
+#cargaNeon{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;margin:0;background:#060a18;font-family:sans-serif;transition:opacity .5s;opacity:0;animation:cargaNeonVer 0s .4s forwards}
+@keyframes cargaNeonVer{to{opacity:1}}
+#cargaNeonN{font:700 clamp(3rem,16vw,6rem) sans-serif;color:#fff;text-shadow:0 0 8px #fff,0 0 18px #22d3ee,0 0 40px #22d3ee}
+#cargaNeonB{box-sizing:border-box;width:min(70vw,360px);height:12px;border:2px solid #f0abfc;border-radius:9px;box-shadow:0 0 12px #e879f9,inset 0 0 8px #e879f9}
+#cargaNeonB i{display:block;height:100%;width:0;border-radius:9px;background:#f0abfc;box-shadow:0 0 16px #e879f9}
+#cargaNeon p{margin:0;padding:0 16px;text-align:center;font:16px sans-serif;color:#a5f3fc;text-shadow:0 0 10px #22d3ee}
+</style>
+<div id="cargaNeon" role="status"><div id="cargaNeonN">0 %</div><div id="cargaNeonB"><i></i></div><p>Engrasando la ruleta de Belén…</p></div>
+<script>
+(() => {
+  const box = document.getElementById('cargaNeon'), num = document.getElementById('cargaNeonN'), bar = document.querySelector('#cargaNeonB i');
+  let v = 0, goal = 35, last = performance.now();
+  window.pctNeon = n => { goal = Math.max(goal, n); };
+  const tick = now => {
+    v = Math.min(goal, v + Math.max(0, now - last) * .12); last = now;
+    num.textContent = Math.floor(v) + ' %'; bar.style.width = v + '%';
+    if (v < 100) return requestAnimationFrame(tick);
+    box.style.animation = 'none'; box.style.opacity = 0; setTimeout(() => box.remove(), 500);
+  };
+  requestAnimationFrame(tick);
+  const t0 = performance.now();
+  addEventListener('load', () => performance.now() - t0 < 400 ? box.remove() : pctNeon(100));
+  setTimeout(() => box.remove(), 60000);
+})();
+</script>
+<script>
+// El dedo mueve y amplía la página, salvo cuando ha cogido algo para arrastrarlo
+(() => {
+  let cogido = false;
+  const orig = Element.prototype.setPointerCapture;
+  Element.prototype.setPointerCapture = function (id) { cogido = true; return orig.call(this, id); };
+  addEventListener('pointerdown', e => { if (e.isPrimary) cogido = false; }, true);
+  addEventListener('touchmove', e => { if (cogido && e.touches.length === 1 && e.cancelable) e.preventDefault(); }, { capture: true, passive: false });
+})();
+</script>
+
 <header id="cab"><div id="fn">¡Feliz Navidad!</div><h1>★ LA RULETA DE BELÉN ★</h1></header>
 <div class="panel" id="su"><div id="por" role="img" aria-label="Nacimiento de Jesús en el portal de Belén"></div><p style="text-align:center">Cada casilla es un símbolo químico. Las palabras que no se pueden escribir con símbolos (de, en, el, que…) se <b>compran</b> por categorías.</p><div id="ni"></div>
 <p style="text-align:center">Rondas <select id="nr"><option>3</option><option selected>5</option><option>8</option></select> <button onclick="start()">Empezar</button></p></div>
@@ -162,4 +199,5 @@ function fire(){for(let k=0;k<4;k++){const x=10+Math.random()*80,y=15+Math.rando
 </script><div id="nv" aria-hidden="true"></div><script>
 for(let i=0;i<60;i++){const c=document.createElement("i"),d=7+Math.random()*9;c.textContent=i%3?"•":"❄";
 c.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;opacity:${.35+Math.random()*.55};animation-duration:${d}s;animation-delay:-${Math.random()*d}s`;nv.append(c)}
-</script></body></html>
+</script><script>pctNeon(95)</script>
+</body></html>
